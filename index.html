@@ -115,6 +115,7 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0}na
 #liste-attente input[type="email"]:focus{outline:3px solid var(--accent);border-color:transparent}
 #liste-attente .btn{width:100%;margin-top:.4rem}
 #liste-attente .legal{font-size:.875rem;color:var(--muted);margin-top:.4rem;max-width:32rem}
+#tarif .pay-note{font-size:.875rem;color:var(--muted);margin-top:.8rem;max-width:32rem}
 </style>
 </head>
 <body>
@@ -130,6 +131,8 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0}na
     <li><a href="#calendrier">Calendrier</a></li>
     <li><a href="#vie-privee">Vie privée</a></li>
     <li><a href="#avancement">Avancement</a></li>
+    <li><a href="/app.html">Essayer la version web</a></li>
+    <li><a href="#tarif">Tarif</a></li>
     <li><a class="btn" href="#liste-attente">Prévenez-moi du lancement</a></li>
    </ul>
   </nav>
@@ -211,12 +214,18 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0}na
 
 <section id="avancement"><div class="wrap">
  <h2>Où en est l’appli</h2>
- <p class="intro">Mymora est en cours de construction, en trois étapes. L’appli n’est pas encore disponible au téléchargement. La démo ci-dessus tourne dans ta page, sans IA ni stockage.</p>
+  <p class="intro">Mymora est en cours de construction, en trois étapes. L’appli mobile n’est pas encore disponible au téléchargement, mais une <a href="/app.html">version web d’essai</a> permet déjà de saisir ta journée. La démo ci-dessus tourne dans ta page, sans IA ni stockage.</p>
  <div class="road">
   <details class="st" open><summary>Étape 1 – Saisie et historique <span class="state">En cours</span></summary><p>Base de données locale, notifications avec lien direct, saisie écrite avec le guide « Quoi dire », historique et recherche.</p></details>
   <details class="st"><summary>Étape 2 – Récaps <span class="state next">À venir</span></summary><p>Calendrier, récap par jour avec un titre par heure, rapport du soir généré par l’IA.</p></details>
   <details class="st"><summary>Étape 3 – Mode vocal <span class="state next">À venir</span></summary><p>Transcription en direct, voix naturelle, interruption, variété des réactions et réglages avancés.</p></details>
  </div>
+</div></section>
+<section id="tarif" class="band"><div class="wrap">
+ <h2>Accès anticipé</h2>
+ <p class="intro">Mymora est en construction. En t’abonnant, tu soutiens le projet et tu accèdes à la version web d’essai.</p>
+ <a class="btn" href="https://buy.stripe.com/test_cNi00jgwQaSHaeW73C53O00">S’abonner pour 2,99€ par mois</a>
+ <p class="pay-note">Paiement sécurisé par Stripe, abonnement résiliable à tout moment. Phase de test : aucun prélèvement réel pour le moment.</p>
 </div></section>
 <section id="liste-attente"><div class="wrap">
   <h2>Prévenez-moi du lancement</h2>
@@ -233,8 +242,8 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0}na
  <div class="wrap">
   <div><a class="logo" href="#top" style="color:#EFEDE9">Mymora</a><p style="margin-top:.8rem">Un journal de bord qui demande, écoute et résume.</p></div>
   <div><h3>Découvrir</h3><ul><li><a href="#fonctionnement">Fonctionnement</a></li><li><a href="#voix">Mode vocal</a></li><li><a href="#calendrier">Calendrier</a></li></ul></div>
-  <div><h3>À propos</h3><ul><li><a href="#vie-privee">Vie privée</a></li><li><a href="#avancement">Avancement</a></li><li><a href="#demo">Démo</a></li></ul></div>
-  <p class="fine">Projet en développement. Aucune donnée n’est collectée par ce site.</p>
+  <div><h3>À propos</h3><ul><li><a href="#vie-privee">Vie privée</a></li><li><a href="#avancement">Avancement</a></li><li><a href="#demo">Démo</a></li><li>Le paiement passe par Stripe : Mymora ne voit jamais ton numéro de carte.</li></ul></div>
+<p class="fine">Projet en développement. Ce site ne collecte que ton e-mail si tu rejoins la liste d’attente (via Formspree). Le paiement est géré par Stripe : Mymora ne voit ni ne stocke aucun numéro de carte.</p>
  </div>
 </footer>
 
