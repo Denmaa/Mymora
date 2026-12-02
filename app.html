@@ -124,7 +124,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
  function fmt(t){return t.slice(0,2).replace(/^0/,'')+'h'+t.slice(3)}
  function plural(n){return n+(n>1?' entrées':' entrée')}
  function msg(kind,text){mEl.className='msg '+kind;mEl.textContent=text}
- function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.entries))data=d}}catch(e){}}
+ function load(){var fresh={entries:[]};try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.entries))fresh=d}}catch(e){}data=fresh}
+ var dTouched=false,tTouched=false;
+ function refreshClock(){if(!dTouched)dEl.value=today();if(!tTouched)tEl.value=nowTime()}
  function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){return false}}
  function day(){return data.entries.filter(function(e){return e.date===dEl.value}).sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0})}
  function render(){
@@ -141,6 +143,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
    box.appendChild(tm);box.appendChild(tx);
    b.type='button';b.className='del';b.textContent='Supprimer';b.setAttribute('aria-label','Supprimer l’entrée de '+fmt(e.time));
    b.addEventListener('click',function(){
+    load();
     data.entries=data.entries.filter(function(x){return x.id!==e.id});
     if(!save())msg('err','Suppression non enregistrée : le stockage de ce navigateur est bloqué.');
     render()
@@ -167,30 +170,40 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
  }
  $('f').addEventListener('submit',function(ev){
   ev.preventDefault();
+  refreshClock();
   var text=xEl.value.trim();
   if(!dEl.value){msg('err','Choisis le jour.');dEl.focus();return}
   if(!tEl.value){msg('err','Indique l’heure.');tEl.focus();return}
   if(!text){msg('err','Écris d’abord ce que tu as fait.');xEl.focus();return}
   var entry={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),date:dEl.value,time:tEl.value,text:text};
+  load();
   data.entries.push(entry);
   if(!save()){data.entries.pop();msg('err','Impossible d’enregistrer : le stockage de ce navigateur est bloqué (navigation privée ?).');return}
-  xEl.value='';tEl.value=nowTime();render();msg('ok','Enregistré.')
+  xEl.value='';tTouched=false;tEl.value=nowTime();render();msg('ok','Enregistré.')
  });
+ dEl.addEventListener('input',function(){dTouched=true});
+ tEl.addEventListener('input',function(){tTouched=true});
  dEl.addEventListener('change',render);
  $('exp').addEventListener('click',function(){
+  load();
   var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='mymora-export.json';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},1000)
  });
  $('clr').addEventListener('click',function(){
+  load();
   if(!data.entries.length){msg('err','Il n’y a rien à effacer.');return}
   if(!confirm('Effacer toutes tes entrées de cet appareil ? Cette action est définitive.'))return;
   data.entries=[];
   if(!save())msg('err','Effacement non enregistré : le stockage de ce navigateur est bloqué.');else msg('ok','Toutes les entrées ont été effacées.');
   render()
  });
- load();dEl.value=today();tEl.value=nowTime();render();
+ window.addEventListener('storage',function(e){if(e.key===KEY||e.key===null){load();render()}});
+ function resync(){load();refreshClock();render()}
+ window.addEventListener('pageshow',function(e){if(e.persisted)resync()});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)resync()});
+ load();refreshClock();render();
 })();
 </script>
 </body>
