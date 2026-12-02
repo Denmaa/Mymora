@@ -110,6 +110,11 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0}na
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .rail li.new{animation:pop .35s ease-out}
+#liste-attente form{display:flex;flex-direction:column;gap:.6rem;max-width:32rem}
+#liste-attente input[type="email"]{width:100%;min-height:3rem;border-radius:.875rem;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:400 1rem var(--b);padding:0 .9rem}
+#liste-attente input[type="email"]:focus{outline:3px solid var(--accent);border-color:transparent}
+#liste-attente .btn{width:100%;margin-top:.4rem}
+#liste-attente .legal{font-size:.875rem;color:var(--muted);margin-top:.4rem;max-width:32rem}
 </style>
 </head>
 <body>
@@ -125,7 +130,7 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0}na
     <li><a href="#calendrier">Calendrier</a></li>
     <li><a href="#vie-privee">Vie privée</a></li>
     <li><a href="#avancement">Avancement</a></li>
-    <li><a class="btn" href="#demo">Essayer la démo</a></li>
+    <li><a class="btn" href="#liste-attente">Prévenez-moi du lancement</a></li>
    </ul>
   </nav>
  </div>
@@ -136,7 +141,7 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0}na
   <div>
    <h1>Dis ce que tu as fait. Mymora écrit ta journée.</h1>
    <p class="lead">Une notification te demande ce que tu as fait depuis tout à l’heure. Tu réponds en 30 secondes, à l’écrit ou à voix haute. Le soir, tu reçois le récap heure par heure.</p>
-   <div class="cta"><a class="btn ghost" href="#fonctionnement">Voir le fonctionnement</a></div>
+   <div class="cta"><a class="btn" href="#liste-attente">Prévenez-moi du lancement</a><a class="btn ghost" href="#fonctionnement">Voir le fonctionnement</a></div>
   </div>
   <div class="phone" id="demo" role="group" aria-labelledby="demoTitle">
    <div class="notif"><span class="dot" aria-hidden="true"></span><div><b id="demoTitle">Mymora</b><small>Qu’as-tu fait depuis 14h ?</small></div></div>
@@ -212,6 +217,15 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0}na
   <details class="st"><summary>Étape 2 – Récaps <span class="state next">À venir</span></summary><p>Calendrier, récap par jour avec un titre par heure, rapport du soir généré par l’IA.</p></details>
   <details class="st"><summary>Étape 3 – Mode vocal <span class="state next">À venir</span></summary><p>Transcription en direct, voix naturelle, interruption, variété des réactions et réglages avancés.</p></details>
  </div>
+</div></section>
+<section id="liste-attente"><div class="wrap">
+  <h2>Prévenez-moi du lancement</h2>
+  <form action="https://formspree.io/f/xrpqnadd" method="POST">
+    <label for="email">Votre e-mail</label>
+    <input type="email" id="email" name="email" required autocomplete="email">
+    <button class="btn" type="submit">Prévenez-moi du lancement</button>
+    <p class="legal">Votre e-mail sert uniquement à vous prévenir du lancement de Mymora. Pour le faire supprimer : timdenismathieu@gmail.com</p>
+  </form>
 </div></section>
 </main>
 
