@@ -5,34 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Merci – Mymora</title>
-<meta name="theme-color" content="#262524">
+<meta name="theme-color" content="#F3EEE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#292725" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mymora.css">
 <style>
-:root{--bg:#EFEDE9;--ink:#262524;--muted:color-mix(in srgb,#262524 74%,#EFEDE9);--line:#D9D4CD;--accent:#9C6F58;--accent-soft:#D9D4CD;
---h:'Space Grotesk',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#262524;--ink:#EFEDE9;--muted:color-mix(in srgb,#EFEDE9 74%,#262524);--line:color-mix(in srgb,#EFEDE9 18%,#262524);--accent:#BFA595;--accent-soft:color-mix(in srgb,#BFA595 22%,#262524)}}
-*{box-sizing:border-box}
-html{font-size:90%;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--b);overflow-x:hidden}
-.wrap{width:min(40rem,100% - 2.5rem);margin-inline:auto;padding:clamp(3rem,10vw,6rem) 0}
-h1{font:700 clamp(2rem,6vw,3.2rem)/1.1 var(--h);letter-spacing:-.02em;margin:0 0 1.2rem}
-p{margin:0 0 1rem;max-width:62ch}
-.note{font-size:.9rem;color:var(--muted);border:1px dashed var(--line);border-radius:.75rem;padding:.7rem .9rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:0 1.5rem;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:500 1rem var(--b);text-decoration:none;margin:.5rem 0 1.5rem}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:.375rem}
+.thanks{padding:clamp(3rem,10vw,6rem) 0}
+.thanks h1{font-size:var(--fs-2xl);margin:var(--sp-5) 0 var(--sp-4)}
+.check{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--accent);color:var(--on-accent)}
+.check svg{width:1.6rem;height:1.6rem}
+.thanks .btn{margin:var(--sp-5) 0}
+.thanks .after{margin-top:var(--sp-5)}
 </style>
 </head>
 <body>
-<main class="wrap">
- <h1>Merci, ton paiement est bien passé.</h1>
- <p>Tu peux ouvrir dès maintenant la version web d’essai de Mymora : note ce que tu as fait et retrouve ta journée heure par heure. Tes données restent sur ton appareil.</p>
- <a class="btn" href="/app.html">Ouvrir Mymora</a>
- <p class="note">Le paiement est actuellement en phase de test : aucun prélèvement réel n’a été effectué.</p>
- <p>Une question ? Écris à <a href="mailto:timdenismathieu@gmail.com">timdenismathieu@gmail.com</a>. <a href="/">Retour à l’accueil</a></p>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+ <div class="container bar" style="--container:46rem">
+  <a class="logo" href="/" aria-label="Mymora, retour à l’accueil"><img src="/favicon.svg" alt="" width="36" height="36">Mymora</a>
+  <a class="btn btn--quiet" href="/">Accueil</a>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+ <div class="container thanks" style="--container:46rem">
+  <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+  <h1>Merci, ton paiement est bien passé.</h1>
+  <p>Tu peux ouvrir dès maintenant la version web d’essai de Mymora : note ce que tu as fait et retrouve ta journée heure par heure. Tes données restent sur ton appareil.</p>
+  <a class="btn" href="/app.html">Ouvrir Mymora</a>
+  <p class="notice notice--info" style="max-width:none">Le paiement est actuellement en phase de test : aucun prélèvement réel n’a été effectué.</p>
+  <p class="after">Une question ? Écris à <a href="mailto:timdenismathieu@gmail.com">timdenismathieu@gmail.com</a>. <a href="/">Retour à l’accueil</a></p>
+ </div>
 </main>
+<footer class="site-footer theme-dark">
+ <div class="container" style="--container:46rem"><a href="/" style="display:inline-flex;align-items:center;min-height:2.75rem">← Retour à l’accueil de Mymora</a></div>
+</footer>
 </body>
 </html>

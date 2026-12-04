@@ -7,6 +7,7 @@ Les données restent dans le navigateur de l’utilisateur.
 
 ## L’ouvrir sur un poste
 Ouvrir index.html ou app.html dans un navigateur. Aucune installation.
+mymora.css doit rester dans le même dossier : c'est le design system commun aux trois pages.
 
 ## Mise en ligne
 GitHub Pages sert le dépôt tel quel, à https://mymora.xyz. Un git push sur main
@@ -24,7 +25,8 @@ La page de remerciement est merci.html.
 
 ## Modifications probables
 - Changer le prix ou le lien : section #tarif de index.html.
-- Changer les textes ou les couleurs : index.html (variables CSS en haut).
+- Changer les couleurs, polices, espacements : mymora.css, section 1 « Tokens » (valable pour toutes les pages).
+- Changer les textes : index.html.
 - Modifier l’app : app.html.
 
 ## Version 2

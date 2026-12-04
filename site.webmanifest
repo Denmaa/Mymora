@@ -1,6 +1,9 @@
 {
   "name": "Mymora",
   "short_name": "Mymora",
+  "description": "Ton journal de bord : dis ce que tu as fait, retrouve ta journée heure par heure.",
+  "lang": "fr",
+  "start_url": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +18,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#262524",
-  "background_color": "#262524",
+  "theme_color": "#292725",
+  "background_color": "#292725",
   "display": "standalone"
 }

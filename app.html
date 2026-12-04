@@ -6,134 +6,171 @@
 <title>Mymora – ta journée, heure par heure</title>
 <meta name="description" content="Version web d’essai de Mymora : note ce que tu as fait et retrouve ta journée heure par heure. Tes données restent sur ton appareil.">
 <link rel="canonical" href="https://mymora.xyz/app.html">
-<meta name="theme-color" content="#262524">
+<meta name="theme-color" content="#F3EEE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#292725" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mymora.css">
 <style>
-:root{--bg:#EFEDE9;--surface:color-mix(in srgb,#D9D4CD 40%,#EFEDE9);--ink:#262524;--muted:color-mix(in srgb,#262524 74%,#EFEDE9);--line:#D9D4CD;--accent:#9C6F58;--accent-soft:#D9D4CD;--deep:#262524;
---h:'Space Grotesk',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#262524;--surface:color-mix(in srgb,#EFEDE9 7%,#262524);--ink:#EFEDE9;--muted:color-mix(in srgb,#EFEDE9 74%,#262524);--line:color-mix(in srgb,#EFEDE9 18%,#262524);--accent:#BFA595;--accent-soft:color-mix(in srgb,#BFA595 22%,#262524);--deep:#1c1b1a}}
-*{box-sizing:border-box}
-html{font-size:90%;-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--b);overflow-x:hidden}
-h1,h2{font-family:var(--h);line-height:1.1;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:700}
-h2{font-size:clamp(1.4rem,4vw,1.9rem);margin-bottom:1rem}
-p{margin:0;max-width:62ch}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:.375rem}
-.wrap{width:min(46rem,100% - 2.5rem);margin-inline:auto}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;min-height:4rem;gap:1rem}
-.logo{display:flex;align-items:center;gap:.6rem;font:700 1.25rem var(--h);text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:0 1.5rem;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:500 1rem var(--b);text-decoration:none;cursor:pointer}
-.btn:hover{background:color-mix(in srgb,var(--ink) 72%,var(--accent));border-color:color-mix(in srgb,var(--ink) 72%,var(--accent))}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.ghost:hover{background:var(--accent-soft);border-color:var(--accent)}
-main{padding:clamp(2rem,6vw,3.5rem) 0}
-main section{margin-top:2.5rem}
-.intro{color:var(--muted);margin-top:1rem}
-.guide{font-size:.9rem;color:var(--muted);margin:0 0 1rem;padding:.7rem .9rem;border:1px dashed var(--line);border-radius:.75rem}
-.guide strong{color:var(--ink)}
-label{font-weight:500;display:block;margin-bottom:.4rem}
-input,textarea{width:100%;border-radius:.875rem;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--b);padding:.8rem}
-input{min-height:3rem;padding-block:0}
-textarea{min-height:6rem;resize:vertical}
-input:focus,textarea:focus{outline:3px solid var(--accent);border-color:transparent}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem}
-.row{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
-.msg{font-size:.9rem;min-height:1.4rem;margin-top:.6rem}
-.msg.err::before{content:"⚠ "}.msg.ok::before{content:"✓ "}
-.rail{list-style:none;margin:1.1rem 0 0;padding:0 0 0 1.2rem;border-left:3px solid var(--line)}
-.rail li{position:relative;padding:.4rem 0 .4rem .6rem;display:flex;gap:.6rem;align-items:flex-start;justify-content:space-between}
-.rail li::before{content:"";position:absolute;left:-1.62rem;top:1rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--accent)}
-.rail li.empty{color:var(--muted)}
-.rail li.empty::before{background:var(--bg);border:2px solid var(--muted)}
-.rail time{font:700 .95rem var(--h);margin-right:.5rem}
-.rail .txt{overflow-wrap:anywhere}
-.del{flex:none;min-height:2.75rem;min-width:2.75rem;padding:0 .8rem;border-radius:.75rem;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:500 .9rem var(--b);cursor:pointer}
-.del:hover{border-color:var(--accent)}
-.recap{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.2rem 1.4rem}
-ul.plain{padding-left:1.2rem;margin:.8rem 0 0}ul.plain li{margin:.3rem 0}
-footer{background:var(--deep);color:#D9D4CD;padding:2rem 0}
-footer a{text-decoration:none}footer a:hover{text-decoration:underline}
-@media (max-width:480px){.two{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Spécifique à l'app */
+.app-head{padding:clamp(2rem,6vw,3.5rem) 0 var(--sp-5)}
+.app-head h1{font-size:var(--fs-2xl)}
+.app-head p{margin-top:var(--sp-3);color:var(--text-muted)}
+.app-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.app-grid h2,.block h2{font-size:var(--fs-xl);margin-bottom:var(--sp-4)}
+.block{margin-top:var(--sp-7)}
+.daynav{display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+.daynav .title{flex:1;min-width:0}
+.daynav h2{margin:0}
+.daynav .day{font-size:var(--fs-sm);color:var(--text-muted)}
+.icon-btn{flex:none;display:grid;place-items:center;width:var(--target);height:var(--target);border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.icon-btn:hover{border-color:var(--accent-deco);background:var(--accent-soft)}
+.icon-btn svg{width:1.1rem;height:1.1rem}
+.today-btn[hidden]{display:none}
+.head-actions{display:flex;align-items:center;gap:var(--sp-3)}
+.entries{margin-top:var(--sp-2)}
+.entries>li{display:flex;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
+.entries .txt{overflow-wrap:anywhere;padding-top:.2rem}
+.entries .btn{flex:none}
+.recap-line{font:700 var(--fs-lg)/1.3 var(--font-display);letter-spacing:-.015em}
+.hours{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:grid;gap:var(--sp-2)}
+.hours li{display:grid;grid-template-columns:3rem 1fr;align-items:center;gap:var(--sp-3);min-height:1.75rem}
+.hours b{font:700 var(--fs-sm) var(--font-display)}
+.hours .meter{display:block;height:.5rem;border-radius:var(--r-pill);background:var(--accent-deco);min-width:.5rem}
+.hours .none{color:var(--text-muted);font-size:var(--fs-sm)}
+.hours .count{display:flex;align-items:center;gap:var(--sp-3);font-size:var(--fs-sm)}
+.hours .count .meter{flex:none}
+.data-box{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;justify-content:space-between}
+.link-footer{display:inline-flex;align-items:center;min-height:var(--target-sm)}
+@media (max-width:52rem){.app-grid{grid-template-columns:1fr}}
+@media (max-width:30rem){.btn-row .btn{flex:1 1 100%}.entries>li{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header>
- <div class="wrap bar">
-  <a class="logo" href="/" aria-label="Mymora, retour à l’accueil">
-   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#9C6F58"/><path d="M9 8v14M9 11h5M9 15h8M9 19h4" stroke="#EFEDE9" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="21" cy="11" r="2.2" fill="#EFEDE9"/></svg>Mymora</a>
-  <a class="btn ghost" href="/">Accueil</a>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+ <div class="container bar" style="--container:64rem">
+  <a class="logo" href="/" aria-label="Mymora, retour à l’accueil"><img src="/favicon.svg" alt="" width="36" height="36">Mymora</a>
+  <div class="head-actions"><span class="badge badge--next">Version d’essai</span><a class="btn btn--quiet" href="/">Accueil</a></div>
  </div>
 </header>
-<main class="wrap">
- <h1>Ta journée, heure par heure</h1>
- <p class="intro">Version web d’essai. Tes entrées restent sur cet appareil, dans ton navigateur : rien n’est envoyé.</p>
 
- <section aria-labelledby="t-saisie">
-  <h2 id="t-saisie">Qu’as-tu fait ?</h2>
-  <p class="guide"><strong>Quoi dire :</strong> ce que tu as fait, l’heure, où tu étais, avec qui, et comment tu t’es senti (facultatif).</p>
-  <form id="f" novalidate>
-   <div class="two">
-    <div><label for="d">Jour</label><input type="date" id="d"></div>
-    <div><label for="t">Heure</label><input type="time" id="t"></div>
+<main id="main" tabindex="-1" class="container" style="--container:64rem">
+ <div class="app-head">
+  <h1>Ta journée, heure par heure</h1>
+  <p>Version web d’essai. Tes entrées restent sur cet appareil, dans ton navigateur : rien n’est envoyé.</p>
+ </div>
+
+ <div class="notice notice--error" id="storeWarn" role="alert" hidden style="margin-bottom:var(--sp-5)"><span>Le stockage de ce navigateur est bloqué (navigation privée ?). Tes entrées ne seront pas conservées après la fermeture de l’onglet. Pense à les exporter.</span></div>
+
+ <div class="app-grid">
+  <section aria-labelledby="t-saisie">
+   <h2 id="t-saisie">Qu’as-tu fait ?</h2>
+   <div class="panel">
+    <p class="tip"><strong>Quoi dire :</strong> ce que tu as fait, l’heure, où tu étais, avec qui, et comment tu t’es senti (facultatif).</p>
+    <form id="f" novalidate>
+     <div class="fields-2">
+      <div class="field"><label class="label" for="d">Jour</label><input class="input" type="date" id="d" aria-describedby="dErr"><p class="field-error" id="dErr"></p></div>
+      <div class="field"><label class="label" for="t">Heure</label><input class="input" type="time" id="t" aria-describedby="tErr"><p class="field-error" id="tErr"></p></div>
+     </div>
+     <div class="field">
+      <label class="label" for="x">Ta réponse</label>
+      <textarea class="input" id="x" aria-describedby="xErr" placeholder="Ex. : courses à l’épicerie avec Léa"></textarea>
+      <p class="field-error" id="xErr"></p>
+     </div>
+     <div class="btn-row" style="margin-top:var(--sp-5)"><button class="btn btn--block" type="submit">Enregistrer</button></div>
+    </form>
    </div>
-   <label for="x">Ta réponse</label>
-   <textarea id="x" placeholder="Ex. : courses à l’épicerie avec Léa"></textarea>
-   <div class="row"><button class="btn" type="submit">Enregistrer</button></div>
-   <div class="msg" id="m" role="status" aria-live="polite"></div>
-  </form>
- </section>
+  </section>
 
- <section aria-labelledby="t-jour">
-  <h2 id="t-jour">Ta journée</h2>
-  <ul class="rail" id="rail" aria-label="Entrées du jour choisi"></ul>
- </section>
+  <section aria-labelledby="t-jour">
+   <div class="daynav">
+    <button class="icon-btn" id="prev" type="button" aria-label="Jour précédent"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L6 10l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+    <div class="title"><h2 id="t-jour">Ta journée</h2><p class="day" id="dayLabel" aria-live="polite"></p></div>
+    <button class="icon-btn" id="next" type="button" aria-label="Jour suivant"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+   </div>
+   <div class="btn-row" style="margin-bottom:var(--sp-3)"><button class="btn btn--quiet today-btn" id="today" type="button" hidden>Revenir à aujourd’hui</button></div>
+   <ul class="rail entries" id="rail" aria-label="Entrées du jour choisi"></ul>
+  </section>
+ </div>
 
- <section aria-labelledby="t-recap">
+ <section class="block" aria-labelledby="t-recap">
   <h2 id="t-recap">Récap</h2>
-  <div class="recap" id="recap"></div>
+  <div class="panel" id="recap"></div>
  </section>
 
- <section aria-labelledby="t-data">
+ <section class="block" aria-labelledby="t-data" style="margin-bottom:var(--sp-8)">
   <h2 id="t-data">Tes données</h2>
-  <p class="intro" style="margin-top:0">Elles ne quittent jamais cet appareil. Exporte-les pour en garder une copie.</p>
-  <div class="row"><button class="btn ghost" id="exp" type="button">Exporter (JSON)</button><button class="btn ghost" id="clr" type="button">Tout effacer</button></div>
+  <div class="panel data-box">
+   <p class="muted" style="max-width:36rem">Elles ne quittent jamais cet appareil. Exporte-les pour en garder une copie.</p>
+   <div class="btn-row"><button class="btn btn--secondary" id="exp" type="button">Exporter (JSON)</button><button class="btn btn--secondary" id="clr" type="button">Tout effacer</button></div>
+  </div>
  </section>
 </main>
-<footer>
- <div class="wrap"><a href="/">← Retour à l’accueil de Mymora</a></div>
+
+<footer class="site-footer theme-dark">
+ <div class="container" style="--container:64rem"><a class="link-footer" href="/">← Retour à l’accueil de Mymora</a></div>
 </footer>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"><span class="toast__text" id="toastText"></span><button class="toast__btn" id="toastAct" type="button" hidden></button><button class="toast__btn" id="toastX" type="button" aria-label="Fermer le message">✕</button></div>
+
+<dialog class="dialog" id="dlg" aria-labelledby="dlgT" aria-describedby="dlgD">
+ <h2 id="dlgT">Tout effacer ?</h2>
+ <p id="dlgD"></p>
+ <div class="btn-row"><button class="btn btn--secondary" id="dlgNo" type="button" autofocus>Annuler</button><button class="btn btn--danger" id="dlgYes" type="button">Tout effacer</button></div>
+</dialog>
 
 <script>
 (function(){
  var KEY='mymora:v1',data={entries:[]};
  var $=function(i){return document.getElementById(i)};
- var dEl=$('d'),tEl=$('t'),xEl=$('x'),mEl=$('m'),rail=$('rail'),recapEl=$('recap');
+ var dEl=$('d'),tEl=$('t'),xEl=$('x'),rail=$('rail'),recapEl=$('recap');
+ var errs={d:$('dErr'),t:$('tErr'),x:$('xErr')},inputs={d:dEl,t:tEl,x:xEl};
  function pad(n){return (n<10?'0':'')+n}
- function today(){var n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())}
+ function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+ function today(){return iso(new Date())}
  function nowTime(){var n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())}
  function fmt(t){return t.slice(0,2).replace(/^0/,'')+'h'+t.slice(3)}
  function plural(n){return n+(n>1?' entrées':' entrée')}
- function msg(kind,text){mEl.className='msg '+kind;mEl.textContent=text}
+ function fromIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+
+ /* Messages */
+ var toastT=null;
+ function toast(kind,text,act){
+  clearTimeout(toastT);
+  var el=$('toast'),a=$('toastAct');
+  $('toastText').textContent=(kind==='ok'?'✓ ':kind==='err'?'⚠ ':'')+text;
+  if(act){a.textContent=act.label;a.hidden=false;a.onclick=function(){el.hidden=true;act.run()}}else{a.hidden=true;a.onclick=null}
+  el.hidden=false;
+  if(kind!=='err')toastT=setTimeout(function(){el.hidden=true},act?9000:6000);
+ }
+ $('toastX').addEventListener('click',function(){clearTimeout(toastT);$('toast').hidden=true});
+ function fieldError(k,text){
+  if(text){errs[k].textContent=text;errs[k].classList.add('is-visible');inputs[k].setAttribute('aria-invalid','true')}
+  else{errs[k].textContent='';errs[k].classList.remove('is-visible');inputs[k].removeAttribute('aria-invalid')}
+ }
+
+ /* Données */
  function load(){var fresh={entries:[]};try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.entries))fresh=d}}catch(e){}data=fresh}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){return false}}
+ function storageOk(){try{var k='mymora:test';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch(e){return false}}
  var dTouched=false,tTouched=false;
  function refreshClock(){if(!dTouched)dEl.value=today();if(!tTouched)tEl.value=nowTime()}
- function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){return false}}
  function day(){return data.entries.filter(function(e){return e.date===dEl.value}).sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0})}
+
+ /* Affichage */
  function render(){
-  var list=day();
+  var list=day(),cur=dEl.value;
+  $('dayLabel').textContent=cur?fromIso(cur).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+  $('today').hidden=!cur||cur===today();
   rail.textContent='';
   if(!list.length){
-   var li=document.createElement('li');li.className='empty';
+   var li=document.createElement('li');li.className='is-empty';
    li.textContent='Aucune entrée ce jour-là. Écris ce que tu as fait depuis tout à l’heure : une phrase suffit.';
    rail.appendChild(li)
   }
@@ -141,11 +178,16 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
    var li=document.createElement('li'),box=document.createElement('span'),tm=document.createElement('time'),tx=document.createElement('span'),b=document.createElement('button');
    box.className='txt';tm.textContent=fmt(e.time);tm.setAttribute('datetime',e.time);tx.textContent=e.text;
    box.appendChild(tm);box.appendChild(tx);
-   b.type='button';b.className='del';b.textContent='Supprimer';b.setAttribute('aria-label','Supprimer l’entrée de '+fmt(e.time));
+   b.type='button';b.className='btn btn--quiet';b.textContent='Supprimer';b.setAttribute('aria-label','Supprimer l’entrée de '+fmt(e.time));
    b.addEventListener('click',function(){
     load();
     data.entries=data.entries.filter(function(x){return x.id!==e.id});
-    if(!save())msg('err','Suppression non enregistrée : le stockage de ce navigateur est bloqué.');
+    if(!save()){toast('err','Suppression non enregistrée : le stockage de ce navigateur est bloqué.')}
+    else toast('ok','Entrée de '+fmt(e.time)+' supprimée.',{label:'Annuler',run:function(){
+     load();data.entries.push(e);
+     if(!save())toast('err','Impossible de restaurer : le stockage de ce navigateur est bloqué.');
+     else{render();toast('ok','Entrée restaurée.')}
+    }});
     render()
    });
    li.appendChild(box);li.appendChild(b);rail.appendChild(li)
@@ -155,54 +197,92 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
  function recap(list){
   recapEl.textContent='';
   var p=document.createElement('p');
-  if(!list.length){p.textContent='Le récap apparaît dès ta première entrée du jour.';recapEl.appendChild(p);return}
-  var first=list[0].time,last=list[list.length-1].time,by={};
-  p.textContent=plural(list.length)+', de '+fmt(first)+' à '+fmt(last)+'.';
+  if(!list.length){p.className='empty';p.textContent='Le récap apparaît dès ta première entrée du jour.';recapEl.appendChild(p);return}
+  var first=list[0].time,last=list[list.length-1].time,by={},max=0;
+  p.className='recap-line';p.textContent=plural(list.length)+', de '+fmt(first)+' à '+fmt(last)+'.';
   recapEl.appendChild(p);
-  list.forEach(function(e){var h=+e.time.slice(0,2);by[h]=(by[h]||0)+1});
-  var ul=document.createElement('ul');ul.className='plain';
+  list.forEach(function(e){var h=+e.time.slice(0,2);by[h]=(by[h]||0)+1;if(by[h]>max)max=by[h]});
+  var ul=document.createElement('ul');ul.className='hours';
   for(var h=+first.slice(0,2);h<=+last.slice(0,2);h++){
-   var li=document.createElement('li');
-   li.textContent=h+'h : '+(by[h]?plural(by[h]):'non renseigné');
-   ul.appendChild(li)
+   var li=document.createElement('li'),lab=document.createElement('b'),val=document.createElement('span');
+   lab.textContent=h+'h';
+   if(by[h]){
+    val.className='count';
+    var bar=document.createElement('span');bar.className='meter';bar.setAttribute('aria-hidden','true');bar.style.width=(by[h]/max*8+.5)+'rem';
+    val.appendChild(bar);val.appendChild(document.createTextNode(plural(by[h])))
+   }else{val.className='none';val.textContent='non renseigné'}
+   li.appendChild(lab);li.appendChild(val);ul.appendChild(li)
   }
   recapEl.appendChild(ul)
  }
+
+ /* Saisie */
+ ['d','t','x'].forEach(function(k){inputs[k].addEventListener('input',function(){fieldError(k,'')})});
  $('f').addEventListener('submit',function(ev){
   ev.preventDefault();
   refreshClock();
-  var text=xEl.value.trim();
-  if(!dEl.value){msg('err','Choisis le jour.');dEl.focus();return}
-  if(!tEl.value){msg('err','Indique l’heure.');tEl.focus();return}
-  if(!text){msg('err','Écris d’abord ce que tu as fait.');xEl.focus();return}
+  var text=xEl.value.trim(),bad=null;
+  ['d','t','x'].forEach(function(k){fieldError(k,'')});
+  if(!dEl.value){fieldError('d','Choisis le jour.');bad=bad||dEl}
+  if(!tEl.value){fieldError('t','Indique l’heure.');bad=bad||tEl}
+  if(!text){fieldError('x','Écris d’abord ce que tu as fait.');bad=bad||xEl}
+  if(bad){bad.focus();return}
   var entry={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),date:dEl.value,time:tEl.value,text:text};
   load();
   data.entries.push(entry);
-  if(!save()){data.entries.pop();msg('err','Impossible d’enregistrer : le stockage de ce navigateur est bloqué (navigation privée ?).');return}
-  xEl.value='';tTouched=false;tEl.value=nowTime();render();msg('ok','Enregistré.')
+  if(!save()){data.entries.pop();toast('err','Impossible d’enregistrer : le stockage de ce navigateur est bloqué (navigation privée ?).');return}
+  xEl.value='';tTouched=false;tEl.value=nowTime();render();
+  var offscreen=rail.getBoundingClientRect().top>window.innerHeight;
+  toast('ok','Enregistré.',offscreen?{label:'Voir',run:function(){$('t-jour').scrollIntoView({behavior:'smooth'})}}:null)
  });
  dEl.addEventListener('input',function(){dTouched=true});
  tEl.addEventListener('input',function(){tTouched=true});
  dEl.addEventListener('change',render);
+
+ /* Changer de jour */
+ function shift(n){
+  var base=dEl.value?fromIso(dEl.value):new Date();
+  base.setDate(base.getDate()+n);
+  dEl.value=iso(base);dTouched=true;fieldError('d','');render()
+ }
+ $('prev').addEventListener('click',function(){shift(-1)});
+ $('next').addEventListener('click',function(){shift(1)});
+ $('today').addEventListener('click',function(){dTouched=false;dEl.value=today();render()});
+
+ /* Export et suppression totale */
  $('exp').addEventListener('click',function(){
   load();
   var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='mymora-export.json';
   document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},1000)
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  toast('ok','Export téléchargé.')
  });
+ var dlg=$('dlg');
+ function clearAll(){
+  load();data.entries=[];
+  if(!save())toast('err','Effacement non enregistré : le stockage de ce navigateur est bloqué.');
+  else toast('ok','Toutes les entrées ont été effacées.');
+  render()
+ }
  $('clr').addEventListener('click',function(){
   load();
-  if(!data.entries.length){msg('err','Il n’y a rien à effacer.');return}
-  if(!confirm('Effacer toutes tes entrées de cet appareil ? Cette action est définitive.'))return;
-  data.entries=[];
-  if(!save())msg('err','Effacement non enregistré : le stockage de ce navigateur est bloqué.');else msg('ok','Toutes les entrées ont été effacées.');
-  render()
+  if(!data.entries.length){toast('err','Il n’y a rien à effacer.');return}
+  var n=data.entries.length;
+  if(!dlg.showModal){if(confirm('Effacer toutes tes entrées de cet appareil ? Cette action est définitive.'))clearAll();return}
+  $('dlgD').textContent='Cela supprime '+(n>1?'tes '+n+' entrées':'ton entrée')+' de cet appareil. Exporte-les d’abord si tu veux en garder une copie. Cette action est définitive.';
+  dlg.showModal()
  });
+ $('dlgNo').addEventListener('click',function(){dlg.close()});
+ $('dlgYes').addEventListener('click',function(){dlg.close();clearAll()});
+ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+ /* Synchronisation */
  window.addEventListener('storage',function(e){if(e.key===KEY||e.key===null){load();render()}});
  function resync(){load();refreshClock();render()}
  window.addEventListener('pageshow',function(e){if(e.persisted)resync()});
  document.addEventListener('visibilitychange',function(){if(!document.hidden)resync()});
+ if(!storageOk())$('storeWarn').hidden=false;
  load();refreshClock();render();
 })();
 </script>
