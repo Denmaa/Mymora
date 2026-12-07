@@ -206,7 +206,7 @@
   </div>
   <button class="btn btn--block" id="wlBtn" type="submit">Préviens-moi du lancement</button>
   <div class="status" id="wlMsg" role="status" aria-live="polite"></div>
-  <p class="hint" id="emailHint">Ton e-mail sert uniquement à te prévenir du lancement de Mymora. Pour le faire supprimer : <a href="mailto:timdenismathieu@gmail.com">timdenismathieu@gmail.com</a></p>
+  <p class="hint" id="emailHint">Ton e-mail sert uniquement à te prévenir du lancement de Mymora. Pour le faire supprimer : <a href="mailto:contact@mymora.xyz">contact@mymora.xyz</a></p>
  </form>
 </div></section>
 </main>
@@ -290,7 +290,7 @@
    .then(function(r){
     busy(false);
     if(r.ok){form.reset();wlState('ok','C’est noté. Tu recevras un e-mail au lancement.')}
-    else{wlState('err','L’envoi a échoué. Réessaie, ou écris à timdenismathieu@gmail.com.')}
+    else{wlState('err','L’envoi a échoué. Réessaie, ou écris à contact@mymora.xyz.')}
    })
    .catch(function(){busy(false);form.submit()});
  });
