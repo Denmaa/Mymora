@@ -249,9 +249,14 @@
   <!-- panneau « data-box » : texte + boutons -->
   <div class="panel data-box">
    <!-- phrase d'explication ; class="muted" = discrète ; style = largeur max 36 rem -->
-   <p class="muted" style="max-width:36rem">Elles ne quittent jamais cet appareil. Exporte-les pour en garder une copie.</p>
+   <p class="muted" style="max-width:36rem">Elles ne quittent jamais cet appareil. Exporte-les pour en garder une copie. Sur un nouvel appareil, importe ton fichier d’export pour retrouver ton journal : tes entrées déjà présentes sont conservées et rien n’est ajouté en double.</p>
    <!-- deux boutons : « Exporter (JSON) » (id="exp") télécharge un fichier ; « Tout effacer » (id="clr") supprime tout après confirmation ; btn--secondary = bouton contour -->
-   <div class="btn-row"><button class="btn btn--secondary" id="exp" type="button">Exporter (JSON)</button><button class="btn btn--secondary" id="clr" type="button">Tout effacer</button></div>
+   <div class="btn-row"><button class="btn btn--secondary" id="exp" type="button">Exporter (JSON)</button>
+    <!-- NOUVEAU : bouton « Importer (JSON) » (id="imp"). Il ouvre le choix de fichier du téléphone ou de l'ordinateur -->
+    <button class="btn btn--secondary" id="imp" type="button">Importer (JSON)</button>
+    <!-- NOUVEAU : champ de choix de fichier, CACHÉ (hidden) : on ne voit que le bouton ci-dessus. type="file" = choisir un fichier ; accept = n'accepte que les fichiers .json ; aria-label = nom lu par les lecteurs d'écran -->
+    <input type="file" id="impFile" accept="application/json,.json" hidden aria-label="Choisir un fichier d’export Mymora (.json)">
+    <button class="btn btn--secondary" id="clr" type="button">Tout effacer</button></div>
   <!-- fin du panneau -->
   </div>
  <!-- fin de la section -->
@@ -584,6 +589,81 @@
  $('dlgNo').addEventListener('click',function(){dlg.close()});                  /* « Annuler » : ferme la fenêtre */
  $('dlgYes').addEventListener('click',function(){dlg.close();clearAll()});      /* « Tout effacer » : ferme puis efface */
  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});      /* clic sur le voile autour de la fenêtre : la ferme */
+
+ /* ---------- NOUVEAU : Import d'un fichier d'export (retrouver son journal sur un autre appareil) ---------- */
+ var impBtn=$('imp'),                /* impBtn = le bouton « Importer (JSON) » */
+     impFile=$('impFile'),           /* impFile = le champ de choix de fichier (caché) */
+     MAX_FILE=5*1024*1024;           /* MAX_FILE = taille maximale acceptée : 5 Mo (5 × 1024 × 1024 octets) ; au-delà, ce n'est pas un export Mymora */
+ /* validDate(s) : vrai seulement si s est un texte « AAAA-MM-JJ » qui existe vraiment au calendrier (refuse « 2026-02-31 ») */
+ function validDate(s){
+  if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;   /* typeof = le type de la valeur ; /…/.test(s) = « s a-t-il cette forme ? » (\d = un chiffre) */
+  return iso(fromIso(s))===s                                              /* on convertit en vraie date puis on revient en texte : si on retrouve s, la date existe */
+ }
+ /* validTime(s) : vrai seulement si s est un texte « HH:MM » entre 00:00 et 23:59 */
+ function validTime(s){return typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s)}
+ /* keyOf(e) : « empreinte » d'une entrée (jour + heure + texte) ; deux entrées de même empreinte sont la même entrée */
+ function keyOf(e){return e.date+'|'+e.time+'|'+e.text}
+ /* cleanEntry(raw) : reconstruit une entrée PROPRE à partir d'une entrée du fichier, ou rend null si elle est inutilisable */
+ function cleanEntry(raw){
+  if(!raw||typeof raw!=='object')return null;                              /* pas une fiche : on rejette */
+  var text=typeof raw.text==='string'?raw.text.trim():'';                  /* texte sans espaces autour ; vide si ce n'est pas du texte */
+  if(!validDate(raw.date)||!validTime(raw.time)||!text)return null;        /* date, heure ou texte invalide : on rejette */
+  /* on garde l'identifiant du fichier s'il est un texte raisonnable ; sinon on en fabrique un nouveau (comme à la saisie) */
+  var id=(typeof raw.id==='string'&&raw.id&&raw.id.length<=64)?raw.id:Date.now()+'-'+Math.random().toString(36).slice(2,7);
+  return {id:id,date:raw.date,time:raw.time,text:text}                     /* on ne recopie QUE ces 4 champs : tout le reste du fichier est ignoré */
+ }
+ /* importText(txt) : lit le contenu du fichier (txt), fusionne sans doublon, enregistre, et prévient la personne */
+ function importText(txt){
+  var parsed;                                                              /* parsed = le fichier transformé en vraie fiche de données */
+  try{parsed=JSON.parse(txt)}catch(e){                                     /* JSON.parse échoue si le fichier n'est pas du JSON : on prévient et on s'arrête */
+   toast('err','Ce fichier n’est pas un export Mymora : je n’ai pas pu le lire.');return
+  }
+  if(!parsed||!Array.isArray(parsed.entries)){                             /* du JSON, mais pas la forme attendue (une fiche avec une liste « entries ») */
+   toast('err','Ce fichier n’est pas un export Mymora : il ne contient pas d’entrées.');return
+  }
+  load();                                                                  /* relit le journal actuel de cet appareil */
+  var before=data.entries.slice(),                                         /* before = copie de sécurité de la liste actuelle (slice() copie) pour pouvoir revenir en arrière */
+      seenId=Object.create(null),                                          /* seenId = carnet des identifiants déjà connus (Object.create(null) = carnet vide, sans mots réservés) */
+      seenKey=Object.create(null),                                         /* seenKey = carnet des empreintes déjà connues */
+      added=[],                                                            /* added = les entrées réellement nouvelles */
+      dup=0,                                                               /* dup = nombre d'entrées ignorées car déjà présentes */
+      bad=0;                                                               /* bad = nombre d'entrées ignorées car invalides */
+  data.entries.forEach(function(e){seenId[e.id]=true;seenKey[keyOf(e)]=true});   /* on note ce que le journal contient déjà */
+  parsed.entries.forEach(function(raw){                                    /* pour CHAQUE entrée du fichier… */
+   var e=cleanEntry(raw);
+   if(!e){bad++;return}                                                    /* …invalide : on compte et on passe à la suivante */
+   if(seenId[e.id]||seenKey[keyOf(e)]){dup++;return}                       /* …déjà connue (même identifiant OU même jour+heure+texte) : on compte et on passe */
+   seenId[e.id]=true;seenKey[keyOf(e)]=true;added.push(e)                  /* …nouvelle : on la note et on la met de côté */
+  });
+  if(!added.length){                                                       /* rien de nouveau à ajouter */
+   if(dup)toast('ok','Rien à ajouter : toutes les entrées de ce fichier sont déjà dans ton journal.');
+   else toast('err','Ce fichier ne contient aucune entrée utilisable.');
+   return
+  }
+  data.entries=data.entries.concat(added);                                 /* concat = colle les nouvelles entrées à la suite des anciennes (les anciennes sont gardées) */
+  if(!save()){                                                             /* si l'enregistrement échoue… */
+   data.entries=before;                                                    /* …on remet la liste d'avant */
+   toast('err','Import non enregistré : le stockage de ce navigateur est bloqué (navigation privée ?).');return
+  }
+  var last=added.reduce(function(m,e){return e.date>m?e.date:m},added[0].date);   /* last = la date la plus récente parmi les entrées ajoutées (reduce = garde la plus grande) */
+  render();                                                                /* redessine la journée affichée */
+  /* message final : « 12 entrées ajoutées, 3 déjà présentes ignorées, 1 non valide ignorée. » */
+  var msg=added.length+(added.length>1?' entrées ajoutées':' entrée ajoutée');
+  if(dup)msg+=', '+dup+(dup>1?' déjà présentes ignorées':' déjà présente ignorée');
+  if(bad)msg+=', '+bad+(bad>1?' non valides ignorées':' non valide ignorée');
+  /* si les entrées ajoutées ne sont pas sur le jour affiché, on propose un bouton « Voir » qui va au jour le plus récent importé */
+  toast('ok',msg+'.',last!==dEl.value?{label:'Voir',run:function(){dEl.value=last;dTouched=true;render();$('t-jour').scrollIntoView({behavior:'smooth'})}}:null)
+ }
+ impBtn.addEventListener('click',function(){impFile.click()});             /* clic sur « Importer (JSON) » : ouvre le choix de fichier */
+ impFile.addEventListener('change',function(){                             /* « change » = la personne vient de choisir un fichier */
+  var f=impFile.files&&impFile.files[0];                                   /* f = le fichier choisi (le premier) */
+  if(!f)return;                                                            /* aucun fichier : on ne fait rien */
+  if(f.size>MAX_FILE){impFile.value='';toast('err','Ce fichier est trop gros pour être un export Mymora (5 Mo maximum).');return}   /* trop gros : refus */
+  var r=new FileReader();                                                  /* r = le « lecteur de fichier » du navigateur */
+  r.onload=function(){impFile.value='';importText(String(r.result))};      /* quand la lecture est finie : on vide le champ (pour pouvoir choisir le même fichier une 2e fois) puis on importe le texte */
+  r.onerror=function(){impFile.value='';toast('err','Impossible de lire ce fichier.')};   /* si la lecture échoue : message */
+  r.readAsText(f)                                                          /* lance la lecture du fichier comme du texte */
+ });
 
  /* ---------- Synchronisation (garder la page à jour) ---------- */
  /* si les données changent dans un autre onglet (événement « storage »), on relit et on redessine */
