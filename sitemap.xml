@@ -1,12 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Ligne 1 : declaration XML. version = version du format ; encoding UTF-8 = accents autorises. -->
+<!-- sitemap.xml = PLAN DU SITE donne aux moteurs de recherche (Google...) pour qu'ils trouvent les pages. -->
+<!-- LEXIQUE : une balise s'ouvre <x> et se ferme </x> ; ce qui est entre les deux est sa valeur. -->
+<!-- urlset = la liste de toutes les pages ; xmlns = adresse officielle du standard sitemap (ne pas modifier). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- url = une page du site -->
   <url>
+    <!-- loc = adresse complete de la page (ici l'accueil) -->
     <loc>https://mymora.xyz/</loc>
+    <!-- lastmod = date de derniere modification, au format AAAA-MM-JJ : a mettre a jour quand la page change -->
     <lastmod>2026-12-04</lastmod>
+    <!-- priority = importance de la page de 0.0 a 1.0 (1.0 = la plus importante) -->
     <priority>1.0</priority>
   </url>
+  <!-- deuxieme page : l'application -->
   <url>
+    <!-- adresse de la page de l'appli -->
     <loc>https://mymora.xyz/app.html</loc>
+    <!-- date de derniere modification -->
     <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>

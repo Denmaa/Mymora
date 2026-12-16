@@ -1,46 +1,128 @@
 <!DOCTYPE html>
+<!-- ============================================================================
+     merci.html — PAGE « MERCI » (VERSION COMMENTÉE POUR DÉBUTANT)
+     Cette page s'affiche après le paiement. Chaque ligne de code est précédée d'un
+     commentaire qui l'explique (sauf la toute première ligne, expliquée juste ici).
+
+     « <!DOCTYPE html> » (ligne 1) = indique au navigateur : « ce document est une page web moderne (HTML5) ».
+     Il doit rester la toute première ligne de la page.
+
+     LEXIQUE HTML (à connaître pour tout le fichier) :
+     - Une BALISE est un mot entre chevrons, ex. <p>. Elle s'ouvre avec <p> et se ferme avec </p> ;
+       ce qui est entre les deux est son CONTENU. Certaines balises n'ont pas de fermeture (<meta>, <link>, <img>, <input>).
+     - Un ATTRIBUT est un réglage écrit dans la balise ouvrante : nom="valeur". Ex. : <a href="/"> ;
+       « href » est l'attribut, « / » sa valeur.
+     - class="..." = étiquette de style (voir mymora.css). id="..." = nom unique d'un élément.
+     - style="..." = réglages de style écrits directement sur la balise.
+     - aria-xxx / role = informations pour les lecteurs d'écran (personnes aveugles ou malvoyantes).
+     - Un TEXTE ENTRE BALISES est ce que le visiteur lit : vous pouvez le réécrire librement.
+     - Un COMMENTAIRE (comme celui-ci) est ignoré par le navigateur.
+     COMMENT MODIFIER : changez le texte ou la valeur voulue (sans toucher aux < > " "), enregistrez, rechargez.
+     ============================================================================= -->
+
+<!-- <html> = balise racine qui contient toute la page ; lang="fr" = la page est écrite en français (aide les lecteurs d'écran et les moteurs de recherche) -->
 <html lang="fr">
+<!-- <head> = « en-tête technique » : informations sur la page, qui ne s'affichent pas dans la page elle-même -->
 <head>
+<!-- <meta charset="utf-8"> = jeu de caractères UTF-8 : permet d'afficher correctement é, è, à, ’, ✓… -->
 <meta charset="utf-8">
+<!-- name="viewport" = règle l'affichage sur téléphone ; width=device-width = largeur de la page = largeur de l'écran ; initial-scale=1 = zoom normal ; viewport-fit=cover = utilise tout l'écran (encoche comprise) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- name="robots" content="noindex" = demande aux moteurs de recherche (Google…) de NE PAS afficher cette page dans leurs résultats -->
 <meta name="robots" content="noindex">
+<!-- <title> = titre de l'onglet du navigateur (modifiable librement) ; « – » est un tiret long -->
 <title>Merci – Mymora</title>
+<!-- name="theme-color" = couleur de la barre du navigateur sur téléphone ; media="(prefers-color-scheme: light)" = seulement si l'appareil est en mode clair -->
 <meta name="theme-color" content="#F3EEE7" media="(prefers-color-scheme: light)">
+<!-- même chose pour le mode sombre (dark) -->
 <meta name="theme-color" content="#292725" media="(prefers-color-scheme: dark)">
+<!-- <link rel="icon"> = petite icône de l'onglet ; type = format du fichier (SVG) ; href = chemin du fichier (« / » = racine du site) -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!-- rel="preconnect" = prépare à l'avance la connexion à Google Fonts pour que les polices se chargent plus vite -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- idem pour le serveur qui fournit les fichiers de polices ; crossorigin = requis pour les polices -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- charge les polices « Bricolage Grotesque » (titres) et « Inter » (texte) depuis Google Fonts ; display=swap = affiche d'abord une police de secours puis échange -->
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- rel="stylesheet" = charge la feuille de style du site (mymora.css) : tout l'aspect visuel vient de là -->
 <link rel="stylesheet" href="mymora.css">
+<!-- <style> = ouvre un bloc de CSS propre à cette page (réglages spécifiques à la page « Merci ») -->
 <style>
-.thanks{padding:clamp(3rem,10vw,6rem) 0}
-.thanks h1{font-size:var(--fs-2xl);margin:var(--sp-5) 0 var(--sp-4)}
-.check{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--accent);color:var(--on-accent)}
+/* .thanks = bloc principal de la page */
+.thanks{
+  /* padding = marge intérieure ; clamp(3rem,10vw,6rem) = entre 3 et 6 rem selon la largeur d'écran ; 0 = rien à gauche/droite */
+  padding:clamp(3rem,10vw,6rem) 0;
+}
+/* « .thanks h1 » = le titre h1 situé DANS .thanks */
+.thanks h1{
+  font-size:var(--fs-2xl);               /* taille du titre : très grand */
+  margin:var(--sp-5) 0 var(--sp-4);      /* marges extérieures : 1,5 rem au-dessus, 0 sur les côtés, 1 rem en dessous */
+}
+/* .check = pastille ronde qui contient la coche de validation */
+.check{
+  display:grid;                 /* disposition en grille… */
+  place-items:center;           /* …pour centrer la coche au milieu du rond */
+  width:3.5rem;                 /* largeur */
+  height:3.5rem;                /* hauteur (égale à la largeur = carré, arrondi ensuite en cercle) */
+  border-radius:50%;            /* 50 % = cercle parfait */
+  background:var(--accent);     /* fond = couleur d'accent (cuivre) */
+  color:var(--on-accent);       /* couleur de la coche (elle prend la couleur du texte via currentColor) */
+}
+/* « .check svg » = le dessin (SVG) de la coche à l'intérieur de la pastille */
 .check svg{width:1.6rem;height:1.6rem}
+/* « .thanks .btn » = le bouton dans le bloc : espace de 1,5 rem au-dessus et en dessous, 0 sur les côtés */
 .thanks .btn{margin:var(--sp-5) 0}
+/* « .thanks .after » = dernière ligne (contact) : espace au-dessus */
 .thanks .after{margin-top:var(--sp-5)}
 </style>
+<!-- </head> = fin de l'en-tête technique -->
 </head>
+<!-- <body> = tout ce qui s'affiche dans la page -->
 <body>
+<!-- lien « Aller au contenu » : invisible sauf au clavier (touche Tab), il permet de sauter l'en-tête ; class="skip" = style (mymora.css) ; href="#main" = saute vers l'élément dont l'id est « main » -->
 <a class="skip" href="#main">Aller au contenu</a>
+<!-- <header> = en-tête visible de la page ; class="site-header" = style de l'en-tête collé en haut -->
 <header class="site-header">
+ <!-- <div> = boîte générique ; class="container bar" = deux étiquettes (centrée + disposition en ligne) ; style="--container:46rem" = largeur maximale de cette boîte : 46 rem -->
  <div class="container bar" style="--container:46rem">
+  <!-- <a> = lien ; class="logo" = style du logo ; href="/" = mène à l'accueil ; aria-label = description lue par les lecteurs d'écran -->
   <a class="logo" href="/" aria-label="Mymora, retour à l’accueil"><img src="/favicon.svg" alt="" width="36" height="36">Mymora</a>
+  <!-- ↑ <img> = image ; src = fichier de l'image ; alt="" = vide car image purement décorative ; width/height = taille en pixels ; « Mymora » = texte du logo -->
+  <!-- lien « Accueil » en forme de bouton discret : class="btn btn--quiet" = bouton + variante discrète ; href="/" = retour à l'accueil -->
   <a class="btn btn--quiet" href="/">Accueil</a>
+ <!-- fin de la boîte .container -->
  </div>
+<!-- fin de l'en-tête -->
 </header>
+<!-- <main> = contenu principal ; id="main" = cible du lien « Aller au contenu » ; tabindex="-1" = peut recevoir le focus par programme -->
 <main id="main" tabindex="-1">
+ <!-- boîte centrée de largeur 46 rem ; class="thanks" = les réglages définis plus haut dans <style> -->
  <div class="container thanks" style="--container:46rem">
+  <!-- <span> = zone de texte « en ligne » ; class="check" = pastille ronde ; aria-hidden="true" = ignorée des lecteurs d'écran (décoratif) -->
   <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+  <!-- ↑ <svg> = dessin vectoriel ; viewBox="0 0 24 24" = grille de dessin de 24×24 ; <path d="..."> = tracé de la coche (M = départ, l = lignes) ; stroke="currentColor" = trait de la couleur du texte ; stroke-width="3" = épaisseur ; stroke-linecap/linejoin="round" = bouts et angles arrondis ; fill="none" = pas de remplissage -->
+  <!-- <h1> = titre principal de la page (texte modifiable) -->
   <h1>Merci, ton paiement est bien passé.</h1>
+  <!-- <p> = paragraphe de texte (modifiable) -->
   <p>Tu peux ouvrir dès maintenant la version web d’essai de Mymora : note ce que tu as fait et retrouve ta journée heure par heure. Tes données restent sur ton appareil.</p>
+  <!-- bouton-lien vers l'application ; href="/app.html" = adresse de la page de l'appli -->
   <a class="btn" href="/app.html">Ouvrir Mymora</a>
+  <!-- encadré d'information bleu : class="notice notice--info" ; style="max-width:none" = pas de limite de largeur -->
   <p class="notice notice--info" style="max-width:none">Le paiement est actuellement en phase de test : aucun prélèvement réel n’a été effectué.</p>
+  <!-- dernière ligne : class="after" = espace au-dessus (défini dans <style>) ; <a href="mailto:..."> = lien qui ouvre l'application de messagerie vers cette adresse e-mail -->
   <p class="after">Une question ? Écris à <a href="mailto:timdenismathieu@gmail.com">timdenismathieu@gmail.com</a>. <a href="/">Retour à l’accueil</a></p>
+ <!-- fin de la boîte centrée -->
  </div>
+<!-- fin du contenu principal -->
 </main>
+<!-- <footer> = pied de page ; class="site-footer theme-dark" = style du pied de page + thème sombre forcé -->
 <footer class="site-footer theme-dark">
+ <!-- boîte centrée du pied de page -->
  <div class="container" style="--container:46rem"><a href="/" style="display:inline-flex;align-items:center;min-height:2.75rem">← Retour à l’accueil de Mymora</a></div>
+ <!-- ↑ lien de retour ; style="display:inline-flex;align-items:center;min-height:2.75rem" = boîte souple centrée verticalement, d'au moins 2,75 rem de haut (zone facile à toucher) ; « ← » = flèche gauche -->
+<!-- fin du pied de page -->
 </footer>
+<!-- fin du corps de la page -->
 </body>
+<!-- fin de la page -->
 </html>

@@ -1,290 +1,603 @@
 <!DOCTYPE html>
+<!-- ============================================================================
+     app.html — L'APPLICATION WEB D'ESSAI (VERSION COMMENTÉE POUR DÉBUTANT)
+     Chaque ligne de code est précédée d'un commentaire qui l'explique
+     (sauf la 1re ligne : « <!DOCTYPE html> » = « ceci est une page web moderne »).
+
+     LEXIQUE HTML :
+     - BALISE = mot entre chevrons, ex. <p>. Ouverture <p>, fermeture </p>, le contenu est entre les deux.
+       Sans fermeture : <meta>, <link>, <img>, <input>.
+     - ATTRIBUT = réglage dans la balise ouvrante : nom="valeur" (ex. href="/" ).
+     - class="..." = étiquette de style (définie dans mymora.css) ; id="..." = nom UNIQUE d'un élément
+       (le programme JavaScript s'en sert pour retrouver l'élément).
+     - aria-xxx, role = informations pour les lecteurs d'écran.
+     - hidden = élément caché (le programme peut le montrer plus tard).
+     LEXIQUE CSS (dans <style>) : voir mymora.css, même principe  sélecteur{ propriété:valeur; }.
+     LEXIQUE JAVASCRIPT (dans <script>, tout en bas) : un lexique dédié l'introduit.
+     COMMENT MODIFIER : changez un texte ou une valeur (sans toucher aux < > " " ni aux ;), enregistrez, rechargez.
+     ============================================================================= -->
+
+<!-- html = racine ; lang="fr" = page en français -->
 <html lang="fr">
+<!-- head = informations techniques (non affichées dans la page) -->
 <head>
+<!-- charset="utf-8" = permet les accents et symboles -->
 <meta charset="utf-8">
+<!-- viewport = adaptation au téléphone : largeur = largeur de l'écran, zoom 1, utilisation de tout l'écran -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- title = titre de l'onglet et du résultat Google (modifiable) -->
 <title>Mymora – ta journée, heure par heure</title>
+<!-- name="description" = phrase de présentation montrée par les moteurs de recherche sous le titre (modifiable) -->
 <meta name="description" content="Version web d’essai de Mymora : note ce que tu as fait et retrouve ta journée heure par heure. Tes données restent sur ton appareil.">
+<!-- rel="canonical" = adresse officielle de cette page, pour éviter les doublons dans Google -->
 <link rel="canonical" href="https://mymora.xyz/app.html">
+<!-- theme-color clair : couleur de la barre du navigateur mobile en mode clair -->
 <meta name="theme-color" content="#F3EEE7" media="(prefers-color-scheme: light)">
+<!-- theme-color sombre : même chose en mode sombre -->
 <meta name="theme-color" content="#292725" media="(prefers-color-scheme: dark)">
+<!-- icône SVG de l'onglet (type = format ; href = chemin du fichier) -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!-- icône de secours au format .ico, 48 × 48 pixels (sizes="48x48") pour les anciens navigateurs -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
+<!-- apple-touch-icon = icône utilisée quand on ajoute le site à l'écran d'accueil d'un iPhone -->
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- manifest = fichier qui décrit le site comme une appli installable (nom, icônes, couleurs) : voir site.webmanifest -->
 <link rel="manifest" href="/site.webmanifest">
+<!-- preconnect = prépare la connexion à Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- preconnect du serveur de fichiers de polices ; crossorigin obligatoire pour les polices -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- charge les polices Bricolage Grotesque (titres) et Inter (texte) -->
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- charge la feuille de style commune du site (mymora.css) -->
 <link rel="stylesheet" href="mymora.css">
+<!-- style = ouvre le CSS propre à l'application -->
 <style>
-/* Spécifique à l'app */
-.app-head{padding:clamp(2rem,6vw,3.5rem) 0 var(--sp-5)}
-.app-head h1{font-size:var(--fs-2xl)}
-.app-head p{margin-top:var(--sp-3);color:var(--text-muted)}
-.app-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+/* Spécifique à l'app (commentaire d'origine) */
+
+/* .app-head = en-tête de la page (titre + phrase) */
+.app-head{padding:clamp(2rem,6vw,3.5rem) 0 var(--sp-5)}   /* marge intérieure : haut adaptatif, côtés 0, bas 1,5 rem */
+/* le titre h1 dans .app-head */
+.app-head h1{font-size:var(--fs-2xl)}                     /* taille très grande */
+/* le paragraphe dans .app-head */
+.app-head p{margin-top:var(--sp-3);color:var(--text-muted)}   /* espace au-dessus + couleur discrète */
+/* .app-grid = 2 colonnes : saisie à gauche, journée à droite */
+.app-grid{
+  display:grid;                                              /* disposition en grille */
+  /* minmax(0,.9fr) = colonne de largeur 0 à 0,9 part ; minmax(0,1.1fr) = 0 à 1,1 part : la 2e est un peu plus large */
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(1.5rem,4vw,3rem);                                /* espace entre les colonnes */
+  align-items:start;                                         /* alignées en haut */
+}
+/* titres h2 de la grille et des blocs (virgule = deux cibles) */
 .app-grid h2,.block h2{font-size:var(--fs-xl);margin-bottom:var(--sp-4)}
+/* .block = grande section (Récap, Tes données) : espace au-dessus */
 .block{margin-top:var(--sp-7)}
+/* .daynav = barre « jour précédent / titre / jour suivant » */
 .daynav{display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+/* .daynav .title = zone centrale : flex:1 = prend la place restante ; min-width:0 = peut se rétrécir */
 .daynav .title{flex:1;min-width:0}
+/* le h2 de la barre : sans marge */
 .daynav h2{margin:0}
+/* .day = date écrite en toutes lettres, petite et discrète */
 .daynav .day{font-size:var(--fs-sm);color:var(--text-muted)}
-.icon-btn{flex:none;display:grid;place-items:center;width:var(--target);height:var(--target);border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
-.icon-btn:hover{border-color:var(--accent-deco);background:var(--accent-soft)}
-.icon-btn svg{width:1.1rem;height:1.1rem}
+/* .icon-btn = bouton rond avec une flèche */
+.icon-btn{
+  flex:none;                            /* ne se rétrécit jamais */
+  display:grid;
+  place-items:center;                   /* flèche au centre */
+  width:var(--target);                  /* largeur 3 rem */
+  height:var(--target);                 /* hauteur 3 rem */
+  border-radius:50%;                    /* rond */
+  border:2px solid var(--line);
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+}
+.icon-btn:hover{border-color:var(--accent-deco);background:var(--accent-soft)}   /* survol : bordure cuivre + fond doux */
+.icon-btn svg{width:1.1rem;height:1.1rem}                                        /* taille de la flèche */
+/* le bouton « Revenir à aujourd'hui » quand il porte l'attribut hidden : vraiment caché */
 .today-btn[hidden]{display:none}
+/* .head-actions = pastille « Version d'essai » + lien Accueil, en ligne */
 .head-actions{display:flex;align-items:center;gap:var(--sp-3)}
+/* .entries = la liste des entrées du jour : petit espace au-dessus */
 .entries{margin-top:var(--sp-2)}
+/* chaque entrée (li = élément de liste) : texte à gauche, bouton « Supprimer » à droite */
 .entries>li{display:flex;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
-.entries .txt{overflow-wrap:anywhere;padding-top:.2rem}
+/* .txt = zone du texte d'une entrée */
+.entries .txt{overflow-wrap:anywhere;padding-top:.2rem}     /* overflow-wrap:anywhere = coupe les mots trop longs au lieu de déborder */
+/* bouton Supprimer : ne se rétrécit pas */
 .entries .btn{flex:none}
+/* .recap-line = phrase de résumé du récap (grosse, en gras) */
 .recap-line{font:700 var(--fs-lg)/1.3 var(--font-display);letter-spacing:-.015em}
-.hours{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:grid;gap:var(--sp-2)}
+/* .hours = liste du récap heure par heure */
+.hours{
+  list-style:none;                  /* pas de puces */
+  margin:var(--sp-4) 0 0;           /* marge : 1 rem au-dessus, 0 ailleurs */
+  padding:0;
+  display:grid;
+  gap:var(--sp-2);                  /* espace entre les lignes */
+}
+/* chaque ligne d'heure : 2 colonnes (3 rem pour l'heure, le reste pour la barre) */
 .hours li{display:grid;grid-template-columns:3rem 1fr;align-items:center;gap:var(--sp-3);min-height:1.75rem}
+/* b = l'heure en gras (ex. « 14h ») */
 .hours b{font:700 var(--fs-sm) var(--font-display)}
+/* .meter = la barre colorée dont la longueur dépend du nombre d'entrées */
 .hours .meter{display:block;height:.5rem;border-radius:var(--r-pill);background:var(--accent-deco);min-width:.5rem}
+/* .none = texte « non renseigné » */
 .hours .none{color:var(--text-muted);font-size:var(--fs-sm)}
+/* .count = barre + « 2 entrées » côte à côte */
 .hours .count{display:flex;align-items:center;gap:var(--sp-3);font-size:var(--fs-sm)}
+/* la barre ne rétrécit pas */
 .hours .count .meter{flex:none}
+/* .data-box = bloc « Tes données » : texte à gauche, boutons à droite, retour à la ligne si manque de place */
 .data-box{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;justify-content:space-between}
+/* .link-footer = lien du pied de page, assez haut pour être facile à toucher */
 .link-footer{display:inline-flex;align-items:center;min-height:var(--target-sm)}
+/* écran de 52 rem ou moins : la grille à 2 colonnes devient 1 colonne */
 @media (max-width:52rem){.app-grid{grid-template-columns:1fr}}
+/* écran de 30 rem ou moins : les boutons prennent toute la largeur, les entrées passent à la ligne */
 @media (max-width:30rem){.btn-row .btn{flex:1 1 100%}.entries>li{flex-wrap:wrap}}
 </style>
+<!-- fin de l'en-tête technique -->
 </head>
+<!-- body = tout ce qui est visible -->
 <body>
+<!-- lien d'évitement pour le clavier : saute vers #main -->
 <a class="skip" href="#main">Aller au contenu</a>
+<!-- header = en-tête visible, collé en haut -->
 <header class="site-header">
+ <!-- boîte centrée, largeur max 64 rem -->
  <div class="container bar" style="--container:64rem">
+  <!-- logo cliquable vers l'accueil (aria-label = texte lu par les lecteurs d'écran) -->
   <a class="logo" href="/" aria-label="Mymora, retour à l’accueil"><img src="/favicon.svg" alt="" width="36" height="36">Mymora</a>
+  <!-- à droite : pastille « Version d'essai » (badge badge--next = pastille contour) et bouton Accueil -->
   <div class="head-actions"><span class="badge badge--next">Version d’essai</span><a class="btn btn--quiet" href="/">Accueil</a></div>
+ <!-- fin de la boîte -->
  </div>
+<!-- fin de l'en-tête -->
 </header>
 
+<!-- main = contenu principal (id="main" = cible du lien d'évitement ; tabindex="-1" = focusable par programme ; class="container" = centré ; largeur max 64 rem) -->
 <main id="main" tabindex="-1" class="container" style="--container:64rem">
+ <!-- bloc d'introduction -->
  <div class="app-head">
+  <!-- titre principal (modifiable) -->
   <h1>Ta journée, heure par heure</h1>
+  <!-- phrase d'explication (modifiable) -->
   <p>Version web d’essai. Tes entrées restent sur cet appareil, dans ton navigateur : rien n’est envoyé.</p>
+ <!-- fin de l'introduction -->
  </div>
 
+ <!-- encadré d'erreur rouge, CACHÉ au départ (hidden) : le programme l'affiche si le stockage du navigateur est bloqué ; id="storeWarn" = nom pour que le programme le retrouve ; role="alert" = annoncé aussitôt par les lecteurs d'écran ; style = espace de 1,5 rem en dessous -->
  <div class="notice notice--error" id="storeWarn" role="alert" hidden style="margin-bottom:var(--sp-5)"><span>Le stockage de ce navigateur est bloqué (navigation privée ?). Tes entrées ne seront pas conservées après la fermeture de l’onglet. Pense à les exporter.</span></div>
 
+ <!-- grille à 2 colonnes (saisie | journée) -->
  <div class="app-grid">
+  <!-- section = bloc thématique ; aria-labelledby="t-saisie" = son titre est l'élément d'id t-saisie (pour les lecteurs d'écran) -->
   <section aria-labelledby="t-saisie">
+   <!-- titre de la colonne de gauche ; id="t-saisie" = nom référencé ci-dessus -->
    <h2 id="t-saisie">Qu’as-tu fait ?</h2>
+   <!-- carte (panneau) du formulaire -->
    <div class="panel">
+    <!-- encadré de conseil ; <strong> = texte en gras -->
     <p class="tip"><strong>Quoi dire :</strong> ce que tu as fait, l’heure, où tu étais, avec qui, et comment tu t’es senti (facultatif).</p>
+    <!-- form = formulaire ; id="f" = nom pour le programme ; novalidate = désactive les messages d'erreur automatiques du navigateur (le programme affiche les siens) -->
     <form id="f" novalidate>
+     <!-- deux champs côte à côte (jour + heure) -->
      <div class="fields-2">
+      <!-- champ « Jour » : label for="d" = étiquette reliée au champ d'id « d » ; input type="date" = sélecteur de date ; aria-describedby="dErr" = son message d'erreur est le paragraphe d'id dErr ; le <p class="field-error"> est vide : le programme y écrira l'erreur -->
       <div class="field"><label class="label" for="d">Jour</label><input class="input" type="date" id="d" aria-describedby="dErr"><p class="field-error" id="dErr"></p></div>
+      <!-- champ « Heure » : type="time" = sélecteur d'heure -->
       <div class="field"><label class="label" for="t">Heure</label><input class="input" type="time" id="t" aria-describedby="tErr"><p class="field-error" id="tErr"></p></div>
+     <!-- fin des deux champs -->
      </div>
+     <!-- champ de texte -->
      <div class="field">
+      <!-- étiquette « Ta réponse » reliée au champ d'id « x » -->
       <label class="label" for="x">Ta réponse</label>
+      <!-- textarea = zone de texte sur plusieurs lignes ; placeholder = texte d'exemple grisé qui disparaît quand on écrit (modifiable) -->
       <textarea class="input" id="x" aria-describedby="xErr" placeholder="Ex. : courses à l’épicerie avec Léa"></textarea>
+      <!-- emplacement du message d'erreur (vide pour l'instant) -->
       <p class="field-error" id="xErr"></p>
+     <!-- fin du champ de texte -->
      </div>
+     <!-- rangée du bouton ; style = espace de 1,5 rem au-dessus ; type="submit" = le clic envoie le formulaire (déclenche le programme) ; btn--block = pleine largeur -->
      <div class="btn-row" style="margin-top:var(--sp-5)"><button class="btn btn--block" type="submit">Enregistrer</button></div>
+    <!-- fin du formulaire -->
     </form>
+   <!-- fin de la carte -->
    </div>
+  <!-- fin de la colonne de gauche -->
   </section>
 
+  <!-- colonne de droite : la journée (aria-labelledby="t-jour" = titre d'id t-jour) -->
   <section aria-labelledby="t-jour">
+   <!-- barre de navigation entre les jours -->
    <div class="daynav">
+    <!-- bouton rond « jour précédent » ; id="prev" = nom pour le programme ; type="button" = ne valide aucun formulaire ; aria-label = description lue à voix haute (il n'y a pas de texte, juste une flèche) -->
     <button class="icon-btn" id="prev" type="button" aria-label="Jour précédent"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L6 10l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+    <!-- ↑ svg = dessin de la flèche « < » ; viewBox = grille 20×20 ; aria-hidden = ignoré des lecteurs d'écran ; path d = tracé ; stroke = trait de la couleur du texte ; stroke-width = épaisseur ; round = bouts arrondis ; fill="none" = pas de remplissage -->
+    <!-- zone centrale : titre « Ta journée » + date écrite en toutes lettres ; <p id="dayLabel" aria-live="polite"> est vide : le programme y écrit la date, et aria-live="polite" = les lecteurs d'écran l'annoncent quand elle change -->
     <div class="title"><h2 id="t-jour">Ta journée</h2><p class="day" id="dayLabel" aria-live="polite"></p></div>
+    <!-- bouton rond « jour suivant » -->
     <button class="icon-btn" id="next" type="button" aria-label="Jour suivant"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+   <!-- fin de la barre -->
    </div>
+   <!-- rangée avec le bouton « Revenir à aujourd'hui », caché au départ (hidden) : le programme l'affiche quand on regarde un autre jour -->
    <div class="btn-row" style="margin-bottom:var(--sp-3)"><button class="btn btn--quiet today-btn" id="today" type="button" hidden>Revenir à aujourd’hui</button></div>
+   <!-- ul = liste à puces ; class="rail entries" = style « frise du temps » + espace ; id="rail" = le programme y insère les entrées du jour ; aria-label = nom de la liste pour les lecteurs d'écran ; vide au départ -->
    <ul class="rail entries" id="rail" aria-label="Entrées du jour choisi"></ul>
+  <!-- fin de la colonne de droite -->
   </section>
+ <!-- fin de la grille 2 colonnes -->
  </div>
 
+ <!-- section « Récap » ; class="block" = grande section avec espace au-dessus -->
  <section class="block" aria-labelledby="t-recap">
+  <!-- titre -->
   <h2 id="t-recap">Récap</h2>
+  <!-- panneau vide : le programme y écrit le résumé de la journée (id="recap") -->
   <div class="panel" id="recap"></div>
+ <!-- fin de la section Récap -->
  </section>
 
+ <!-- section « Tes données » ; style = espace de 4,5 rem en dessous -->
  <section class="block" aria-labelledby="t-data" style="margin-bottom:var(--sp-8)">
+  <!-- titre -->
   <h2 id="t-data">Tes données</h2>
+  <!-- panneau « data-box » : texte + boutons -->
   <div class="panel data-box">
+   <!-- phrase d'explication ; class="muted" = discrète ; style = largeur max 36 rem -->
    <p class="muted" style="max-width:36rem">Elles ne quittent jamais cet appareil. Exporte-les pour en garder une copie.</p>
+   <!-- deux boutons : « Exporter (JSON) » (id="exp") télécharge un fichier ; « Tout effacer » (id="clr") supprime tout après confirmation ; btn--secondary = bouton contour -->
    <div class="btn-row"><button class="btn btn--secondary" id="exp" type="button">Exporter (JSON)</button><button class="btn btn--secondary" id="clr" type="button">Tout effacer</button></div>
+  <!-- fin du panneau -->
   </div>
+ <!-- fin de la section -->
  </section>
+<!-- fin du contenu principal -->
 </main>
 
+<!-- pied de page sombre -->
 <footer class="site-footer theme-dark">
+ <!-- boîte centrée avec un lien de retour à l'accueil (« ← » = flèche) -->
  <div class="container" style="--container:64rem"><a class="link-footer" href="/">← Retour à l’accueil de Mymora</a></div>
+<!-- fin du pied de page -->
 </footer>
 
+<!-- toast = notification flottante, cachée au départ (hidden) ; role="status" + aria-live="polite" = annoncée poliment par les lecteurs d'écran ; contient : le texte (id="toastText"), un bouton d'action facultatif (id="toastAct", caché), et un bouton « ✕ » pour fermer (id="toastX") -->
 <div class="toast" id="toast" hidden role="status" aria-live="polite"><span class="toast__text" id="toastText"></span><button class="toast__btn" id="toastAct" type="button" hidden></button><button class="toast__btn" id="toastX" type="button" aria-label="Fermer le message">✕</button></div>
 
+<!-- dialog = fenêtre de confirmation (modale) ; id="dlg" ; aria-labelledby = son titre (dlgT) ; aria-describedby = sa description (dlgD) -->
 <dialog class="dialog" id="dlg" aria-labelledby="dlgT" aria-describedby="dlgD">
+ <!-- titre de la fenêtre -->
  <h2 id="dlgT">Tout effacer ?</h2>
+ <!-- paragraphe vide : le programme y écrit le nombre d'entrées à supprimer -->
  <p id="dlgD"></p>
+ <!-- boutons : « Annuler » (id="dlgNo", autofocus = sélectionné d'office à l'ouverture, plus sûr) et « Tout effacer » en rouge (btn--danger, id="dlgYes") -->
  <div class="btn-row"><button class="btn btn--secondary" id="dlgNo" type="button" autofocus>Annuler</button><button class="btn btn--danger" id="dlgYes" type="button">Tout effacer</button></div>
+<!-- fin de la fenêtre -->
 </dialog>
 
+<!-- script = ouvre le PROGRAMME JavaScript : c'est lui qui rend la page vivante (enregistrer, afficher, supprimer…) -->
 <script>
+/* ============================================================================
+   LEXIQUE JAVASCRIPT (à connaître pour lire tout le programme)
+   - Une INSTRUCTION se termine par un point-virgule « ; » (une phrase d'ordre pour l'ordinateur).
+   - var nom = valeur   : crée une « boîte » (variable) appelée nom, qui contient valeur.
+   - 'texte' ou "texte" : une chaîne de caractères (du texte). 12 = un nombre. true / false = vrai / faux. null = « rien ».
+   - function nom(a,b){ ... } : une « recette » nommée, qu'on lance en écrivant nom(1,2). a et b sont ses ingrédients (paramètres).
+     function(){ ... } sans nom = recette anonyme, souvent donnée à un événement.
+   - return x : la recette rend x comme résultat.
+   - if(condition){ ... } else { ... } : « si la condition est vraie, fais ceci, sinon cela ».
+   - ! = « pas » (contraire) ; && = « et » ; || = « ou » ; === = « est strictement égal à » ; !== = « est différent de ».
+   - a ? b : c  : « si a est vrai, alors b, sinon c ».
+   - [ ... ] = une liste ; { clé:valeur } = un objet (une fiche avec des champs) ; objet.champ = lire un champ.
+   - .addEventListener('click', recette) : « quand on clique sur cet élément, lance la recette ».
+   - document.getElementById('x') : retrouve dans la page l'élément dont l'id est « x ».
+   - élément.textContent = '...' : change le texte d'un élément ; .hidden = true/false : cache / montre.
+   - try{ ... }catch(e){ ... } : « essaie ceci ; si ça plante, fais cela à la place ».
+   - localStorage : petite mémoire du navigateur, qui garde les données sur CET appareil.
+   - Ce qui est entre une barre-étoile et une étoile-barre est un commentaire, ignoré par le navigateur.
+   COMMENT MODIFIER UN TEXTE AFFICHÉ : cherchez-le entre apostrophes ' ' dans ce programme et changez-le
+   en gardant les apostrophes. Si votre texte contient une apostrophe, écrivez ’ (apostrophe courbe) à la place.
+   ============================================================================ */
+
+/* Fonction qui s'exécute toute seule : « (function(){ ... })(); » enferme tout le programme dans une bulle privée */
 (function(){
- var KEY='mymora:v1',data={entries:[]};
- var $=function(i){return document.getElementById(i)};
- var dEl=$('d'),tEl=$('t'),xEl=$('x'),rail=$('rail'),recapEl=$('recap');
- var errs={d:$('dErr'),t:$('tErr'),x:$('xErr')},inputs={d:dEl,t:tEl,x:xEl};
+
+ /* ---------- Réglages et raccourcis ---------- */
+ var KEY='mymora:v1',      /* KEY = nom de l'« étiquette » sous laquelle les données sont rangées dans la mémoire du navigateur */
+     data={entries:[]};    /* data = les données : une fiche avec « entries » (entrées) = liste vide [] au départ */
+ var $=function(i){return document.getElementById(i)};   /* $ = raccourci : $('rail') retrouve l'élément d'id « rail » */
+ var dEl=$('d'),         /* dEl = le champ « Jour » */
+     tEl=$('t'),         /* tEl = le champ « Heure » */
+     xEl=$('x'),         /* xEl = la zone de texte « Ta réponse » */
+     rail=$('rail'),     /* rail = la liste des entrées du jour */
+     recapEl=$('recap'); /* recapEl = le panneau du récap */
+ var errs={d:$('dErr'),t:$('tErr'),x:$('xErr')},    /* errs = fiche des emplacements de messages d'erreur (un par champ) */
+     inputs={d:dEl,t:tEl,x:xEl};                    /* inputs = fiche des champs eux-mêmes */
+
+ /* ---------- Petites fonctions utilitaires ---------- */
+ /* pad(n) : ajoute un 0 devant si le nombre est inférieur à 10 (5 devient « 05 ») */
  function pad(n){return (n<10?'0':'')+n}
+ /* iso(d) : transforme une date en texte « AAAA-MM-JJ » (ex. 2026-12-11). getMonth()+1 car les mois commencent à 0 */
  function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+ /* today() : la date d'aujourd'hui en texte « AAAA-MM-JJ » (new Date() = maintenant) */
  function today(){return iso(new Date())}
+ /* nowTime() : l'heure actuelle en texte « HH:MM » */
  function nowTime(){var n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())}
+ /* fmt(t) : « 09:05 » devient « 9h05 » (slice(0,2) = 2 premiers caractères ; replace(/^0/,'') enlève un 0 au début ; slice(3) = ce qui suit les « : ») */
  function fmt(t){return t.slice(0,2).replace(/^0/,'')+'h'+t.slice(3)}
+ /* plural(n) : « 1 entrée » ou « 3 entrées » (n>1 ? ... : ... = choisit le pluriel si plus d'une) */
  function plural(n){return n+(n>1?' entrées':' entrée')}
+ /* fromIso(s) : l'inverse de iso : « 2026-12-11 » devient une vraie date (split('-') découpe au tiret ; le + devant convertit le texte en nombre) */
  function fromIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 
- /* Messages */
- var toastT=null;
+ /* ---------- Messages (notification flottante « toast ») ---------- */
+ var toastT=null;      /* toastT = minuteur de disparition du message (null = aucun pour l'instant) */
+ /* toast(kind,text,act) : affiche un message. kind = 'ok' (réussite) ou 'err' (erreur) ; text = le message ; act = bouton d'action facultatif (ex. « Annuler ») */
  function toast(kind,text,act){
-  clearTimeout(toastT);
-  var el=$('toast'),a=$('toastAct');
+  clearTimeout(toastT);                   /* annule le minuteur précédent */
+  var el=$('toast'),                      /* el = la notification */
+      a=$('toastAct');                    /* a = son bouton d'action */
+  /* écrit le texte, précédé de « ✓ » si ok, « ⚠ » si erreur, rien sinon */
   $('toastText').textContent=(kind==='ok'?'✓ ':kind==='err'?'⚠ ':'')+text;
-  if(act){a.textContent=act.label;a.hidden=false;a.onclick=function(){el.hidden=true;act.run()}}else{a.hidden=true;a.onclick=null}
-  el.hidden=false;
+  if(act){                                /* s'il y a une action… */
+   a.textContent=act.label;               /* …le bouton affiche son libellé */
+   a.hidden=false;                        /* …on le montre */
+   a.onclick=function(){el.hidden=true;act.run()}   /* …au clic : on cache le message puis on lance l'action */
+  }else{
+   a.hidden=true;                         /* sinon on cache le bouton */
+   a.onclick=null                         /* et on supprime son action */
+  }
+  el.hidden=false;                        /* montre la notification */
+  /* sauf pour une erreur, elle disparaît seule : après 9000 ms (9 s) s'il y a une action, sinon 6000 ms (6 s) */
   if(kind!=='err')toastT=setTimeout(function(){el.hidden=true},act?9000:6000);
  }
+ /* clic sur la croix « ✕ » : annule le minuteur et cache la notification */
  $('toastX').addEventListener('click',function(){clearTimeout(toastT);$('toast').hidden=true});
+ /* fieldError(k,text) : affiche (ou efface si text est vide) le message d'erreur du champ k ('d', 't' ou 'x') */
  function fieldError(k,text){
-  if(text){errs[k].textContent=text;errs[k].classList.add('is-visible');inputs[k].setAttribute('aria-invalid','true')}
-  else{errs[k].textContent='';errs[k].classList.remove('is-visible');inputs[k].removeAttribute('aria-invalid')}
- }
-
- /* Données */
- function load(){var fresh={entries:[]};try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.entries))fresh=d}}catch(e){}data=fresh}
- function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){return false}}
- function storageOk(){try{var k='mymora:test';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch(e){return false}}
- var dTouched=false,tTouched=false;
- function refreshClock(){if(!dTouched)dEl.value=today();if(!tTouched)tEl.value=nowTime()}
- function day(){return data.entries.filter(function(e){return e.date===dEl.value}).sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0})}
-
- /* Affichage */
- function render(){
-  var list=day(),cur=dEl.value;
-  $('dayLabel').textContent=cur?fromIso(cur).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
-  $('today').hidden=!cur||cur===today();
-  rail.textContent='';
-  if(!list.length){
-   var li=document.createElement('li');li.className='is-empty';
-   li.textContent='Aucune entrée ce jour-là. Écris ce que tu as fait depuis tout à l’heure : une phrase suffit.';
-   rail.appendChild(li)
+  if(text){
+   errs[k].textContent=text;                          /* écrit le message */
+   errs[k].classList.add('is-visible');               /* ajoute la classe qui le rend visible */
+   inputs[k].setAttribute('aria-invalid','true')      /* marque le champ comme erroné (bordure rouge) */
   }
-  list.forEach(function(e){
-   var li=document.createElement('li'),box=document.createElement('span'),tm=document.createElement('time'),tx=document.createElement('span'),b=document.createElement('button');
-   box.className='txt';tm.textContent=fmt(e.time);tm.setAttribute('datetime',e.time);tx.textContent=e.text;
-   box.appendChild(tm);box.appendChild(tx);
-   b.type='button';b.className='btn btn--quiet';b.textContent='Supprimer';b.setAttribute('aria-label','Supprimer l’entrée de '+fmt(e.time));
-   b.addEventListener('click',function(){
-    load();
-    data.entries=data.entries.filter(function(x){return x.id!==e.id});
-    if(!save()){toast('err','Suppression non enregistrée : le stockage de ce navigateur est bloqué.')}
-    else toast('ok','Entrée de '+fmt(e.time)+' supprimée.',{label:'Annuler',run:function(){
-     load();data.entries.push(e);
-     if(!save())toast('err','Impossible de restaurer : le stockage de ce navigateur est bloqué.');
-     else{render();toast('ok','Entrée restaurée.')}
-    }});
-    render()
-   });
-   li.appendChild(box);li.appendChild(b);rail.appendChild(li)
-  });
-  recap(list)
+  else{
+   errs[k].textContent='';                            /* efface le message */
+   errs[k].classList.remove('is-visible');            /* le cache */
+   inputs[k].removeAttribute('aria-invalid')          /* retire le marquage d'erreur */
+  }
  }
+
+ /* ---------- Données (lecture / écriture dans la mémoire du navigateur) ---------- */
+ /* load() : lit les données enregistrées. En cas de problème, repart d'une liste vide */
+ function load(){
+  var fresh={entries:[]};                              /* fresh = données vides par défaut */
+  try{
+   var r=localStorage.getItem(KEY);                    /* r = texte enregistré (ou null s'il n'y a rien) */
+   if(r){
+    var d=JSON.parse(r);                               /* JSON.parse = retransforme le texte en vraie fiche de données */
+    if(d&&Array.isArray(d.entries))fresh=d             /* si c'est bien une fiche avec une liste « entries », on la garde */
+   }
+  }catch(e){}                                          /* si ça plante (stockage bloqué, texte abîmé), on ne fait rien : on garde « fresh » */
+  data=fresh                                           /* les données courantes = ce qu'on a trouvé */
+ }
+ /* save() : enregistre les données ; rend true si ça a marché, false sinon */
+ function save(){
+  try{
+   localStorage.setItem(KEY,JSON.stringify(data));     /* JSON.stringify = transforme la fiche en texte, puis setItem le range */
+   return true
+  }catch(e){
+   return false
+  }
+ }
+ /* storageOk() : teste si le stockage du navigateur fonctionne (écrit puis efface une valeur d'essai) */
+ function storageOk(){
+  try{
+   var k='mymora:test';
+   localStorage.setItem(k,'1');
+   localStorage.removeItem(k);
+   return true
+  }catch(e){
+   return false
+  }
+ }
+ var dTouched=false,     /* dTouched = vrai si la personne a choisi elle-même le jour */
+     tTouched=false;     /* tTouched = vrai si elle a choisi elle-même l'heure */
+ /* refreshClock() : remet la date et l'heure du jour, sauf si la personne les a modifiées elle-même */
+ function refreshClock(){
+  if(!dTouched)dEl.value=today();
+  if(!tTouched)tEl.value=nowTime()
+ }
+ /* day() : rend la liste des entrées du jour affiché, triées de la plus tôt à la plus tard */
+ function day(){
+  return data.entries
+   .filter(function(e){return e.date===dEl.value})    /* filter = garde seulement les entrées dont la date est celle du champ « Jour » */
+   .sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0})   /* sort = trie par heure : -1 = a avant b, 1 = a après b, 0 = égalité */
+ }
+
+ /* ---------- Affichage ---------- */
+ /* render() : redessine toute la partie « Ta journée » + le récap à partir des données */
+ function render(){
+  var list=day(),            /* list = les entrées du jour */
+      cur=dEl.value;         /* cur = la date choisie */
+  /* écrit la date en toutes lettres (ex. « vendredi 11 décembre 2026 ») ; si aucune date : texte vide */
+  $('dayLabel').textContent=cur?fromIso(cur).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+  $('today').hidden=!cur||cur===today();     /* cache le bouton « Revenir à aujourd'hui » s'il n'y a pas de date ou si on est déjà aujourd'hui */
+  rail.textContent='';                       /* vide la liste avant de la redessiner */
+  if(!list.length){                          /* s'il n'y a aucune entrée ce jour-là… */
+   var li=document.createElement('li');li.className='is-empty';      /* …crée une ligne <li> de classe « is-empty » (style « vide ») */
+   li.textContent='Aucune entrée ce jour-là. Écris ce que tu as fait depuis tout à l’heure : une phrase suffit.';   /* texte affiché (modifiable) */
+   rail.appendChild(li)                      /* appendChild = ajoute la ligne dans la liste */
+  }
+  /* forEach = pour CHAQUE entrée e de la liste, on construit une ligne */
+  list.forEach(function(e){
+   var li=document.createElement('li'),       /* li = la ligne */
+       box=document.createElement('span'),    /* box = zone qui contient heure + texte */
+       tm=document.createElement('time'),     /* tm = l'heure */
+       tx=document.createElement('span'),     /* tx = le texte de l'entrée */
+       b=document.createElement('button');    /* b = le bouton « Supprimer » */
+   box.className='txt';                       /* classe de style de la zone */
+   tm.textContent=fmt(e.time);                /* affiche l'heure au format « 9h05 » */
+   tm.setAttribute('datetime',e.time);        /* attribut datetime = heure « lisible par une machine » */
+   tx.textContent=e.text;                     /* affiche le texte écrit par la personne */
+   box.appendChild(tm);box.appendChild(tx);   /* range l'heure puis le texte dans la zone */
+   b.type='button';                           /* le bouton ne valide aucun formulaire */
+   b.className='btn btn--quiet';              /* style : bouton discret */
+   b.textContent='Supprimer';                 /* libellé du bouton (modifiable) */
+   b.setAttribute('aria-label','Supprimer l’entrée de '+fmt(e.time));   /* description pour lecteurs d'écran, avec l'heure */
+   /* clic sur « Supprimer » */
+   b.addEventListener('click',function(){
+    load();                                   /* relit les données les plus récentes */
+    data.entries=data.entries.filter(function(x){return x.id!==e.id});   /* garde toutes les entrées SAUF celle qu'on supprime (id différent) */
+    if(!save()){toast('err','Suppression non enregistrée : le stockage de ce navigateur est bloqué.')}   /* si l'enregistrement échoue : message d'erreur */
+    else toast('ok','Entrée de '+fmt(e.time)+' supprimée.',{label:'Annuler',run:function(){   /* sinon : message de réussite avec un bouton « Annuler » */
+     load();data.entries.push(e);             /* annuler = on relit puis on remet l'entrée (push = ajoute à la fin de la liste) */
+     if(!save())toast('err','Impossible de restaurer : le stockage de ce navigateur est bloqué.');
+     else{render();toast('ok','Entrée restaurée.')}    /* réussite : on redessine et on confirme */
+    }});
+    render()                                  /* redessine la journée sans l'entrée supprimée */
+   });
+   li.appendChild(box);li.appendChild(b);rail.appendChild(li)    /* assemble : zone + bouton dans la ligne, ligne dans la liste */
+  });
+  recap(list)                                  /* met à jour le récap avec les entrées du jour */
+ }
+ /* recap(list) : construit le résumé « N entrées, de Xh à Yh » + le détail heure par heure */
  function recap(list){
-  recapEl.textContent='';
-  var p=document.createElement('p');
-  if(!list.length){p.className='empty';p.textContent='Le récap apparaît dès ta première entrée du jour.';recapEl.appendChild(p);return}
-  var first=list[0].time,last=list[list.length-1].time,by={},max=0;
-  p.className='recap-line';p.textContent=plural(list.length)+', de '+fmt(first)+' à '+fmt(last)+'.';
+  recapEl.textContent='';                      /* vide le panneau */
+  var p=document.createElement('p');           /* p = un paragraphe */
+  if(!list.length){                            /* aucune entrée : message d'attente puis on s'arrête (return) */
+   p.className='empty';
+   p.textContent='Le récap apparaît dès ta première entrée du jour.';   /* texte modifiable */
+   recapEl.appendChild(p);
+   return
+  }
+  var first=list[0].time,                      /* first = heure de la 1re entrée (la liste est déjà triée) */
+      last=list[list.length-1].time,           /* last = heure de la dernière entrée */
+      by={},                                   /* by = compteur : nombre d'entrées par heure (fiche vide au départ) */
+      max=0;                                   /* max = plus grand nombre d'entrées sur une même heure */
+  p.className='recap-line';                    /* style de la phrase de résumé */
+  p.textContent=plural(list.length)+', de '+fmt(first)+' à '+fmt(last)+'.';   /* ex. « 3 entrées, de 9h05 à 14h30. » */
   recapEl.appendChild(p);
-  list.forEach(function(e){var h=+e.time.slice(0,2);by[h]=(by[h]||0)+1;if(by[h]>max)max=by[h]});
-  var ul=document.createElement('ul');ul.className='hours';
+  /* compte les entrées par heure */
+  list.forEach(function(e){
+   var h=+e.time.slice(0,2);                   /* h = l'heure (2 premiers caractères) convertie en nombre */
+   by[h]=(by[h]||0)+1;                         /* ajoute 1 au compteur de cette heure (|| 0 = part de 0 si pas encore de compteur) */
+   if(by[h]>max)max=by[h]                      /* retient le plus grand compteur */
+  });
+  var ul=document.createElement('ul');         /* ul = la liste heure par heure */
+  ul.className='hours';
+  /* boucle for : h part de la 1re heure, augmente de 1 (h++) tant que h est ≤ à la dernière heure */
   for(var h=+first.slice(0,2);h<=+last.slice(0,2);h++){
-   var li=document.createElement('li'),lab=document.createElement('b'),val=document.createElement('span');
-   lab.textContent=h+'h';
-   if(by[h]){
+   var li=document.createElement('li'),        /* li = la ligne d'une heure */
+       lab=document.createElement('b'),        /* lab = l'heure en gras */
+       val=document.createElement('span');     /* val = barre + nombre, ou « non renseigné » */
+   lab.textContent=h+'h';                      /* ex. « 14h » */
+   if(by[h]){                                  /* s'il y a des entrées cette heure-là… */
     val.className='count';
-    var bar=document.createElement('span');bar.className='meter';bar.setAttribute('aria-hidden','true');bar.style.width=(by[h]/max*8+.5)+'rem';
-    val.appendChild(bar);val.appendChild(document.createTextNode(plural(by[h])))
-   }else{val.className='none';val.textContent='non renseigné'}
+    var bar=document.createElement('span');    /* bar = la barre colorée */
+    bar.className='meter';
+    bar.setAttribute('aria-hidden','true');    /* décorative : ignorée des lecteurs d'écran */
+    bar.style.width=(by[h]/max*8+.5)+'rem';    /* largeur de la barre : proportionnelle au nombre d'entrées (de 0,5 à 8,5 rem) */
+    val.appendChild(bar);
+    val.appendChild(document.createTextNode(plural(by[h])))     /* ajoute le texte « 2 entrées » */
+   }else{
+    val.className='none';
+    val.textContent='non renseigné'            /* heure sans entrée (texte modifiable) */
+   }
    li.appendChild(lab);li.appendChild(val);ul.appendChild(li)
   }
   recapEl.appendChild(ul)
  }
 
- /* Saisie */
+ /* ---------- Saisie (formulaire) ---------- */
+ /* pour chacun des 3 champs, dès qu'on tape dedans (« input »), on efface son message d'erreur */
  ['d','t','x'].forEach(function(k){inputs[k].addEventListener('input',function(){fieldError(k,'')})});
+ /* quand on valide le formulaire (clic sur « Enregistrer » ou touche Entrée) */
  $('f').addEventListener('submit',function(ev){
-  ev.preventDefault();
-  refreshClock();
-  var text=xEl.value.trim(),bad=null;
-  ['d','t','x'].forEach(function(k){fieldError(k,'')});
-  if(!dEl.value){fieldError('d','Choisis le jour.');bad=bad||dEl}
-  if(!tEl.value){fieldError('t','Indique l’heure.');bad=bad||tEl}
-  if(!text){fieldError('x','Écris d’abord ce que tu as fait.');bad=bad||xEl}
-  if(bad){bad.focus();return}
+  ev.preventDefault();                          /* empêche le rechargement de la page (comportement normal d'un formulaire) */
+  refreshClock();                               /* met à jour date/heure si la personne n'y a pas touché */
+  var text=xEl.value.trim(),                    /* text = texte saisi, sans espaces au début ni à la fin (trim) */
+      bad=null;                                 /* bad = premier champ en erreur (null = aucun) */
+  ['d','t','x'].forEach(function(k){fieldError(k,'')});    /* efface d'abord toutes les erreurs */
+  if(!dEl.value){fieldError('d','Choisis le jour.');bad=bad||dEl}              /* pas de jour : erreur ; bad||dEl = garde le 1er champ fautif */
+  if(!tEl.value){fieldError('t','Indique l’heure.');bad=bad||tEl}              /* pas d'heure : erreur */
+  if(!text){fieldError('x','Écris d’abord ce que tu as fait.');bad=bad||xEl}   /* pas de texte : erreur */
+  if(bad){bad.focus();return}                   /* s'il y a une erreur : on place le curseur sur le champ fautif et on s'arrête */
+  /* entry = la nouvelle entrée : id unique (heure en millisecondes + hasard), date, heure, texte */
   var entry={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),date:dEl.value,time:tEl.value,text:text};
-  load();
-  data.entries.push(entry);
+  load();                                       /* relit les données */
+  data.entries.push(entry);                     /* ajoute la nouvelle entrée */
+  /* si l'enregistrement échoue : on retire l'entrée (pop), on affiche une erreur et on s'arrête */
   if(!save()){data.entries.pop();toast('err','Impossible d’enregistrer : le stockage de ce navigateur est bloqué (navigation privée ?).');return}
-  xEl.value='';tTouched=false;tEl.value=nowTime();render();
-  var offscreen=rail.getBoundingClientRect().top>window.innerHeight;
+  xEl.value='';tTouched=false;tEl.value=nowTime();render();     /* vide le texte, remet l'heure actuelle, redessine */
+  var offscreen=rail.getBoundingClientRect().top>window.innerHeight;     /* offscreen = vrai si la liste est sous le bas de l'écran (invisible) */
+  /* message « Enregistré. » ; s'il faut défiler pour voir la liste, on ajoute un bouton « Voir » qui y mène en douceur */
   toast('ok','Enregistré.',offscreen?{label:'Voir',run:function(){$('t-jour').scrollIntoView({behavior:'smooth'})}}:null)
  });
- dEl.addEventListener('input',function(){dTouched=true});
- tEl.addEventListener('input',function(){tTouched=true});
- dEl.addEventListener('change',render);
+ dEl.addEventListener('input',function(){dTouched=true});      /* si on modifie le jour : on retient que c'est un choix de la personne */
+ tEl.addEventListener('input',function(){tTouched=true});      /* idem pour l'heure */
+ dEl.addEventListener('change',render);                         /* quand le jour change : on redessine */
 
- /* Changer de jour */
+ /* ---------- Changer de jour ---------- */
+ /* shift(n) : avance de n jours (n = -1 pour reculer, 1 pour avancer) */
  function shift(n){
-  var base=dEl.value?fromIso(dEl.value):new Date();
-  base.setDate(base.getDate()+n);
+  var base=dEl.value?fromIso(dEl.value):new Date();    /* base = le jour affiché, ou aujourd'hui s'il n'y en a pas */
+  base.setDate(base.getDate()+n);                      /* ajoute n jours */
   dEl.value=iso(base);dTouched=true;fieldError('d','');render()
  }
- $('prev').addEventListener('click',function(){shift(-1)});
- $('next').addEventListener('click',function(){shift(1)});
- $('today').addEventListener('click',function(){dTouched=false;dEl.value=today();render()});
+ $('prev').addEventListener('click',function(){shift(-1)});    /* flèche gauche : jour précédent */
+ $('next').addEventListener('click',function(){shift(1)});     /* flèche droite : jour suivant */
+ $('today').addEventListener('click',function(){dTouched=false;dEl.value=today();render()});   /* « Revenir à aujourd'hui » */
 
- /* Export et suppression totale */
- $('exp').addEventListener('click',function(){
+ /* ---------- Export et suppression totale ---------- */
+ $('exp').addEventListener('click',function(){          /* clic sur « Exporter (JSON) » */
   load();
+  /* b = fichier en mémoire contenant les données mises en forme (null,2 = joli retrait de 2 espaces) ; a = lien invisible */
   var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(b);a.download='mymora-export.json';
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  a.href=URL.createObjectURL(b);a.download='mymora-export.json';      /* adresse du fichier + nom proposé au téléchargement (modifiable) */
+  document.body.appendChild(a);a.click();a.remove();                  /* ajoute le lien, clique dessus (= lance le téléchargement), le retire */
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);           /* 1 s plus tard : libère la mémoire */
   toast('ok','Export téléchargé.')
  });
- var dlg=$('dlg');
+ var dlg=$('dlg');                                      /* dlg = la fenêtre de confirmation */
+ /* clearAll() : efface toutes les entrées */
  function clearAll(){
-  load();data.entries=[];
+  load();data.entries=[];                               /* liste vide */
   if(!save())toast('err','Effacement non enregistré : le stockage de ce navigateur est bloqué.');
   else toast('ok','Toutes les entrées ont été effacées.');
   render()
  }
- $('clr').addEventListener('click',function(){
+ $('clr').addEventListener('click',function(){          /* clic sur « Tout effacer » */
   load();
-  if(!data.entries.length){toast('err','Il n’y a rien à effacer.');return}
-  var n=data.entries.length;
+  if(!data.entries.length){toast('err','Il n’y a rien à effacer.');return}    /* rien à effacer : message et arrêt */
+  var n=data.entries.length;                            /* n = nombre d'entrées */
+  /* si le navigateur ne sait pas ouvrir la fenêtre dialog : on utilise la boîte de confirmation classique (confirm) */
   if(!dlg.showModal){if(confirm('Effacer toutes tes entrées de cet appareil ? Cette action est définitive.'))clearAll();return}
+  /* écrit la phrase d'avertissement dans la fenêtre (n>1 ? ... : ... gère le pluriel) */
   $('dlgD').textContent='Cela supprime '+(n>1?'tes '+n+' entrées':'ton entrée')+' de cet appareil. Exporte-les d’abord si tu veux en garder une copie. Cette action est définitive.';
-  dlg.showModal()
+  dlg.showModal()                                       /* ouvre la fenêtre */
  });
- $('dlgNo').addEventListener('click',function(){dlg.close()});
- $('dlgYes').addEventListener('click',function(){dlg.close();clearAll()});
- dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+ $('dlgNo').addEventListener('click',function(){dlg.close()});                  /* « Annuler » : ferme la fenêtre */
+ $('dlgYes').addEventListener('click',function(){dlg.close();clearAll()});      /* « Tout effacer » : ferme puis efface */
+ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});      /* clic sur le voile autour de la fenêtre : la ferme */
 
- /* Synchronisation */
+ /* ---------- Synchronisation (garder la page à jour) ---------- */
+ /* si les données changent dans un autre onglet (événement « storage »), on relit et on redessine */
  window.addEventListener('storage',function(e){if(e.key===KEY||e.key===null){load();render()}});
+ /* resync() : relit les données, rafraîchit l'heure, redessine */
  function resync(){load();refreshClock();render()}
- window.addEventListener('pageshow',function(e){if(e.persisted)resync()});
- document.addEventListener('visibilitychange',function(){if(!document.hidden)resync()});
- if(!storageOk())$('storeWarn').hidden=false;
- load();refreshClock();render();
+ window.addEventListener('pageshow',function(e){if(e.persisted)resync()});          /* retour sur la page via le bouton « précédent » du navigateur */
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)resync()});   /* quand on revient sur l'onglet */
+ if(!storageOk())$('storeWarn').hidden=false;           /* si le stockage est bloqué : on montre l'encadré d'erreur rouge */
+ load();refreshClock();render();                        /* DÉMARRAGE : lit les données, règle date/heure, dessine la page */
 })();
+/* fin du programme */
 </script>
+<!-- fin du corps de la page -->
 </body>
+<!-- fin de la page -->
 </html>

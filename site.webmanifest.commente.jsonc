@@ -1,0 +1,36 @@
+// ============================================================================
+// site.webmanifest : VERSION COMMENTÉE (format .jsonc = JSON avec commentaires)
+// Ce fichier est UNIQUEMENT pour lire et comprendre. Pour le site, utilisez le
+// fichier « site.webmanifest » d'origine (sans commentaires), qui reste inchangé.
+//
+// À quoi sert-il ? Il décrit le site comme une « appli installable » : nom, icônes,
+// couleurs. Les pages l'appellent avec <link rel="manifest" href="/site.webmanifest">.
+//
+// LEXIQUE : { } entourent une fiche ; "clé": valeur ; les textes sont entre guillemets ;
+// [ ] entourent une liste ; une virgule sépare les éléments (PAS de virgule après le
+// dernier). Une ligne qui commence par // est un commentaire.
+// ============================================================================
+{ // début de la fiche
+  "name": "Mymora", // nom complet de l'appli (affiché à l'installation)
+  "short_name": "Mymora", // nom court sous l'icône (peu de place)
+  "description": "Ton journal de bord : dis ce que tu as fait, retrouve ta journée heure par heure.", // phrase de présentation (texte modifiable)
+  "lang": "fr", // langue : français
+  "start_url": "/", // page ouverte au lancement de l'appli (« / » = accueil)
+  "icons": [ // liste des icônes
+    { // 1re icône
+      "src": "/web-app-manifest-192x192.png", // chemin du fichier image
+      "sizes": "192x192", // taille en pixels (192 de large, 192 de haut)
+      "type": "image/png", // format de l'image : PNG
+      "purpose": "maskable" // « maskable » = l'icône peut être découpée en rond ou en carré selon l'appareil
+    }, // fin de la 1re icône (virgule : une autre suit)
+    { // 2e icône (mêmes champs)
+      "src": "/web-app-manifest-512x512.png", // image de 512 × 512 pixels
+      "sizes": "512x512", // taille en pixels
+      "type": "image/png", // format PNG
+      "purpose": "maskable" // icône découpable
+    } // fin de la 2e icône (pas de virgule : c'est la dernière)
+  ], // fin de la liste
+  "theme_color": "#292725", // couleur de la barre de l'appli (code hexadécimal : encre sombre)
+  "background_color": "#292725", // couleur de l'écran de démarrage
+  "display": "standalone" // « standalone » = s'ouvre comme une vraie appli, sans barre d'adresse
+} // fin de la fiche

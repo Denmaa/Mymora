@@ -1,306 +1,681 @@
 /* ==========================================================================
-   Mymora — design system « Cuivre & sable »
-   1. Tokens   2. Base   3. Mise en page   4. Composants   5. Mouvement
-   Les couleurs, la typographie, les espacements et les rayons ne sont définis
-   qu'ici (section 1). Une future appli mobile reprend ces mêmes valeurs.
-   Thème clair/sombre : light-dark() suit le réglage de l'appareil.
+   Mymora — design system « Cuivre & sable »   (VERSION COMMENTÉE POUR DÉBUTANT)
+
+   COMMENT LIRE CE FICHIER (lexique à connaître, c'est tout ce qu'il faut) :
+   - Un fichier CSS décrit L'APPARENCE du site (couleurs, tailles, positions).
+   - Une « règle » ressemble à :   sélecteur{ propriété:valeur; propriété:valeur; }
+       * sélecteur  = QUI est concerné (ex. « .btn » = tout ce qui a class="btn").
+       * propriété  = QUOI on change (ex. « color » = couleur du texte).
+       * valeur     = COMMENT on le change (ex. « red » = rouge).
+       * Les accolades { } entourent la règle ; le point-virgule ; termine chaque réglage.
+   - Un point devant un nom (.btn) = une « classe » (étiquette posée dans le HTML avec class="btn").
+   - Un # devant un nom (#main) = un « id » (étiquette unique, posée avec id="main").
+   - Un nom seul (body, h1, a) = une balise HTML.
+   - Les « variables » commencent par deux tirets (--accent). On les définit une fois,
+     puis on les utilise partout avec var(--accent). Changer la variable change tout le site.
+   - Unités : rem = taille relative à la taille du texte de base (1rem ≈ 16 px) ;
+     px = pixel ; % = pourcentage ; vw = 1 % de la largeur de l'écran ;
+     s = seconde ; ch = largeur d'un chiffre « 0 » (sert à limiter la longueur des lignes).
+   - Ce qui est écrit entre une barre-étoile ouvrante et une étoile-barre fermante est un
+     COMMENTAIRE : le navigateur l'ignore, il est là pour les humains. C'est exactement
+     ce que vous lisez en ce moment.
+   - Pour modifier : changez UNE valeur, enregistrez, rechargez la page. Pour annuler,
+     remettez l'ancienne valeur.
    ========================================================================== */
 
-/* ---------- 1. TOKENS ---------- */
+/* ---------- 1. TOKENS (les « réglages de base » réutilisés partout) ---------- */
+
+/* :root = la racine de la page (la balise <html>). Les variables posées ici sont utilisables partout. */
 :root{
+  /* color-scheme = dit au navigateur que la page existe en thème clair (light) ET sombre (dark) */
   color-scheme:light dark;
 
-  /* Palette de marque */
-  --ink:#292725;          /* Encre profonde */
-  --copper:#A56F50;       /* Cuivre */
+  /* ----- Palette de marque ----- */
+  /* --ink = nom choisi pour la variable ; #292725 = couleur en hexadécimal (rouge, vert, bleu codés en 2 chiffres chacun) */
+  --ink:#292725;          /* Encre profonde : presque noir chaud */
+  --copper:#A56F50;       /* Cuivre : orange-brun */
   --copper-light:#C59B7D; /* Cuivre clair */
-  --sand:#DCD0C2;         /* Sable */
-  --ivory:#F3EEE7;        /* Ivoire */
-  --taupe:#827970;        /* Taupe */
+  --sand:#DCD0C2;         /* Sable : beige */
+  --ivory:#F3EEE7;        /* Ivoire : blanc cassé */
+  --taupe:#827970;        /* Taupe : gris-brun */
 
-  /* Dérivées, créées pour tenir le contraste AA avec du texte */
-  --copper-deep:#7A4F36;  /* cuivre pour boutons et liens : 6,1:1 sur ivoire */
-  --taupe-deep:#5E564E;   /* taupe pour textes secondaires : 6,1:1 sur ivoire, 4,7:1 sur sable */
-  --ink-night:#211F1D;    /* encre plus sombre, fonds en mode sombre */
-  --ink-raised:#35322F;   /* surface en mode sombre */
-  --sand-soft:#E8E0D5;    /* sable adouci, zones de regroupement */
+  /* ----- Couleurs dérivées (assez foncées pour que le texte reste lisible) ----- */
+  --copper-deep:#7A4F36;  /* cuivre foncé pour boutons et liens */
+  --taupe-deep:#5E564E;   /* taupe foncé pour textes secondaires */
+  --ink-night:#211F1D;    /* encre encore plus sombre (fonds du mode sombre) */
+  --ink-raised:#35322F;   /* gris sombre un peu plus clair (cartes en mode sombre) */
+  --sand-soft:#E8E0D5;    /* sable adouci pour les zones de regroupement */
 
-  /* Couleurs sémantiques (clair, sombre) */
-  --bg:light-dark(var(--ivory),var(--ink));
-  --surface:light-dark(var(--sand),var(--ink-raised));
-  --surface-soft:light-dark(var(--sand-soft),var(--ink-raised));
-  --text:light-dark(var(--ink),var(--ivory));
-  --text-muted:light-dark(var(--taupe-deep),#B9AEA2);
-  --line:light-dark(var(--sand),#47433F);
-  --border-strong:var(--taupe);
-  --accent:light-dark(var(--copper-deep),var(--copper-light));
-  --accent-hover:light-dark(var(--ink),var(--sand));
-  --on-accent:light-dark(var(--ivory),var(--ink));
-  --accent-deco:light-dark(var(--copper),var(--copper-light));
+  /* ----- Couleurs « sémantiques » : un rôle, deux couleurs (clair, sombre) ----- */
+  /* light-dark(A,B) = prend A si l'appareil est en mode clair, B s'il est en mode sombre */
+  /* var(--x) = « va chercher la valeur de la variable --x » */
+  --bg:light-dark(var(--ivory),var(--ink));                       /* bg = background = fond de page */
+  --surface:light-dark(var(--sand),var(--ink-raised));            /* surface = fond des bandes colorées */
+  --surface-soft:light-dark(var(--sand-soft),var(--ink-raised));  /* surface douce = petits encadrés */
+  --text:light-dark(var(--ink),var(--ivory));                     /* couleur du texte principal */
+  --text-muted:light-dark(var(--taupe-deep),#B9AEA2);             /* texte secondaire, plus discret */
+  --line:light-dark(var(--sand),#47433F);                         /* couleur des filets (traits fins) */
+  --border-strong:var(--taupe);                                   /* bordure bien visible (champs de saisie) */
+  --accent:light-dark(var(--copper-deep),var(--copper-light));    /* couleur d'accent : boutons, liens */
+  --accent-hover:light-dark(var(--ink),var(--sand));              /* accent quand la souris passe dessus (hover) */
+  --on-accent:light-dark(var(--ivory),var(--ink));                /* couleur du texte posé SUR l'accent */
+  --accent-deco:light-dark(var(--copper),var(--copper-light));    /* accent décoratif (pastilles, soulignements) */
+  /* color-mix = mélange deux couleurs : ici 32 % de cuivre clair + le reste de la couleur de fond */
   --accent-soft:color-mix(in srgb,var(--copper-light) 32%,var(--bg));
-  --focus:light-dark(var(--copper-deep),var(--copper-light));
-  --hero-bg:light-dark(var(--ink),var(--ink-night));
-  --rail-line:color-mix(in srgb,var(--taupe) 45%,transparent);
+  --focus:light-dark(var(--copper-deep),var(--copper-light));     /* contour visible quand on navigue au clavier */
+  --hero-bg:light-dark(var(--ink),var(--ink-night));              /* fond du grand bandeau d'accueil et du pied de page */
+  /* transparent = invisible ; ici 45 % de taupe + 55 % de transparence */
+  --rail-line:color-mix(in srgb,var(--taupe) 45%,transparent);    /* trait vertical de la « frise » de la journée */
 
-  /* Couleurs fonctionnelles */
-  --success:light-dark(#2E6A4C,#8AD0A8);
-  --error:light-dark(#A3382C,#F2A094);
-  --warning:light-dark(#7A5B00,#E8BE5C);
-  --info:light-dark(#2D5F80,#93C0DE);
-  --on-error:light-dark(var(--ivory),var(--ink));
-  --disabled-bg:light-dark(var(--sand-soft),#3B3733);
-  --disabled-text:light-dark(#7A726A,#8C8379);
+  /* ----- Couleurs fonctionnelles (messages) ----- */
+  --success:light-dark(#2E6A4C,#8AD0A8);   /* vert : réussite */
+  --error:light-dark(#A3382C,#F2A094);     /* rouge : erreur */
+  --warning:light-dark(#7A5B00,#E8BE5C);   /* jaune-brun : avertissement */
+  --info:light-dark(#2D5F80,#93C0DE);      /* bleu : information */
+  --on-error:light-dark(var(--ivory),var(--ink));      /* texte posé sur un fond d'erreur */
+  --disabled-bg:light-dark(var(--sand-soft),#3B3733);  /* fond d'un bouton désactivé */
+  --disabled-text:light-dark(#7A726A,#8C8379);         /* texte d'un bouton désactivé */
 
-  /* Typographie */
-  --font-display:'Bricolage Grotesque',ui-rounded,system-ui,sans-serif;
-  --font-text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-md:1.0625rem; --fs-lg:1.25rem;
+  /* ----- Typographie (polices et tailles) ----- */
+  /* font-family : liste de polices par ordre de préférence ; si la 1re manque, on prend la suivante */
+  --font-display:'Bricolage Grotesque',ui-rounded,system-ui,sans-serif;                 /* polices des titres */
+  --font-text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;                    /* polices du texte courant */
+  /* fs = font-size = taille du texte. xs = très petit, sm = petit, md = moyen, lg = grand, xl/2xl/3xl = très grand */
+  --fs-xs:.8125rem;   /* ≈ 13 px */
+  --fs-sm:.9375rem;   /* ≈ 15 px */
+  --fs-md:1.0625rem;  /* ≈ 17 px : taille normale */
+  --fs-lg:1.25rem;    /* ≈ 20 px */
+  /* clamp(min, idéal, max) = taille qui s'adapte à l'écran sans jamais sortir de [min ; max] */
   --fs-xl:clamp(1.45rem,3vw,1.85rem);
   --fs-2xl:clamp(1.9rem,4.6vw,2.9rem);
   --fs-3xl:clamp(2.5rem,7vw,4.6rem);
-  --lh-tight:1.1; --lh-text:1.65;
+  /* lh = line-height = hauteur d'une ligne de texte (1.1 = serré, 1.65 = aéré) */
+  --lh-tight:1.1;
+  --lh-text:1.65;
 
-  /* Espacements */
-  --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-5:1.5rem;
-  --sp-6:2rem; --sp-7:3rem; --sp-8:4.5rem; --sp-9:6rem;
-  --gutter:clamp(1.25rem,4vw,2.5rem);
-  --section:clamp(3.5rem,8vw,6rem);
+  /* ----- Espacements (sp = spacing). Plus le chiffre est grand, plus l'espace est grand ----- */
+  --sp-1:.25rem;
+  --sp-2:.5rem;
+  --sp-3:.75rem;
+  --sp-4:1rem;
+  --sp-5:1.5rem;
+  --sp-6:2rem;
+  --sp-7:3rem;
+  --sp-8:4.5rem;
+  --sp-9:6rem;
+  --gutter:clamp(1.25rem,4vw,2.5rem);    /* gouttière = marge gauche/droite de la page */
+  --section:clamp(3.5rem,8vw,6rem);      /* espace vertical au-dessus et en dessous d'une section */
 
-  /* Rayons */
-  --r-xs:.375rem; --r-sm:.75rem; --r-md:1rem; --r-lg:1.75rem; --r-pill:999px;
+  /* ----- Rayons (r = radius = arrondi des coins) ----- */
+  --r-xs:.375rem;
+  --r-sm:.75rem;
+  --r-md:1rem;
+  --r-lg:1.75rem;
+  --r-pill:999px;   /* énorme valeur = coins totalement ronds (forme de pilule) */
 
-  /* Ombre : réservée à ce qui flotte (menu, modale, notification) */
+  /* ----- Ombre : seulement pour ce qui « flotte » (menu, fenêtre, notification) ----- */
+  /* ordre : décalage horizontal, décalage vertical, flou, rétrécissement, couleur (rgb + transparence après le « / ») */
   --shadow-float:0 14px 32px -14px rgb(41 39 37 / .4);
 
-  /* Zones tactiles */
-  --target:3rem; --target-sm:2.75rem;
+  /* ----- Taille minimale des zones où l'on appuie au doigt ----- */
+  --target:3rem;
+  --target-sm:2.75rem;
 
-  /* Mouvement */
-  --dur-1:.12s; --dur-2:.2s; --ease:cubic-bezier(.2,.7,.2,1);
+  /* ----- Mouvement ----- */
+  --dur-1:.12s;   /* durée courte d'une animation */
+  --dur-2:.2s;    /* durée normale */
+  /* cubic-bezier = courbe d'accélération de l'animation (départ vif, arrivée douce) */
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
+/* .theme-dark = tout élément portant class="theme-dark" force le thème sombre */
 .theme-dark{color-scheme:dark}
+/* .theme-light = force le thème clair */
 .theme-light{color-scheme:light}
 
-/* ---------- 2. BASE ---------- */
+/* ---------- 2. BASE (réglages généraux de toutes les pages) ---------- */
+
+/* * = tout élément ; ::before et ::after = les pièces décoratives virtuelles avant/après chaque élément */
+/* box-sizing:border-box = la largeur donnée inclut les marges internes et la bordure (plus simple à calculer) */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
-body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-md)/var(--lh-text) var(--font-text);
-  overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0px);min-height:100vh;display:flex;flex-direction:column}
+
+/* html = la page entière */
+html{
+  -webkit-text-size-adjust:100%;   /* empêche le téléphone d'agrandir le texte tout seul */
+  scroll-behavior:smooth;          /* défilement doux quand on clique sur un lien interne (#...) */
+  /* scroll-padding-top = espace gardé en haut après un saut vers une ancre, pour ne pas passer sous l'en-tête */
+  /* calc(a + b) = addition ; env(safe-area-inset-top,0px) = zone réservée en haut (encoche iPhone), 0px sinon */
+  scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px));
+}
+
+/* body = tout le contenu visible de la page */
+body{
+  margin:0;                          /* aucune marge extérieure */
+  background:var(--bg);              /* fond = couleur de fond de la page */
+  color:var(--text);                 /* texte = couleur de texte principale */
+  /* « font » regroupe : graisse (400 = normale), taille, /hauteur de ligne, police */
+  font:400 var(--fs-md)/var(--lh-text) var(--font-text);
+  overflow-x:hidden;                 /* cache tout ce qui dépasse sur les côtés (pas de barre horizontale) */
+  padding-bottom:env(safe-area-inset-bottom,0px);   /* garde de la place en bas (barre du téléphone) */
+  min-height:100vh;                  /* hauteur minimale = 100 % de la hauteur de l'écran (vh = viewport height) */
+  display:flex;                      /* flex = disposition en « boîte souple » */
+  flex-direction:column;             /* les enfants s'empilent en colonne (de haut en bas) */
+}
+
+/* main = le contenu principal ; flex:1 = prend toute la place libre (pousse le pied de page vers le bas) */
 main{flex:1}
-h1,h2,h3{font-family:var(--font-display);line-height:var(--lh-tight);letter-spacing:-.025em;margin:0;font-weight:700}
+
+/* h1,h2,h3 = les titres (les virgules séparent plusieurs cibles qui reçoivent le même style) */
+h1,h2,h3{
+  font-family:var(--font-display);   /* police des titres */
+  line-height:var(--lh-tight);       /* lignes serrées */
+  letter-spacing:-.025em;            /* espace entre lettres légèrement réduit (em = taille du texte) */
+  margin:0;                          /* pas de marge extérieure */
+  font-weight:700;                   /* graisse : 700 = gras */
+}
+/* h1 = titre principal de la page */
 h1{font-size:var(--fs-3xl);font-weight:800}
+/* h2 = titre de section */
 h2{font-size:var(--fs-2xl)}
+/* h3 = sous-titre */
 h3{font-size:var(--fs-lg)}
+/* p = paragraphe : sans marge, et limité à 62 « ch » de large pour rester lisible */
 p{margin:0;max-width:62ch}
+/* a = lien : couleur d'accent ; text-underline-offset = distance entre le texte et son soulignement */
 a{color:var(--accent);text-underline-offset:.2em}
+/* a:hover = lien survolé par la souris */
 a:hover{color:var(--accent-hover)}
+/* img = image : jamais plus large que son conteneur ; height:auto garde les proportions */
 img{max-width:100%;height:auto}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-xs)}
+/* :focus-visible = élément sélectionné au clavier (touche Tab) */
+:focus-visible{
+  outline:3px solid var(--focus);   /* contour de 3 px, plein (solid), de couleur « focus » */
+  outline-offset:3px;               /* contour décollé de 3 px de l'élément */
+  border-radius:var(--r-xs);        /* coins légèrement arrondis */
+}
+/* contour de focus en ivoire à l'intérieur de l'encadré cuivre (sinon peu visible) */
 .callout :focus-visible{outline-color:var(--ivory)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:var(--sp-4);top:-5rem;z-index:100;background:var(--ink);color:var(--ivory);padding:.75rem 1.25rem;border-radius:var(--r-pill);font-weight:600;text-decoration:none}
+/* .sr-only = texte invisible à l'écran mais lu par les lecteurs d'écran (accessibilité) */
+.sr-only{
+  position:absolute;           /* sorti du flux normal de la page */
+  width:1px;height:1px;        /* taille minuscule */
+  overflow:hidden;             /* tout ce qui dépasse est caché */
+  clip:rect(0 0 0 0);          /* découpe totale : rien n'est dessiné */
+  white-space:nowrap;          /* pas de retour à la ligne */
+}
+/* .skip = lien « Aller au contenu » : caché hors écran jusqu'à ce qu'on le sélectionne au clavier */
+.skip{
+  position:absolute;
+  left:var(--sp-4);              /* à 1 rem du bord gauche */
+  top:-5rem;                     /* au-dessus de l'écran (donc invisible) */
+  z-index:100;                   /* z-index = ordre d'empilement : 100 = passe devant presque tout */
+  background:var(--ink);         /* fond encre */
+  color:var(--ivory);            /* texte ivoire */
+  padding:.75rem 1.25rem;        /* marge intérieure : haut/bas puis gauche/droite */
+  border-radius:var(--r-pill);   /* coins en pilule */
+  font-weight:600;               /* semi-gras */
+  text-decoration:none;          /* pas de soulignement */
+}
+/* .skip:focus = quand le lien reçoit le focus clavier : il descend et devient visible */
 .skip:focus{top:calc(var(--sp-4) + env(safe-area-inset-top,0px));color:var(--ivory)}
+/* .muted = texte discret (gris-brun) */
 .muted{color:var(--text-muted)}
 
-/* ---------- 3. MISE EN PAGE ---------- */
-.container{width:min(var(--container,70rem),100% - 2*var(--gutter));margin-inline:auto}
+/* ---------- 3. MISE EN PAGE (comment les blocs sont disposés) ---------- */
+
+/* .container = boîte centrée qui limite la largeur du contenu */
+.container{
+  /* min(a,b) = prend la plus petite des deux valeurs ; var(--container,70rem) = variable --container, sinon 70rem par défaut */
+  /* 100% - 2*gutter = largeur de l'écran moins les deux marges latérales */
+  width:min(var(--container,70rem),100% - 2*var(--gutter));
+  margin-inline:auto;   /* marges gauche et droite « automatiques » = boîte centrée */
+}
+/* .section = bloc de page : espace en haut et en bas (padding-block = haut + bas) */
 .section{padding-block:var(--section)}
+/* .band = bande à fond coloré */
 .band{background:var(--surface)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+/* .split = 2 colonnes côte à côte */
+.split{
+  display:grid;                         /* grid = disposition en grille */
+  grid-template-columns:1fr 1fr;        /* 2 colonnes de même largeur (fr = « part » de l'espace libre) */
+  gap:clamp(2rem,6vw,5rem);             /* espace entre les colonnes */
+  align-items:start;                    /* chaque colonne s'aligne en haut */
+}
+/* .lead = paragraphe d'introduction, plus gros */
 .lead{font-size:var(--fs-lg);line-height:1.55}
+/* .section-title = titre d'une section : espace dessous */
 .section-title{margin-bottom:var(--sp-4)}
+/* .section-intro = phrase d'intro d'une section (discrète, 52 ch max) */
 .section-intro{color:var(--text-muted);max-width:52ch}
 
-/* ---------- 4. COMPOSANTS ---------- */
+/* ---------- 4. COMPOSANTS (les « briques » réutilisables) ---------- */
 
-/* Boutons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--target);padding:0 var(--sp-5);
-  border-radius:var(--r-pill);border:2px solid transparent;background:var(--accent);color:var(--on-accent);
-  font:600 var(--fs-md)/1 var(--font-text);text-decoration:none;cursor:pointer;
-  transition:background var(--dur-2) var(--ease),color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),transform var(--dur-1) var(--ease)}
+/* ===== Boutons ===== */
+/* .btn = bouton de base (valable pour <button> et pour un lien <a> qui ressemble à un bouton) */
+.btn{
+  display:inline-flex;              /* boîte souple qui reste « en ligne » avec le texte */
+  align-items:center;               /* contenu centré verticalement */
+  justify-content:center;           /* contenu centré horizontalement */
+  gap:var(--sp-2);                  /* espace entre les éléments à l'intérieur */
+  min-height:var(--target);         /* hauteur minimale : 3 rem (facile à toucher) */
+  padding:0 var(--sp-5);            /* marge intérieure : 0 en haut/bas, 1,5 rem à gauche/droite */
+  border-radius:var(--r-pill);      /* forme de pilule */
+  border:2px solid transparent;     /* bordure de 2 px, invisible (transparent) mais qui réserve la place */
+  background:var(--accent);         /* fond couleur d'accent */
+  color:var(--on-accent);           /* texte lisible sur l'accent */
+  font:600 var(--fs-md)/1 var(--font-text);   /* graisse 600, taille moyenne, hauteur de ligne 1, police du texte */
+  text-decoration:none;             /* pas de soulignement (utile pour les liens) */
+  cursor:pointer;                   /* le curseur devient une main */
+  /* transition = fait glisser doucement le changement d'une propriété : « quoi durée courbe » */
+  transition:background var(--dur-2) var(--ease),color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),transform var(--dur-1) var(--ease);
+}
+/* :hover = quand la souris est dessus */
 .btn:hover{background:var(--accent-hover);color:var(--on-accent)}
+/* :active = pendant le clic ; translateY(1px) = descend le bouton de 1 px (effet d'appui) */
 .btn:active{transform:translateY(1px)}
-.btn--secondary{background:transparent;color:var(--text);border-color:currentColor}
+/* .btn--secondary = bouton « contour » : fond transparent, bordure de la couleur du texte */
+.btn--secondary{background:transparent;color:var(--text);border-color:currentColor}   /* currentColor = reprend la couleur du texte */
 .btn--secondary:hover{background:var(--accent-soft);color:var(--text);border-color:var(--accent)}
-.btn--quiet{min-height:var(--target-sm);padding:0 var(--sp-4);background:transparent;color:var(--text);border-color:var(--line);font-size:var(--fs-sm);font-weight:500}
+/* .btn--quiet = bouton discret (petit, bordure fine) */
+.btn--quiet{
+  min-height:var(--target-sm);      /* un peu moins haut */
+  padding:0 var(--sp-4);
+  background:transparent;
+  color:var(--text);
+  border-color:var(--line);
+  font-size:var(--fs-sm);
+  font-weight:500;
+}
 .btn--quiet:hover{background:var(--accent-soft);color:var(--text);border-color:var(--accent-deco)}
+/* .btn--danger = bouton rouge pour les actions destructrices */
 .btn--danger{background:var(--error);color:var(--on-error)}
+/* color-mix : 80 % de rouge + 20 % de la couleur du texte = rouge un peu plus foncé au survol */
 .btn--danger:hover{background:color-mix(in srgb,var(--error) 80%,var(--text));color:var(--on-error)}
+/* .btn--block = bouton qui prend toute la largeur */
 .btn--block{width:100%}
-.btn[disabled],.btn[aria-disabled="true"]{background:var(--disabled-bg);color:var(--disabled-text);border-color:transparent;cursor:not-allowed;transform:none}
-.btn.is-loading{position:relative;color:transparent;pointer-events:none}
-.btn.is-loading::after{content:"";position:absolute;width:1.2rem;height:1.2rem;border-radius:50%;border:3px solid var(--on-accent);border-right-color:transparent;animation:spin .7s linear infinite}
-.btn-row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}
+/* [disabled] = bouton désactivé ; [aria-disabled="true"] = lien marqué comme désactivé. Même style grisé. */
+.btn[disabled],.btn[aria-disabled="true"]{
+  background:var(--disabled-bg);
+  color:var(--disabled-text);
+  border-color:transparent;
+  cursor:not-allowed;      /* curseur « interdit » */
+  transform:none;          /* annule l'effet d'appui */
+}
+/* .is-loading = bouton en cours de chargement : texte masqué et clics bloqués */
+.btn.is-loading{position:relative;color:transparent;pointer-events:none}   /* pointer-events:none = ignore la souris */
+/* ::after = pastille virtuelle ajoutée après le bouton : c'est la petite roue qui tourne */
+.btn.is-loading::after{
+  content:"";                          /* content est obligatoire pour qu'un ::after existe ; "" = vide */
+  position:absolute;                   /* posée au centre du bouton */
+  width:1.2rem;height:1.2rem;          /* taille de la roue */
+  border-radius:50%;                   /* 50 % = cercle */
+  border:3px solid var(--on-accent);   /* anneau */
+  border-right-color:transparent;      /* un côté invisible = on voit l'anneau « ouvert » */
+  animation:spin .7s linear infinite;  /* animation « spin » : 0,7 s, vitesse constante, sans fin */
+}
+/* .btn-row = rangée de boutons */
+.btn-row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}   /* flex-wrap:wrap = passe à la ligne si pas assez de place */
 
-/* Champs de formulaire */
-.field{display:block}
-.field+.field{margin-top:var(--sp-4)}
-.label{display:block;font-weight:600;margin-bottom:var(--sp-2)}
-.input{display:block;width:100%;min-height:var(--target);padding:.75rem var(--sp-3);border-radius:var(--r-sm);
-  border:2px solid var(--border-strong);background:var(--bg);color:var(--text);font:400 var(--fs-md)/1.5 var(--font-text);
-  transition:border-color var(--dur-2) var(--ease)}
-textarea.input{min-height:6.5rem;resize:vertical}
+/* ===== Champs de formulaire ===== */
+.field{display:block}                          /* un champ = un bloc entier */
+.field+.field{margin-top:var(--sp-4)}          /* « + » = un champ juste après un autre champ : espace au-dessus */
+.label{display:block;font-weight:600;margin-bottom:var(--sp-2)}   /* étiquette au-dessus du champ */
+/* .input = champ de saisie (ligne de texte, date, heure, zone de texte) */
+.input{
+  display:block;
+  width:100%;                           /* toute la largeur disponible */
+  min-height:var(--target);
+  padding:.75rem var(--sp-3);           /* haut/bas puis gauche/droite */
+  border-radius:var(--r-sm);
+  border:2px solid var(--border-strong);
+  background:var(--bg);
+  color:var(--text);
+  font:400 var(--fs-md)/1.5 var(--font-text);
+  transition:border-color var(--dur-2) var(--ease);   /* la couleur de bordure change en douceur */
+}
+/* textarea.input = zone de texte multi-lignes (la balise textarea portant la classe input) */
+textarea.input{min-height:6.5rem;resize:vertical}    /* resize:vertical = l'utilisateur peut l'agrandir vers le bas seulement */
 .input:hover{border-color:var(--text)}
+/* :focus = champ actif (on est en train d'écrire dedans) */
 .input:focus{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--focus)}
+/* [aria-invalid="true"] = champ marqué comme erroné par le programme : bordure rouge */
 .input[aria-invalid="true"]{border-color:var(--error)}
+/* :disabled = champ verrouillé */
 .input:disabled{background:var(--disabled-bg);color:var(--disabled-text);border-color:var(--line);cursor:not-allowed}
-.hint{font-size:var(--fs-sm);color:var(--text-muted);margin-top:var(--sp-2)}
-.field-error{display:none;font-size:var(--fs-sm);font-weight:500;color:var(--error);margin-top:var(--sp-2)}
-.field-error::before{content:"⚠ "}
-.field-error.is-visible{display:block}
-.fields-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
-.fields-2>.field+.field{margin-top:0}
+.hint{font-size:var(--fs-sm);color:var(--text-muted);margin-top:var(--sp-2)}     /* petit texte d'aide sous un champ */
+.field-error{display:none;font-size:var(--fs-sm);font-weight:500;color:var(--error);margin-top:var(--sp-2)}   /* message d'erreur : caché par défaut (display:none) */
+.field-error::before{content:"⚠ "}                /* ajoute un symbole d'avertissement devant le message */
+.field-error.is-visible{display:block}            /* le programme ajoute is-visible pour l'afficher */
+.fields-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}            /* deux champs côte à côte */
+.fields-2>.field+.field{margin-top:0}            /* « > » = enfant direct ; on retire l'espace du haut car ils sont côte à côte */
 
-/* Notice (information, avertissement, erreur) */
-.notice{display:flex;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-sm);font-size:var(--fs-sm);
-  border:1.5px solid var(--notice-c,var(--line));background:color-mix(in srgb,var(--notice-c,var(--taupe)) 10%,var(--bg))}
-.notice::before{content:var(--notice-i,"ⓘ");color:var(--notice-c);font-weight:700;flex:none}
-.notice--info{--notice-c:var(--info);--notice-i:"ⓘ"}
-.notice--warning{--notice-c:var(--warning);--notice-i:"▲"}
-.notice--error{--notice-c:var(--error);--notice-i:"⚠"}
-.notice--success{--notice-c:var(--success);--notice-i:"✓"}
-.notice[hidden]{display:none}
+/* ===== Notice (information, avertissement, erreur) ===== */
+/* .notice = encadré de message. Ses couleurs viennent des variables --notice-c (couleur) et --notice-i (icône) */
+.notice{
+  display:flex;
+  gap:var(--sp-3);
+  padding:var(--sp-3) var(--sp-4);
+  border-radius:var(--r-sm);
+  font-size:var(--fs-sm);
+  /* var(--notice-c,var(--line)) = utilise --notice-c, et s'il n'existe pas, --line */
+  border:1.5px solid var(--notice-c,var(--line));
+  background:color-mix(in srgb,var(--notice-c,var(--taupe)) 10%,var(--bg));   /* fond = 10 % de la couleur du message */
+}
+.notice::before{content:var(--notice-i,"ⓘ");color:var(--notice-c);font-weight:700;flex:none}   /* icône devant ; flex:none = ne se rétrécit pas */
+.notice--info{--notice-c:var(--info);--notice-i:"ⓘ"}        /* variante information : bleu */
+.notice--warning{--notice-c:var(--warning);--notice-i:"▲"}  /* variante avertissement */
+.notice--error{--notice-c:var(--error);--notice-i:"⚠"}      /* variante erreur */
+.notice--success{--notice-c:var(--success);--notice-i:"✓"}  /* variante réussite */
+.notice[hidden]{display:none}                               /* attribut hidden = vraiment caché */
 
-/* Message d'état inline */
-.status{font-size:var(--fs-sm);font-weight:500;min-height:1.4rem;margin-top:var(--sp-3)}
-.status--ok{color:var(--success)}.status--ok::before{content:"✓ "}
-.status--err{color:var(--error)}.status--err::before{content:"⚠ "}
+/* ===== Message d'état inline (sous un bouton) ===== */
+.status{font-size:var(--fs-sm);font-weight:500;min-height:1.4rem;margin-top:var(--sp-3)}   /* min-height réserve la place pour éviter que la page saute */
+.status--ok{color:var(--success)}.status--ok::before{content:"✓ "}     /* succès : vert + coche */
+.status--err{color:var(--error)}.status--err::before{content:"⚠ "}     /* erreur : rouge + symbole */
 
-/* Notification flottante */
-.toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(var(--sp-4) + env(safe-area-inset-bottom,0px));
-  width:min(32rem,100% - 2*var(--sp-4));display:flex;align-items:center;gap:var(--sp-2);padding:.4rem .4rem .4rem var(--sp-4);
-  background:var(--text);color:var(--bg);border-radius:var(--r-md);box-shadow:var(--shadow-float);font-size:var(--fs-sm);font-weight:500;animation:toast-in var(--dur-2) var(--ease)}
+/* ===== Notification flottante (« toast ») ===== */
+.toast{
+  position:fixed;                  /* fixe : reste à la même place de l'écran même quand on défile */
+  z-index:60;                      /* devant le contenu */
+  left:50%;                        /* bord gauche au milieu de l'écran… */
+  transform:translateX(-50%);      /* …puis décalé de la moitié de sa propre largeur = centré */
+  bottom:calc(var(--sp-4) + env(safe-area-inset-bottom,0px));   /* à 1 rem du bas */
+  width:min(32rem,100% - 2*var(--sp-4));
+  display:flex;
+  align-items:center;
+  gap:var(--sp-2);
+  padding:.4rem .4rem .4rem var(--sp-4);   /* ordre : haut, droite, bas, gauche */
+  background:var(--text);                   /* fond = couleur du texte (inversé) */
+  color:var(--bg);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-float);           /* ombre : l'élément « flotte » */
+  font-size:var(--fs-sm);
+  font-weight:500;
+  animation:toast-in var(--dur-2) var(--ease);   /* animation d'apparition « toast-in » */
+}
 .toast[hidden]{display:none}
-.toast__text{flex:1;padding-block:.4rem}
-.toast__btn{min-height:var(--target-sm);min-width:var(--target-sm);padding:0 var(--sp-3);border:0;border-radius:var(--r-sm);background:transparent;color:inherit;font:600 var(--fs-sm) var(--font-text);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.toast__text{flex:1;padding-block:.4rem}      /* le texte prend la place restante */
+.toast__btn{
+  min-height:var(--target-sm);
+  min-width:var(--target-sm);
+  padding:0 var(--sp-3);
+  border:0;                                   /* pas de bordure */
+  border-radius:var(--r-sm);
+  background:transparent;
+  color:inherit;                              /* inherit = reprend la couleur du parent */
+  font:600 var(--fs-sm) var(--font-text);
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+}
 .toast__btn:hover{background:color-mix(in srgb,var(--bg) 18%,transparent)}
-.toast :focus-visible{outline-color:var(--bg)}
+.toast :focus-visible{outline-color:var(--bg)}   /* « .toast :focus-visible » (avec espace) = n'importe quel élément DANS le toast */
 
-/* Navigation */
-.site-header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);min-height:4.25rem}
-.logo{display:inline-flex;align-items:center;gap:var(--sp-3);min-height:var(--target);font:800 1.35rem/1 var(--font-display);letter-spacing:-.02em;color:var(--text);text-decoration:none}
+/* ===== Navigation (en-tête du site) ===== */
+.site-header{
+  position:sticky;                    /* « collant » : défile puis se colle en haut de l'écran */
+  top:0;
+  z-index:40;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);   /* filet fin sous l'en-tête */
+  padding-top:env(safe-area-inset-top,0px);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);min-height:4.25rem}   /* space-between = un élément à gauche, un à droite */
+/* .logo = logo cliquable (image + mot « Mymora ») */
+.logo{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--sp-3);
+  min-height:var(--target);
+  font:800 1.35rem/1 var(--font-display);
+  letter-spacing:-.02em;
+  color:var(--text);
+  text-decoration:none;
+}
 .logo:hover{color:var(--text)}
-.logo img{width:2.25rem;height:2.25rem;border-radius:.6rem;display:block}
-.site-nav ul{display:flex;align-items:center;gap:var(--sp-5);list-style:none;margin:0;padding:0}
-.nav-link{display:inline-flex;align-items:center;min-height:var(--target-sm);color:var(--text);font-size:var(--fs-sm);font-weight:500;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.logo img{width:2.25rem;height:2.25rem;border-radius:.6rem;display:block}   /* image du logo : petit carré aux coins arrondis */
+/* .site-nav ul = la liste (ul) à l'intérieur du menu : en ligne, sans puces */
+.site-nav ul{display:flex;align-items:center;gap:var(--sp-5);list-style:none;margin:0;padding:0}   /* list-style:none = supprime les puces */
+.nav-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:var(--target-sm);
+  color:var(--text);
+  font-size:var(--fs-sm);
+  font-weight:500;
+  text-decoration:none;
+  border-bottom:2px solid transparent;     /* trait sous le lien, invisible tant qu'on ne survole pas */
+  white-space:nowrap;                      /* le texte ne passe jamais à la ligne */
+}
 .nav-link:hover{color:var(--accent);border-bottom-color:var(--accent-deco)}
-.nav-link[aria-current]{border-bottom-color:var(--accent-deco);font-weight:600}
-.site-nav .btn{min-height:var(--target-sm);padding:0 var(--sp-4);font-size:var(--fs-sm)}
-.menu-btn{display:none;align-items:center;gap:var(--sp-2);min-height:var(--target);padding:0 var(--sp-4);border:2px solid var(--line);border-radius:var(--r-pill);background:transparent;color:var(--text);font:600 var(--fs-sm) var(--font-text);cursor:pointer}
+.nav-link[aria-current]{border-bottom-color:var(--accent-deco);font-weight:600}   /* [aria-current] = lien de la section actuellement visible */
+.site-nav .btn{min-height:var(--target-sm);padding:0 var(--sp-4);font-size:var(--fs-sm)}   /* bouton dans le menu : plus petit */
+/* .menu-btn = bouton « Menu » (téléphone) : caché sur grand écran */
+.menu-btn{
+  display:none;                          /* none = n'existe pas visuellement */
+  align-items:center;
+  gap:var(--sp-2);
+  min-height:var(--target);
+  padding:0 var(--sp-4);
+  border:2px solid var(--line);
+  border-radius:var(--r-pill);
+  background:transparent;
+  color:var(--text);
+  font:600 var(--fs-sm) var(--font-text);
+  cursor:pointer;
+}
 .menu-btn:hover{border-color:var(--accent-deco)}
-.menu-btn svg{width:1.1rem;height:1.1rem}
-.menu-btn .bar-x{display:none}
-.menu-btn[aria-expanded="true"] .bar-x{display:inline}
-.menu-btn[aria-expanded="true"] .bar-open{display:none}
+.menu-btn svg{width:1.1rem;height:1.1rem}          /* taille de l'icône (trois traits / croix) */
+.menu-btn .bar-x{display:none}                     /* icône « croix » cachée par défaut */
+.menu-btn[aria-expanded="true"] .bar-x{display:inline}      /* menu ouvert : on montre la croix… */
+.menu-btn[aria-expanded="true"] .bar-open{display:none}     /* …et on cache les trois traits */
 
-/* Panneaux */
-.panel{color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.25rem,3vw,1.75rem)}
-.band .panel{border-color:transparent}
+/* ===== Panneaux (cartes) ===== */
+.panel{
+  color:var(--text);
+  background:var(--bg);
+  border:1.5px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:clamp(1.25rem,3vw,1.75rem);   /* marge intérieure adaptative */
+}
+.band .panel{border-color:transparent}   /* un panneau dans une bande colorée : bordure invisible */
+/* .tip = petit encadré de conseil */
 .tip{font-size:var(--fs-sm);color:var(--text-muted);background:var(--surface-soft);border-radius:var(--r-sm);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-4)}
-.tip strong{color:var(--text)}
+.tip strong{color:var(--text)}            /* le mot en gras (strong) dans un conseil reprend la couleur normale */
 
-/* Fil du temps : le motif de l'identité (journée, étapes) */
-.rail{list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:2px solid var(--rail-line);counter-reset:step}
-.rail>li{position:relative;padding:var(--sp-2) 0 var(--sp-2) var(--sp-3)}
-.rail>li::before{content:"";position:absolute;left:calc(-1.5rem - 1px - .4375rem);top:calc(var(--sp-2) + .6rem);width:.875rem;height:.875rem;border-radius:50%;background:var(--accent-deco)}
-.rail>li.is-empty{color:var(--text-muted)}
-.rail>li.is-empty::before{background:var(--bg);border:2px solid var(--taupe)}
-.rail time{font:700 var(--fs-sm) var(--font-display);margin-right:var(--sp-2)}
-.rail--steps{padding-left:2.25rem}
-.rail--steps>li{padding:0 0 var(--sp-6) var(--sp-4);counter-increment:step}
-.rail--steps>li:last-child{padding-bottom:0}
-.rail--steps>li::before{content:counter(step);left:calc(-2.25rem - 1px - 1rem);top:-.1rem;width:2rem;height:2rem;display:grid;place-items:center;
-  background:var(--accent);color:var(--on-accent);font:700 var(--fs-sm) var(--font-display)}
+/* ===== Fil du temps (« rail ») : le motif de l'identité (journée, étapes) ===== */
+.rail{
+  list-style:none;
+  margin:0;
+  padding:0 0 0 1.5rem;                    /* haut, droite, bas : 0 ; gauche : 1,5 rem */
+  border-left:2px solid var(--rail-line);  /* trait vertical à gauche */
+  counter-reset:step;                      /* remet à zéro un compteur nommé « step » (pour numéroter les étapes) */
+}
+/* .rail>li = chaque élément de liste directement dans le rail */
+.rail>li{position:relative;padding:var(--sp-2) 0 var(--sp-2) var(--sp-3)}    /* relative = sert de repère pour placer la pastille */
+/* la pastille ronde posée sur le trait vertical */
+.rail>li::before{
+  content:"";
+  position:absolute;
+  left:calc(-1.5rem - 1px - .4375rem);        /* la ramène sur le trait */
+  top:calc(var(--sp-2) + .6rem);
+  width:.875rem;height:.875rem;
+  border-radius:50%;
+  background:var(--accent-deco);
+}
+.rail>li.is-empty{color:var(--text-muted)}                            /* ligne vide : texte discret */
+.rail>li.is-empty::before{background:var(--bg);border:2px solid var(--taupe)}   /* pastille vide : creuse */
+.rail time{font:700 var(--fs-sm) var(--font-display);margin-right:var(--sp-2)}   /* l'heure en gras */
+.rail--steps{padding-left:2.25rem}                                    /* variante « étapes numérotées » */
+.rail--steps>li{padding:0 0 var(--sp-6) var(--sp-4);counter-increment:step}      /* counter-increment = +1 au compteur à chaque ligne */
+.rail--steps>li:last-child{padding-bottom:0}                          /* :last-child = le dernier élément : pas d'espace dessous */
+.rail--steps>li::before{
+  content:counter(step);                       /* le contenu de la pastille = la valeur du compteur (1, 2, 3…) */
+  left:calc(-2.25rem - 1px - 1rem);
+  top:-.1rem;
+  width:2rem;height:2rem;
+  display:grid;
+  place-items:center;                          /* centre le chiffre dans le cercle */
+  background:var(--accent);
+  color:var(--on-accent);
+  font:700 var(--fs-sm) var(--font-display);
+}
 .rail--steps h3{margin-bottom:var(--sp-2)}
-.is-new{animation:pop .3s var(--ease)}
+.is-new{animation:pop .3s var(--ease)}         /* une entrée toute neuve apparaît avec l'animation « pop » */
 
-/* Accordéon */
+/* ===== Accordéon (blocs qu'on déplie) ===== */
 .accordion{border-top:1.5px solid var(--line)}
 .accordion details{border-bottom:1.5px solid var(--line)}
-.accordion summary{list-style:none;display:flex;align-items:center;gap:var(--sp-4);min-height:3.5rem;padding-block:var(--sp-2);cursor:pointer;font:700 var(--fs-lg)/1.2 var(--font-display);letter-spacing:-.015em}
-.accordion summary::-webkit-details-marker{display:none}
-.accordion summary::after{content:"";flex:none;width:.6rem;height:.6rem;border-right:2.5px solid var(--text);border-bottom:2.5px solid var(--text);transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-2) var(--ease)}
-.accordion details[open] summary::after{transform:rotate(-135deg)}
-.accordion .acc-state{margin-left:auto}
+/* summary = la ligne cliquable qui déplie / replie */
+.accordion summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:var(--sp-4);
+  min-height:3.5rem;
+  padding-block:var(--sp-2);
+  cursor:pointer;
+  font:700 var(--fs-lg)/1.2 var(--font-display);
+  letter-spacing:-.015em;
+}
+.accordion summary::-webkit-details-marker{display:none}   /* cache le petit triangle par défaut de Safari/Chrome */
+/* la flèche dessinée à la main : un carré dont on ne garde que 2 côtés, puis tourné de 45° */
+.accordion summary::after{
+  content:"";
+  flex:none;
+  width:.6rem;height:.6rem;
+  border-right:2.5px solid var(--text);
+  border-bottom:2.5px solid var(--text);
+  transform:rotate(45deg) translateY(-2px);          /* rotate = tourner ; translateY = décaler verticalement */
+  transition:transform var(--dur-2) var(--ease);
+}
+.accordion details[open] summary::after{transform:rotate(-135deg)}   /* [open] = bloc déplié : la flèche se retourne */
+.accordion .acc-state{margin-left:auto}                              /* margin-left:auto = pousse l'élément tout à droite */
 .accordion .acc-body{padding:0 0 var(--sp-5);color:var(--text-muted);max-width:60ch}
-.badge{display:inline-flex;align-items:center;gap:.4rem;min-height:1.75rem;padding:0 var(--sp-3);border-radius:var(--r-pill);font:600 var(--fs-xs)/1 var(--font-text);white-space:nowrap}
-.badge--now{background:var(--accent-soft);color:var(--text)}
-.badge--now::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent-deco)}
-.badge--next{border:1.5px solid var(--taupe);color:var(--text-muted)}
+/* .badge = petite pastille d'état (« En cours », « À venir ») */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  min-height:1.75rem;
+  padding:0 var(--sp-3);
+  border-radius:var(--r-pill);
+  font:600 var(--fs-xs)/1 var(--font-text);
+  white-space:nowrap;
+}
+.badge--now{background:var(--accent-soft);color:var(--text)}    /* variante « en cours » */
+.badge--now::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent-deco)}   /* petit point devant */
+.badge--next{border:1.5px solid var(--taupe);color:var(--text-muted)}   /* variante « à venir » : contour seulement */
 
-/* Liste à filets */
+/* ===== Liste à filets ===== */
 .rows{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
 .rows li{padding:var(--sp-3) 0;border-bottom:1.5px solid var(--line)}
-.band .rows,.band .rows li{border-color:color-mix(in srgb,var(--taupe) 40%,transparent)}
+.band .rows,.band .rows li{border-color:color-mix(in srgb,var(--taupe) 40%,transparent)}   /* filets adaptés au fond coloré */
 
-/* Conversation (exemple) */
+/* ===== Conversation (exemple de dialogue) ===== */
 .talk{list-style:none;margin:0;padding:clamp(1rem,3vw,1.5rem);display:grid;gap:var(--sp-3);background:var(--bg);border-radius:var(--r-lg)}
-.bub{padding:.7rem 1rem;max-width:85%;font-size:var(--fs-md);line-height:1.45}
-.bub small{display:block;font-size:var(--fs-xs);font-weight:600;opacity:.85;margin-bottom:.15rem}
-.bub--ia{justify-self:start;background:var(--accent-soft);color:var(--text);border-radius:1.25rem 1.25rem 1.25rem .35rem}
+.bub{padding:.7rem 1rem;max-width:85%;font-size:var(--fs-md);line-height:1.45}      /* .bub = bulle de message */
+.bub small{display:block;font-size:var(--fs-xs);font-weight:600;opacity:.85;margin-bottom:.15rem}   /* le petit nom (« Assistant » / « Toi ») ; opacity = transparence (1 = opaque) */
+/* .bub--ia = bulle de l'assistant, alignée à gauche (justify-self:start) */
+.bub--ia{justify-self:start;background:var(--accent-soft);color:var(--text);border-radius:1.25rem 1.25rem 1.25rem .35rem}   /* 4 valeurs = 4 coins : haut-gauche, haut-droite, bas-droite, bas-gauche */
+/* .bub--me = ta bulle, alignée à droite (justify-self:end) */
 .bub--me{justify-self:end;background:var(--text);color:var(--bg);border-radius:1.25rem 1.25rem .35rem 1.25rem}
-.caption{font-size:var(--fs-sm);color:var(--text-muted);margin-top:var(--sp-3)}
+.caption{font-size:var(--fs-sm);color:var(--text-muted);margin-top:var(--sp-3)}   /* légende sous un exemple */
 
-/* Calendrier (exemple) */
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.375rem;max-width:26rem}
-.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:var(--r-xs);font-size:var(--fs-sm)}
-.cal .g{background:var(--surface);color:var(--text-muted)}
-.cal .on{background:var(--copper-light);color:var(--ink);font-weight:700}
-.legend{display:flex;gap:var(--sp-4);flex-wrap:wrap;font-size:var(--fs-sm);margin-top:var(--sp-4);color:var(--text-muted)}
-.legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:.25rem;vertical-align:-.1rem;margin-right:.45rem}
+/* ===== Calendrier (exemple) ===== */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.375rem;max-width:26rem}   /* repeat(7,1fr) = 7 colonnes égales (7 jours) */
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:var(--r-xs);font-size:var(--fs-sm)}   /* aspect-ratio:1 = case carrée */
+.cal .g{background:var(--surface);color:var(--text-muted)}                       /* .g = jour grisé (sans rapport) */
+.cal .on{background:var(--copper-light);color:var(--ink);font-weight:700}        /* .on = jour coloré (avec rapport) */
+.legend{display:flex;gap:var(--sp-4);flex-wrap:wrap;font-size:var(--fs-sm);margin-top:var(--sp-4);color:var(--text-muted)}   /* légende du calendrier */
+.legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:.25rem;vertical-align:-.1rem;margin-right:.45rem}   /* petit carré de couleur ; vertical-align = ajuste la hauteur par rapport au texte */
 
-/* Encadré cuivre : l'unique grand aplat cuivré de la page */
-.callout{background:var(--copper-deep);color:var(--ivory);border-radius:var(--r-lg);padding:clamp(1.75rem,5vw,3.5rem);display:grid;grid-template-columns:1.2fr 1fr;gap:var(--sp-6);align-items:center}
+/* ===== Encadré cuivre : l'unique grand aplat cuivré de la page ===== */
+.callout{
+  background:var(--copper-deep);
+  color:var(--ivory);
+  border-radius:var(--r-lg);
+  padding:clamp(1.75rem,5vw,3.5rem);
+  display:grid;
+  grid-template-columns:1.2fr 1fr;     /* 2 colonnes : la 1re un peu plus large */
+  gap:var(--sp-6);
+  align-items:center;                  /* centrées verticalement */
+}
 .callout p{color:var(--sand)}
-.callout .btn{background:var(--ivory);color:var(--ink)}
+.callout .btn{background:var(--ivory);color:var(--ink)}          /* bouton ivoire sur fond cuivre */
 .callout .btn:hover{background:var(--sand);color:var(--ink)}
 .callout .note{font-size:var(--fs-sm);margin-top:var(--sp-3)}
 
-/* Modale */
-.dialog{width:min(28rem,100% - 2*var(--sp-4));padding:var(--sp-5);border:0;border-radius:var(--r-lg);background:var(--bg);color:var(--text);box-shadow:var(--shadow-float)}
-.dialog::backdrop{background:rgb(41 39 37 / .62)}
+/* ===== Modale (fenêtre qui s'ouvre par-dessus la page) ===== */
+.dialog{
+  width:min(28rem,100% - 2*var(--sp-4));
+  padding:var(--sp-5);
+  border:0;
+  border-radius:var(--r-lg);
+  background:var(--bg);
+  color:var(--text);
+  box-shadow:var(--shadow-float);
+}
+.dialog::backdrop{background:rgb(41 39 37 / .62)}      /* ::backdrop = voile sombre derrière la fenêtre (62 % opaque) */
 .dialog h2{font-size:var(--fs-xl);margin-bottom:var(--sp-3)}
-.dialog .btn-row{margin-top:var(--sp-5);justify-content:flex-end}
+.dialog .btn-row{margin-top:var(--sp-5);justify-content:flex-end}   /* boutons poussés à droite */
 
-.empty{color:var(--text-muted)}
+.empty{color:var(--text-muted)}      /* texte « vide » discret */
 
-/* Pied de page */
-.site-footer{background:var(--hero-bg);color:var(--sand);padding:var(--sp-7) 0 var(--sp-5)}
+/* ===== Pied de page ===== */
+.site-footer{background:var(--hero-bg);color:var(--sand);padding:var(--sp-7) 0 var(--sp-5)}   /* padding à 2 valeurs : haut + bas… ici 3 valeurs : haut, gauche/droite, bas */
 .site-footer a{color:var(--ivory);text-decoration:none}
 .site-footer a:hover{text-decoration:underline;color:var(--ivory)}
 .site-footer h3{font-size:var(--fs-md);color:var(--ivory);margin-bottom:var(--sp-3)}
 .site-footer ul{list-style:none;margin:0;padding:0}
 .site-footer li a{display:inline-flex;align-items:center;min-height:var(--target-sm)}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--sp-6)}
-.fine{grid-column:1/-1;border-top:1px solid #47433F;padding-top:var(--sp-4);font-size:var(--fs-sm)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--sp-6)}      /* 3 colonnes */
+.fine{grid-column:1/-1;border-top:1px solid #47433F;padding-top:var(--sp-4);font-size:var(--fs-sm)}   /* grid-column:1/-1 = occupe toute la largeur de la grille */
 .fine p{max-width:none}
 
-/* Responsive */
+/* ===== Responsive : adapter l'affichage aux petits écrans ===== */
+/* @media (max-width:68rem){...} = « les règles ci-dessous ne s'appliquent QUE si l'écran fait 68 rem de large ou moins » */
 @media (max-width:68rem){
-  .menu-btn{display:inline-flex}
-  .site-nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow-float);
-    display:none;padding:var(--sp-2) var(--gutter) var(--sp-5);max-height:calc(100vh - 5rem);overflow-y:auto}
-  .site-nav.is-open{display:block}
-  .site-nav ul{flex-direction:column;align-items:stretch;gap:0}
-  .site-nav li+li{border-top:1px solid var(--line)}
+  .menu-btn{display:inline-flex}      /* on montre le bouton « Menu » */
+  .site-nav{
+    position:absolute;                /* le menu se place par rapport à l'en-tête */
+    left:0;right:0;                   /* sur toute la largeur */
+    top:100%;                         /* juste sous l'en-tête */
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-float);
+    display:none;                     /* caché tant qu'on n'ouvre pas le menu */
+    padding:var(--sp-2) var(--gutter) var(--sp-5);
+    max-height:calc(100vh - 5rem);    /* jamais plus haut que l'écran */
+    overflow-y:auto;                  /* barre de défilement verticale si besoin */
+  }
+  .site-nav.is-open{display:block}    /* le programme ajoute is-open quand on appuie sur « Menu » */
+  .site-nav ul{flex-direction:column;align-items:stretch;gap:0}     /* liens empilés en colonne */
+  .site-nav li+li{border-top:1px solid var(--line)}                 /* filet entre deux liens */
   .nav-link{min-height:3.25rem;width:100%;border-bottom:0;font-size:var(--fs-md)}
   .nav-link[aria-current]{color:var(--accent)}
   .site-nav li:last-child{border-top:0;padding-top:var(--sp-3)}
   .site-nav .btn{width:100%;min-height:var(--target);font-size:var(--fs-md)}
 }
+/* écrans de 48 rem ou moins (tablette étroite / téléphone) */
 @media (max-width:48rem){
-  .split,.callout,.footer-grid{grid-template-columns:1fr}
-  .btn-row--stack .btn{flex:1 1 100%}
+  .split,.callout,.footer-grid{grid-template-columns:1fr}      /* toutes les grilles à colonnes passent à UNE colonne */
+  .btn-row--stack .btn{flex:1 1 100%}                          /* les boutons prennent chacun toute la largeur */
 }
+/* très petits écrans (30 rem ou moins) */
 @media (max-width:30rem){
-  .fields-2{grid-template-columns:1fr}
+  .fields-2{grid-template-columns:1fr}                         /* jour et heure s'empilent */
 }
 
-/* ---------- 5. MOUVEMENT ---------- */
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+/* ---------- 5. MOUVEMENT (animations) ---------- */
+/* @keyframes nom{...} = définit une animation ; from = départ, to = arrivée */
+@keyframes spin{to{transform:rotate(360deg)}}                                          /* tour complet (roue de chargement) */
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}  /* apparition : transparent et 6 px plus bas → visible, en place */
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}   /* même idée pour la notification */
+/* prefers-reduced-motion:reduce = la personne a demandé moins d'animations dans les réglages de son appareil */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  *,*::before,*::after{
+    transition:none!important;           /* !important = cette règle gagne toujours */
+    animation:none!important;
+    scroll-behavior:auto!important;
+  }
 }
