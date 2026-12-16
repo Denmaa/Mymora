@@ -134,6 +134,27 @@
 .data-box{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;justify-content:space-between}
 /* .link-footer = lien du pied de page, assez haut pour être facile à toucher */
 .link-footer{display:inline-flex;align-items:center;min-height:var(--target-sm)}
+/* ----- Retrouver un moment (recherche) : utilise seulement les variables de mymora.css ----- */
+/* champ de recherche : on retire l'apparence arrondie imposée par Safari pour garder le style .input du site */
+.input[type="search"]{-webkit-appearance:none;appearance:none}
+/* .results = liste des notes trouvées (pas de puces, un petit espace entre les lignes) */
+.results{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:grid;gap:var(--sp-2)}
+/* .result = un résultat : c'est un BOUTON pleine largeur, donc utilisable au clavier et au doigt (hauteur mini 3 rem) */
+.result{display:grid;gap:var(--sp-1);width:100%;min-height:var(--target);padding:var(--sp-3) var(--sp-4);text-align:left;font:inherit;color:var(--text);background:transparent;border:2px solid var(--line);border-radius:var(--r-sm);cursor:pointer}
+/* survol : même effet que les boutons ronds de l'app (bordure cuivre + fond doux) */
+.result:hover{border-color:var(--accent-deco);background:var(--accent-soft)}
+/* focus clavier : même anneau que les champs (.input:focus) */
+.result:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* .when = date + heure de la note, en gras */
+.result .when{font:700 var(--fs-sm) var(--font-display)}
+/* .what = texte de la note ; overflow-wrap coupe les mots trop longs au lieu de déborder à 375 px */
+.result .what{overflow-wrap:anywhere}
+/* .go = petite invitation « Ouvrir cette journée → » */
+.result .go{font-size:var(--fs-sm)}
+/* mark = le mot cherché, surligné dans le texte de la note */
+.result mark{background:var(--accent-soft);color:inherit;font-weight:700;border-radius:.2rem;padding:0 .1em;box-shadow:inset 0 -2px var(--accent-deco)}
+/* is-found = la note qu'on vient de retrouver, repérée dans la journée ouverte */
+.entries>li.is-found .txt{background:var(--accent-soft);border-radius:var(--r-xs);padding:.2rem var(--sp-2)}
 /* écran de 52 rem ou moins : la grille à 2 colonnes devient 1 colonne */
 @media (max-width:52rem){.app-grid{grid-template-columns:1fr}}
 /* écran de 30 rem ou moins : les boutons prennent toute la largeur, les entrées passent à la ligne */
@@ -232,6 +253,28 @@
   </section>
  <!-- fin de la grille 2 colonnes -->
  </div>
+
+ <!-- section « Retrouver un moment » : on tape un mot, on voit toutes les notes qui le contiennent, on clique pour ouvrir la journée -->
+ <section class="block" aria-labelledby="t-search">
+  <!-- titre de la section ; id="t-search" = nom référencé par aria-labelledby ci-dessus -->
+  <h2 id="t-search">Retrouver un moment</h2>
+  <!-- panneau (carte) qui contient le champ et les résultats -->
+  <div class="panel">
+   <div class="field">
+    <!-- label for="q" = étiquette reliée au champ d'id « q » -->
+    <label class="label" for="q">Tape un mot</label>
+    <!-- type="search" = champ de recherche (croix pour effacer sur mobile) ; autocomplete="off" = pas de suggestions du navigateur ; aria-describedby = l'aide juste dessous est lue avec le champ ; placeholder = exemple grisé -->
+    <input class="input" type="search" id="q" autocomplete="off" aria-describedby="qHelp" placeholder="Ex. : dentiste">
+    <!-- aide : class="muted" = couleur discrète (--text-muted, conforme au contraste AA) -->
+    <p class="muted" id="qHelp" style="font-size:var(--fs-sm);margin-top:var(--sp-2)">La recherche ignore les majuscules et les accents, dans toutes tes notes.</p>
+   </div>
+   <!-- compteur : le programme y écrit « 3 notes trouvées » ou un message ; aria-live="polite" = annoncé aux lecteurs d'écran -->
+   <p class="muted" id="qCount" aria-live="polite" style="margin-top:var(--sp-4)"></p>
+   <!-- liste vide au départ : le programme y met un bouton par note trouvée -->
+   <ul class="results" id="results" aria-label="Notes trouvées"></ul>
+  </div>
+ <!-- fin de la section de recherche -->
+ </section>
 
  <!-- section « Récap » ; class="block" = grande section avec espace au-dessus -->
  <section class="block" aria-labelledby="t-recap">
@@ -445,6 +488,7 @@
        tm=document.createElement('time'),     /* tm = l'heure */
        tx=document.createElement('span'),     /* tx = le texte de l'entrée */
        b=document.createElement('button');    /* b = le bouton « Supprimer » */
+   if(e.id===foundId)li.className='is-found';  /* note retrouvée par la recherche : classe qui la surligne */
    box.className='txt';                       /* classe de style de la zone */
    tm.textContent=fmt(e.time);                /* affiche l'heure au format « 9h05 » */
    tm.setAttribute('datetime',e.time);        /* attribut datetime = heure « lisible par une machine » */
@@ -468,7 +512,8 @@
    });
    li.appendChild(box);li.appendChild(b);rail.appendChild(li)    /* assemble : zone + bouton dans la ligne, ligne dans la liste */
   });
-  recap(list)                                  /* met à jour le récap avec les entrées du jour */
+  recap(list);                                 /* met à jour le récap avec les entrées du jour */
+  searchRun()                                  /* met à jour les résultats de recherche (ex. après une suppression ou un nouvel ajout) */
  }
  /* recap(list) : construit le résumé « N entrées, de Xh à Yh » + le détail heure par heure */
  function recap(list){
@@ -518,6 +563,90 @@
   recapEl.appendChild(ul)
  }
 
+ /* ---------- Retrouver un moment (recherche) ---------- */
+ var qEl=$('q'),            /* qEl = le champ de recherche */
+     resEl=$('results'),    /* resEl = la liste où l'on met les résultats */
+     countEl=$('qCount'),   /* countEl = la phrase « N notes trouvées » */
+     foundId=null,          /* foundId = id de la note retrouvée (pour la surligner dans la journée) ; null = aucune */
+     MAX=30;                /* MAX = nombre maximum de résultats affichés (les plus récents) */
+ /* fold(s) : « simplifie » un texte pour comparer : minuscules + sans accents (« Épicerie » devient « epicerie »).
+    Rend aussi map : pour chaque lettre simplifiée, sa position dans le texte d'origine (sert à surligner au bon endroit) */
+ function fold(s){
+  var out='',map=[];                                        /* out = texte simplifié ; map = positions d'origine */
+  for(var i=0;i<s.length;i++){                              /* for = on regarde chaque lettre, de la 1re à la dernière */
+   var c=s.charAt(i).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');   /* minuscule, puis sépare « é » en « e » + accent, puis retire l'accent */
+   for(var j=0;j<c.length;j++){out+=c.charAt(j);map.push(i)}
+  }
+  return {s:out,map:map}
+ }
+ /* findRanges(text,words) : cherche TOUS les mots dans text. Rend la liste des morceaux à surligner [début,fin], ou null si un mot manque */
+ function findRanges(text,words){
+  var f=fold(text),r=[];
+  for(var k=0;k<words.length;k++){                          /* pour chaque mot cherché… */
+   var w=words[k],pos=f.s.indexOf(w);                       /* indexOf = position du mot dans le texte (-1 = absent) */
+   if(pos<0)return null;                                    /* un mot absent : la note ne correspond pas (recherche « ET ») */
+   while(pos>=0){                                           /* tant qu'on en trouve… */
+    r.push([f.map[pos],f.map[pos+w.length-1]+1]);           /* on note le morceau, converti en positions du texte d'origine */
+    pos=f.s.indexOf(w,pos+w.length)                         /* …et on cherche la suite */
+   }
+  }
+  return r
+ }
+ /* highlight(box,text,ranges) : écrit text dans box, avec les morceaux trouvés entourés de <mark> */
+ function highlight(box,text,ranges){
+  ranges.sort(function(a,b){return a[0]-b[0]});             /* trie par position */
+  var at=0;                                                 /* at = jusqu'où on a déjà écrit */
+  ranges.forEach(function(r){
+   if(r[1]<=at)return;                                      /* morceau déjà couvert par un autre : on saute */
+   var from=Math.max(r[0],at);
+   if(from>at)box.appendChild(document.createTextNode(text.slice(at,from)));   /* texte normal avant le morceau */
+   var m=document.createElement('mark');m.textContent=text.slice(from,r[1]);box.appendChild(m);   /* le morceau surligné (textContent = jamais de HTML interprété : pas de faille) */
+   at=r[1]
+  });
+  if(at<text.length)box.appendChild(document.createTextNode(text.slice(at)))   /* texte restant après le dernier morceau */
+ }
+ /* openDay(e) : ouvre la journée de la note e dans « Ta journée » et la met en évidence */
+ function openDay(e){
+  dEl.value=e.date;dTouched=true;fieldError('d','');        /* le champ « Jour » prend la date de la note */
+  foundId=e.id;render();                                    /* on retient la note, puis on redessine la journée */
+  var h=$('t-jour');
+  h.setAttribute('tabindex','-1');                          /* tabindex="-1" = le titre peut recevoir le focus par programme */
+  h.scrollIntoView({behavior:'smooth',block:'start'});      /* défile en douceur jusqu'à la journée */
+  h.focus({preventScroll:true})                             /* place le focus clavier / lecteur d'écran sur « Ta journée » */
+ }
+ /* searchRun() : (re)calcule et affiche les résultats pour le mot tapé */
+ function searchRun(){
+  resEl.textContent='';                                     /* vide les anciens résultats */
+  var q=qEl.value.trim(),                                   /* q = mot tapé, sans espaces autour */
+      words=fold(q).s.split(/\s+/).filter(Boolean);        /* words = liste des mots simplifiés (split coupe aux espaces) */
+  if(!q){countEl.textContent='';return}                     /* rien tapé : on n'affiche rien */
+  if(words.join('').length<2){countEl.textContent='Tape au moins 2 lettres.';return}   /* 1 seule lettre = trop de résultats */
+  var hits=[];                                              /* hits = notes trouvées */
+  data.entries.forEach(function(e){var r=findRanges(e.text,words);if(r)hits.push({e:e,r:r})});
+  /* tri : la plus récente d'abord (date + heure comparées comme du texte, ce qui marche au format AAAA-MM-JJ HH:MM) */
+  hits.sort(function(a,b){var x=a.e.date+a.e.time,y=b.e.date+b.e.time;return x<y?1:x>y?-1:0});
+  if(!hits.length){countEl.textContent='Aucune note ne contient « '+q+' ».';return}
+  countEl.textContent=hits.length+(hits.length>1?' notes trouvées':' note trouvée')+(hits.length>MAX?' : les '+MAX+' plus récentes sont affichées.':'.');
+  hits.slice(0,MAX).forEach(function(h){                    /* pour chaque résultat affiché, on construit un bouton */
+   var e=h.e,
+       li=document.createElement('li'),
+       b=document.createElement('button'),
+       when=document.createElement('span'),                 /* when = date + heure */
+       what=document.createElement('span'),                 /* what = texte de la note, avec le mot surligné */
+       go=document.createElement('span');                   /* go = invitation à cliquer */
+   b.type='button';b.className='result';
+   when.className='when';
+   when.textContent=fromIso(e.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+fmt(e.time);   /* ex. « jeudi 3 décembre 2026 · 14h30 » */
+   what.className='what';highlight(what,e.text,h.r);
+   go.className='go';go.textContent='Ouvrir cette journée →';
+   b.appendChild(when);b.appendChild(what);b.appendChild(go);
+   b.addEventListener('click',function(){openDay(e)});      /* clic : ouvre la journée */
+   li.appendChild(b);resEl.appendChild(li)
+  })
+ }
+ /* à chaque lettre tapée : on relit les données puis on relance la recherche */
+ qEl.addEventListener('input',function(){load();searchRun()});
+
  /* ---------- Saisie (formulaire) ---------- */
  /* pour chacun des 3 champs, dès qu'on tape dedans (« input »), on efface son message d'erreur */
  ['d','t','x'].forEach(function(k){inputs[k].addEventListener('input',function(){fieldError(k,'')})});
@@ -545,18 +674,18 @@
  });
  dEl.addEventListener('input',function(){dTouched=true});      /* si on modifie le jour : on retient que c'est un choix de la personne */
  tEl.addEventListener('input',function(){tTouched=true});      /* idem pour l'heure */
- dEl.addEventListener('change',render);                         /* quand le jour change : on redessine */
+ dEl.addEventListener('change',function(){foundId=null;render()});                         /* quand le jour change : on redessine */
 
  /* ---------- Changer de jour ---------- */
  /* shift(n) : avance de n jours (n = -1 pour reculer, 1 pour avancer) */
  function shift(n){
   var base=dEl.value?fromIso(dEl.value):new Date();    /* base = le jour affiché, ou aujourd'hui s'il n'y en a pas */
   base.setDate(base.getDate()+n);                      /* ajoute n jours */
-  dEl.value=iso(base);dTouched=true;fieldError('d','');render()
+  dEl.value=iso(base);dTouched=true;fieldError('d','');foundId=null;render()
  }
  $('prev').addEventListener('click',function(){shift(-1)});    /* flèche gauche : jour précédent */
  $('next').addEventListener('click',function(){shift(1)});     /* flèche droite : jour suivant */
- $('today').addEventListener('click',function(){dTouched=false;dEl.value=today();render()});   /* « Revenir à aujourd'hui » */
+ $('today').addEventListener('click',function(){dTouched=false;dEl.value=today();foundId=null;render()});   /* « Revenir à aujourd'hui » */
 
  /* ---------- Export et suppression totale ---------- */
  $('exp').addEventListener('click',function(){          /* clic sur « Exporter (JSON) » */
