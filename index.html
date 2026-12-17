@@ -1,595 +1,367 @@
-<!DOCTYPE html>
-<!-- ============================================================================
-     index.html — PAGE D'ACCUEIL DU SITE (VERSION COMMENTÉE POUR DÉBUTANT)
-     Chaque ligne de code est précédée d'un commentaire qui l'explique
-     (sauf la 1re ligne : « <!DOCTYPE html> » = « ceci est une page web moderne »).
+<!-- ===== GUIDE DE LECTURE (à lire une fois) =====
+  BALISE : un mot écrit entre < et >, par exemple <p>. Elle s'ouvre avec <nom> et se ferme avec </nom>.
+  ATTRIBUT : un réglage écrit dans la balise, sous la forme nom="valeur".
+  COMMENTAIRE : ce que vous lisez ici. Le navigateur l'ignore, il n'apparaît pas sur le site.
+  Règle d'or : ne jamais supprimer un < > " ou un / sans savoir pourquoi, la page casserait. -->
 
-     LEXIQUE HTML :
-     - BALISE = mot entre chevrons, ex. <p>. Ouverture <p>, fermeture </p>, le contenu est entre les deux.
-       Sans fermeture : <meta>, <link>, <img>, <input>.
-     - ATTRIBUT = réglage dans la balise ouvrante : nom="valeur" (ex. href="/" ).
-     - class="..." = étiquette de style (définie dans mymora.css ou dans <style>) ;
-       id="..." = nom UNIQUE d'un élément (sert aux liens internes « #nom » et au programme JavaScript).
-     - href="#nom" = lien vers l'élément d'id « nom » DANS la même page (ancre).
-     - aria-xxx, role = informations pour les lecteurs d'écran.
-     - <section> = grand bloc thématique ; <ul>/<ol> = liste à puces / numérotée ; <li> = un élément de liste.
-     - <h1> à <h3> = titres (h1 = le plus important, h3 = sous-titre).
-     LEXIQUE CSS (dans <style>) : voir mymora.css, même principe  sélecteur{ propriété:valeur; }.
-     LEXIQUE JAVASCRIPT (dans <script>, tout en bas) : un lexique dédié l'introduit.
-     COMMENT MODIFIER : changez un texte ou une valeur (sans toucher aux < > " " ni aux ;), enregistrez, rechargez.
-     IMPORTANT : le lien Stripe (bouton « S'abonner ») et l'adresse Formspree (formulaire) sont des
-     liens vers des services externes : ne les modifiez pas sans savoir ce que vous faites.
-     ============================================================================= -->
-
-<!-- html = racine ; lang="fr" = page en français -->
+<!-- doctype = "type de document" ; html = le langage utilisé. Cette ligne dit au navigateur : "ceci est une page web moderne". Ne pas modifier. -->
+<!doctype html>
+<!-- <html> = balise qui entoure TOUTE la page. lang = "langue" ; "fr" = français (pour de l'anglais : lang="en"). -->
 <html lang="fr">
-<!-- head = informations techniques (non affichées dans la page) -->
+<!-- <head> = "tête" de la page : réglages invisibles (titre de l'onglet, polices, style). Rien de ce bloc ne s'affiche directement dans la page. -->
 <head>
-<!-- charset="utf-8" = permet les accents et symboles -->
+<!-- <meta> = "information sur la page". charset = "jeu de caractères" ; utf-8 = permet d'afficher les accents (é, è, à) et les symboles. Ne pas modifier. -->
 <meta charset="utf-8">
-<!-- viewport = adaptation au téléphone : largeur = largeur de l'écran, zoom 1, utilisation de tout l'écran -->
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- title = titre de l'onglet et du résultat Google (modifiable) -->
-<title>Mymora – ce que tu as fait, en 30 secondes</title>
-<!-- description = phrase affichée sous le titre dans les résultats de recherche (modifiable) -->
-<meta name="description" content="Mymora est un journal de bord qui te demande ce que tu as fait, t'écoute à l'écrit ou à la voix, et résume ta journée heure par heure. Une entrée en moins de 30 secondes.">
-<!-- canonical = adresse officielle de la page -->
-<link rel="canonical" href="https://mymora.xyz/">
-<!-- couleur de la barre du navigateur mobile (mode clair) -->
-<meta name="theme-color" content="#F3EEE7" media="(prefers-color-scheme: light)">
-<!-- couleur de la barre du navigateur mobile (mode sombre) -->
-<meta name="theme-color" content="#292725" media="(prefers-color-scheme: dark)">
-<!-- Open Graph (og:) = informations utilisées quand le lien est partagé sur les réseaux sociaux. og:type = type de contenu (website = site web) -->
-<meta property="og:type" content="website">
-<!-- og:locale = langue et pays (fr_FR) -->
-<meta property="og:locale" content="fr_FR">
-<!-- og:url = adresse de la page partagée -->
-<meta property="og:url" content="https://mymora.xyz/">
-<!-- og:title = titre montré dans l'aperçu du partage -->
-<meta property="og:title" content="Mymora – ce que tu as fait, en 30 secondes">
-<!-- og:description = description montrée dans l'aperçu du partage -->
-<meta property="og:description" content="Mymora te demande ce que tu as fait, t’écoute à l’écrit ou à la voix et résume ta journée heure par heure. Une entrée en moins de 30 secondes.">
-<!-- icône SVG de l'onglet -->
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<!-- icône PNG 96 × 96 pixels -->
-<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
-<!-- icône .ico 48 × 48 pixels (anciens navigateurs) -->
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<!-- icône pour l'écran d'accueil d'un iPhone -->
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<!-- manifeste de l'appli installable (voir site.webmanifest) -->
-<link rel="manifest" href="/site.webmanifest">
-<!-- og:image = image montrée dans l'aperçu du partage -->
-<meta property="og:image" content="https://mymora.xyz/og-image.png">
-<!-- og:image:width = largeur de cette image en pixels -->
-<meta property="og:image:width" content="1734">
-<!-- og:image:height = hauteur de cette image en pixels -->
-<meta property="og:image:height" content="907">
-<!-- og:image:alt = description de l'image pour les personnes qui ne la voient pas -->
-<meta property="og:image:alt" content="Mymora : dis ce que tu as fait, Mymora écrit ta journée.">
-<!-- twitter:card = format d'aperçu sur X/Twitter : grande image (summary_large_image) -->
-<meta name="twitter:card" content="summary_large_image">
-<!-- préparation de la connexion à Google Fonts -->
+<!-- name="viewport" = "zone d'affichage" ; content = le contenu du réglage. width=device-width : la page prend la largeur de l'écran (utile sur téléphone). initial-scale=1 : aucun zoom au départ. Ne pas modifier. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- <title> = "titre" : le texte affiché dans l'ONGLET du navigateur et comme titre dans Google. Pour le changer : modifier le texte entre <title> et </title>. -->
+<title>Portfolio BTS SIO — Timothé DENIS--MATHIEU</title>
+<!-- name="description" = "description" : phrase affichée sous le titre dans les résultats Google. content = le texte, modifiable librement entre les guillemets. -->
+<meta name="description" content="Portfolio d'un étudiant en BTS SIO : réalisations, compétences, veille technologique et preuves (épreuve E5).">
+<!-- <link> = "lien" vers une ressource externe (ici un service de polices). rel="preconnect" = "pré-connexion" : le navigateur ouvre la connexion à l'avance pour charger les polices plus vite. href = "adresse" du service Google Fonts. Ne pas modifier. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<!-- idem pour les fichiers de polices (crossorigin obligatoire) -->
+<!-- Même principe pour le 2e serveur de polices. crossorigin = "origine croisée" : autorise le chargement depuis un autre site que le vôtre. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- charge les polices Bricolage Grotesque et Inter -->
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- charge la feuille de style commune du site -->
-<link rel="stylesheet" href="mymora.css">
-<!-- style = CSS propre à la page d'accueil -->
+<!-- rel="stylesheet" = "feuille de style" : on charge ici deux polices. href = adresse. Dans l'adresse : family=Fraunces = police des titres ; family=Inter = police du texte ; wght = "weight" = épaisseur (400 = normal, 500 = moyen, 600 = semi-gras) ; ital = italique ; display=swap = afficher une police de secours le temps du chargement. Pour changer de police : remplacer Fraunces ou Inter par un autre nom de police Google Fonts (puis changer aussi son nom dans le style, variables --serif et --sans). -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- <style> = début de la zone de STYLE (langage CSS) : couleurs, tailles, espaces, positions. Tout ce qui suit jusqu'à </style> décrit l'apparence, pas le contenu. -->
 <style>
-/* Spécifique à la page d'accueil (commentaire d'origine) */
+:root{--encre:#252321;--terra:#A9563F;--terra-clair:#D18C70;--beige:#E9DFD1;--ivoire:#F7F4EF;--gris:#77716B;
+--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--r:6px;--s:clamp(3.5rem,8vw,7rem)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--ivoire);color:var(--encre);font:400 1.0625rem/1.65 var(--sans);overflow-x:hidden}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--encre);color:#fff;padding:.5rem 1rem;z-index:99}
+a{color:var(--terra)}a:hover{color:var(--encre)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem clamp(1rem,4vw,3rem);background:var(--encre);color:var(--ivoire)}
+.nav a{color:var(--ivoire);text-decoration:none}.brand{font:600 1.15rem var(--serif)}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav li a{display:block;padding:.65rem .8rem;font-size:.95rem;border-bottom:2px solid transparent;white-space:nowrap}
+.nav li a:hover,.nav li a.on{border-color:var(--terra-clair);color:var(--terra-clair)}
+@media(max-width:700px){.nav{flex-direction:column;align-items:stretch;gap:0}.brand{display:none}}
+.wrap{max-width:1100px;margin:auto;padding:0 clamp(1rem,4vw,2rem)}
+section{padding:var(--s) 0}.alt{background:var(--beige)}.dark{background:var(--encre);color:var(--ivoire)}
+.eyebrow{font:500 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin:0 0 .8rem}
+.dark .eyebrow{color:var(--terra-clair)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0 0 1rem}
+h1{font-size:clamp(2.8rem,9vw,6.5rem);letter-spacing:-.02em}h1 em{color:var(--terra)}
+h2{font-size:clamp(2rem,5vw,3.2rem);max-width:20ch}h3{font-size:1.6rem;margin-top:3rem}h4{font-size:1.2rem;margin:1.6rem 0 .4rem;color:var(--terra)}
+.hero{padding:clamp(4rem,12vw,9rem) clamp(1rem,4vw,3rem) var(--s);max-width:1100px;margin:auto}
+.lead{max-width:60ch;font-size:1.2rem}.note{color:var(--gris);max-width:70ch}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-block;min-height:44px;padding:.7rem 1.4rem;background:var(--terra);color:#fff;border:2px solid var(--terra);border-radius:var(--r);text-decoration:none;font-weight:600;cursor:pointer;font-family:inherit;font-size:1rem;transition:background .2s}
+.btn:hover{background:var(--encre);border-color:var(--encre);color:#fff}
+.btn.ghost{background:transparent;color:var(--encre);border-color:var(--encre)}.btn.ghost:hover{background:var(--encre);color:var(--ivoire)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.2rem;margin-top:2rem}
+.card{background:var(--ivoire);border:1px solid var(--beige);border-radius:var(--r);padding:1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.alt .card{border-color:#d6c9b6}.card h3,.card h4{margin:0;font-size:1.35rem;color:var(--encre)}
+.card p{margin:0}.meta{color:var(--gris);font-size:.88rem}
+.badges{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.badge{background:var(--beige);color:var(--encre);padding:.15rem .6rem;border-radius:99px;font-size:.82rem}
+.badge.tbc{background:transparent;border:1px dashed var(--terra);color:var(--terra)}
+.tbc-text{color:var(--terra);font-weight:500}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.filters button{min-height:44px;padding:.4rem 1rem;border:1.5px solid var(--encre);background:transparent;border-radius:99px;cursor:pointer;font:inherit;font-size:.92rem}
+.filters button[aria-pressed=true]{background:var(--encre);color:var(--ivoire)}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--beige);border-radius:var(--r);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:.7rem .8rem;border-bottom:1px solid var(--beige);text-align:center;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--ivoire);min-width:230px;max-width:280px;z-index:1}
+thead th{background:var(--beige);font-weight:600;vertical-align:bottom}
+tr.bloc th{background:var(--encre);color:var(--ivoire);text-align:left}
+.dot{color:var(--terra);font-size:1.3rem}.matrix-wrap button{background:none;border:0;color:var(--terra);text-decoration:underline;cursor:pointer;font:inherit;padding:.4rem}
+dialog{border:0;border-radius:var(--r);background:var(--ivoire);color:var(--encre);padding:0;width:min(860px,96vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(37,35,33,.7)}
+#fiche-body,#lb-body{padding:clamp(1.2rem,4vw,2.5rem)}
+.close{position:sticky;top:.5rem;float:right;margin:.5rem;width:44px;height:44px;border-radius:50%;border:0;background:var(--encre);color:var(--ivoire);cursor:pointer;font-size:1.1rem;z-index:2}
+.rub{border-left:3px solid var(--terra-clair);padding-left:1rem;margin-bottom:1rem}
+.rub ul{margin:.3rem 0;padding-left:1.1rem}
+.proofs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.proof{border:1px solid var(--beige);border-radius:var(--r);padding:1rem;background:#fff;text-align:left;font:inherit;color:inherit}
+.proof.todo{border:2px dashed var(--terra-clair)}button.proof{cursor:pointer}button.proof:hover{border-color:var(--terra)}
+.proof img{width:100%;height:140px;object-fit:cover;border-radius:4px}
+.contact{list-style:none;padding:0;display:grid;gap:1rem;font-size:1.2rem}.dark a{color:var(--terra-clair)}.dark a:hover{color:#fff}
+.foot{background:var(--encre);color:var(--ivoire);border-top:1px solid #4a4642;padding:2rem 0;font-size:.92rem}
+.foot a{color:var(--ivoire);margin-right:1rem}.foot p{color:#c9c2b8}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* .hero = grand bandeau sombre du haut de la page */
-.hero{
-  background:var(--hero-bg);                     /* fond sombre */
-  color:var(--ivory);                            /* texte ivoire */
-  padding:clamp(2.5rem,7vw,5.5rem) 0;            /* marge intérieure haut/bas adaptative, 0 sur les côtés */
-  overflow:hidden;                               /* masque ce qui dépasse du bandeau */
-}
-/* le .container à l'intérieur du hero : 2 colonnes (texte | démo) */
-.hero .container{
-  display:grid;
-  grid-template-columns:1.05fr .95fr;            /* colonnes de 1,05 et 0,95 part */
-  gap:clamp(2rem,5vw,4.5rem);                    /* espace entre les colonnes */
-  align-items:center;                            /* centrées verticalement */
-}
-/* titre h1 du bandeau */
-.hero h1{color:var(--ivory);font-size:clamp(2.2rem,4.2vw,3.3rem)}
-/* chaque <span> du h1 occupe sa propre ligne (display:block) */
-.hero h1 span{display:block}
-/* .lead = phrase d'introduction du bandeau */
-.hero .lead{margin:var(--sp-5) 0 var(--sp-6);color:var(--sand);max-width:34rem}   /* marges : 1,5 rem au-dessus, 0 côtés, 2 rem dessous */
-/* .hero-visual = zone de la démo à droite */
-.hero-visual{
-  position:relative;                             /* sert de repère pour la forme décorative en arrière-plan */
-  isolation:isolate;                             /* crée un « empilement » séparé : la forme reste derrière la démo mais devant le fond du bandeau */
-  max-width:27rem;
-  width:100%;
-  margin-inline:auto;                            /* centrée */
-}
-/* ::before = forme décorative arrondie derrière la démo */
-.hero-visual::before{
-  content:"";
-  position:absolute;
-  z-index:-1;                                    /* derrière */
-  inset:-9% -9% -9% 8%;                          /* inset = décalages haut, droite, bas, gauche (négatif = déborde) */
-  background:var(--ink-raised);
-  border-radius:48% 52% 44% 56% / 55% 45% 55% 45%;   /* coins aux arrondis irréguliers = forme de « galet » */
-}
-/* .demo-head = en-tête de la démo (logo + « Mymora ») */
-.demo-head{display:flex;gap:var(--sp-3);align-items:center;background:var(--accent-soft);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-4)}
-.demo-head img{width:2.4rem;height:2.4rem;border-radius:.6rem;flex:none}          /* logo de la démo */
-.demo-head b{font-family:var(--font-display);display:block;line-height:1.2}        /* nom en gras sur sa ligne */
-.demo-head small{color:var(--text-muted);font-size:var(--fs-sm)}                   /* sous-titre discret */
-.demo-rail{margin-top:var(--sp-5)}                                                 /* frise de la démo : espace au-dessus */
-.rail .tag{font-size:var(--fs-xs);color:var(--warning);margin-left:var(--sp-2);font-weight:500}   /* .tag = mention « heure non précisée » */
-/* .steps-layout = section « Trois gestes » : 2 colonnes (titre | étapes) */
-.steps-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:start}
-/* .sticky = colonne de gauche qui reste « collée » 7 rem sous le haut de l'écran pendant qu'on défile */
-.steps-layout .sticky{position:sticky;top:7rem}
-/* .price = gros prix (2,99 € par mois) */
-.price{font:800 clamp(2rem,5vw,3rem)/1 var(--font-display);letter-spacing:-.02em;margin-bottom:var(--sp-3);color:var(--ivory)}
-/* .waitlist-form = formulaire de la liste d'attente, 30 rem max */
-.waitlist-form{max-width:30rem}
-.waitlist-form .btn{margin-top:var(--sp-4)}                 /* espace au-dessus du bouton */
-/* écrans de 48 rem ou moins (téléphone) */
-@media (max-width:48rem){
-  .hero .container,.steps-layout{grid-template-columns:1fr}  /* une seule colonne */
-  .steps-layout .sticky{position:static}                     /* plus de colonne collée */
-  .hero-visual::before{inset:-5% -4%}                        /* forme décorative moins débordante */
-}
-</style>
-<!-- fin de l'en-tête technique -->
+</style> <!-- le / signifie "fin de". Fin de la zone de style. -->
+<!-- </head> : fin de la tête de la page. -->
 </head>
-<!-- body = tout ce qui est visible -->
+<!-- <body> = "corps" : tout ce qui est visible sur la page se trouve entre <body> et </body>. -->
 <body>
-<!-- lien d'évitement clavier : saute vers l'élément d'id « top » -->
-<a class="skip" href="#top">Aller au contenu</a>
-<!-- en-tête collé en haut -->
-<header class="site-header">
- <!-- boîte centrée avec disposition en ligne -->
- <div class="container bar">
-  <!-- logo : lien vers le haut de la page (#top) -->
-  <a class="logo" href="#top" aria-label="Mymora, accueil"><img src="/favicon.svg" alt="" width="36" height="36">Mymora</a>
-  <!-- bouton « Menu » (visible sur téléphone seulement) ; id="menuBtn" = nom pour le programme ; type="button" = ne valide aucun formulaire ; aria-expanded="false" = menu fermé (le programme passe à "true" quand il s'ouvre) ; aria-controls="nav" = il commande l'élément d'id « nav » -->
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">
-   <!-- icône « trois traits » (visible quand le menu est fermé) ; path d="M3 6h14..." = trois lignes horizontales ; stroke = trait ; round = bouts arrondis -->
-   <svg class="bar-open" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-   <!-- icône « croix » (visible quand le menu est ouvert) -->
-   <svg class="bar-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-   <!-- texte du bouton, puis fermeture du bouton -->
-   Menu</button>
-  <!-- nav = menu de navigation ; id="nav" ; aria-label = nom du menu pour les lecteurs d'écran -->
-  <nav class="site-nav" id="nav" aria-label="Navigation principale">
-   <!-- liste des liens -->
-   <ul>
-    <!-- chaque lien mène à une section de la page grâce à « #nom » (ancre) ; class="nav-link" = style de lien de menu -->
-    <li><a class="nav-link" href="#fonctionnement">Fonctionnement</a></li>
-    <li><a class="nav-link" href="#voix">Mode vocal</a></li>
-    <li><a class="nav-link" href="#vie-privee">Vie privée</a></li>
-    <li><a class="nav-link" href="#avancement">Avancement</a></li>
-    <!-- lien vers une AUTRE page (l'appli) -->
-    <li><a class="nav-link" href="/app.html">Essayer la version web</a></li>
-    <!-- lien en forme de bouton vers le formulaire de la liste d'attente -->
-    <li><a class="btn" href="#liste-attente">Préviens-moi du lancement</a></li>
-   <!-- fin de la liste -->
-   </ul>
-  <!-- fin du menu -->
-  </nav>
- <!-- fin de la boîte centrée -->
- </div>
-<!-- fin de l'en-tête -->
+<!-- <a> = "ancre" = un LIEN cliquable. class="skip" = "classe" : nom d'un style défini dans le CSS (ici : lien caché, qui apparaît quand on navigue au clavier avec Tab). href = "adresse" ; #main = "aller à l'élément dont l'identifiant (id) est main". Le texte entre <a> et </a> est ce qui s'affiche. Pour le changer : modifier "Aller au contenu". -->
+<a class="skip" href="#main">Aller au contenu</a>
+<!-- <header> = "en-tête" : bandeau du haut. class="nav" = style de la barre de navigation (fond sombre, collée en haut). -->
+<header class="nav">
+  <!-- Lien-logo en haut à gauche. class="brand" = style du logo. href="#accueil" = clic = retour à la section accueil. id="brand" = "identifiant" unique : le JavaScript s'en sert pour remplacer "Portfolio" par votre nom. -->
+  <a class="brand" href="#accueil" id="brand">Portfolio</a>
+  <!-- <nav> = "navigation" : zone de menu. aria-label = étiquette lue à voix haute par les lecteurs d'écran pour les personnes aveugles. <ul> = "unordered list" = liste à puces (ici sans puces, voir CSS). -->
+  <nav aria-label="Navigation principale"><ul>
+    <!-- <li> = "list item" = un élément de la liste = un bouton du menu. Dans chaque <a> : href="#competences" = va à la section d'id "competences" ; le texte (Compétences) est le mot affiché dans le menu. Modifier ce texte change le menu, mais pas la destination. -->
+    <li><a href="#accueil">Accueil</a></li><li><a href="#competences">Compétences</a></li>
+    <!-- Mêmes éléments pour les 3 autres entrées du menu : Réalisations, Veille, Contact. Pour ajouter une entrée : copier un <li>...</li> en entier, changer le href (doit correspondre à l'id d'une section) et le texte. -->
+    <li><a href="#realisations">Réalisations</a></li><li><a href="#veille">Veille</a></li><li><a href="#contact">Contact</a></li>
+  <!-- </ul> ferme la liste, </nav> ferme le menu. -->
+  </ul></nav>
+<!-- </header> : fin du bandeau du haut. -->
 </header>
-
-<!-- main = contenu principal ; id="top" = cible du logo et du lien d'évitement -->
-<main id="top" tabindex="-1">
-<!-- bandeau sombre d'accueil ; theme-dark = thème sombre forcé -->
-<div class="hero theme-dark">
- <!-- boîte centrée à 2 colonnes (voir CSS .hero .container) -->
- <div class="container">
-  <!-- colonne de gauche : texte -->
-  <div>
-   <!-- titre principal en 2 lignes (chaque <span> = une ligne) -->
-   <h1><span>Dis ce que tu as fait.</span><span>Mymora écrit ta journée.</span></h1>
-   <!-- phrase d'introduction (modifiable) -->
-   <p class="lead">Une notification te demande ce que tu as fait depuis tout à l’heure. Tu réponds en 30 secondes, à l’écrit ou à voix haute. Le soir, tu reçois le récap heure par heure.</p>
-   <!-- deux boutons : le 1er (btn) mène au formulaire, le 2e (btn--secondary = contour) à la section « Fonctionnement » ; btn-row--stack = ils s'empilent sur téléphone -->
-   <div class="btn-row btn-row--stack"><a class="btn" href="#liste-attente">Préviens-moi du lancement</a><a class="btn btn--secondary" href="#fonctionnement">Voir le fonctionnement</a></div>
-  <!-- fin de la colonne de gauche -->
-  </div>
-  <!-- colonne de droite : la démo interactive -->
-  <div class="hero-visual">
-   <!-- panneau clair (theme-light) ; id="demo" ; role="group" = ensemble d'éléments liés ; aria-labelledby="demoTitle" = son nom est l'élément d'id demoTitle -->
-   <div class="panel theme-light" id="demo" role="group" aria-labelledby="demoTitle">
-    <!-- en-tête de la démo : logo, nom, question -->
-    <div class="demo-head"><img src="/favicon.svg" alt="" width="38" height="38"><div><b id="demoTitle">Mymora</b><small>Qu’as-tu fait depuis 14h ?</small></div></div>
-    <!-- conseil « Quoi dire » -->
-    <p class="tip"><strong>Quoi dire :</strong> ce que tu as fait, l’heure, où tu étais, avec qui, et comment tu t’es senti (facultatif).</p>
-    <!-- champ de saisie de la démo -->
-    <div class="field">
-     <!-- étiquette reliée à la zone de texte d'id « entry » -->
-     <label class="label" for="entry">Ta réponse</label>
-     <!-- zone de texte ; aria-describedby = message d'erreur associé ; placeholder = exemple grisé -->
-     <textarea class="input" id="entry" aria-describedby="entryErr" placeholder="Ex. : à 15h, courses à l’épicerie avec Léa"></textarea>
-     <!-- emplacement (vide) du message d'erreur -->
-     <p class="field-error" id="entryErr"></p>
-    <!-- fin du champ -->
+<!-- <main> = "principal" : le contenu central de la page. id="main" = cible du lien "Aller au contenu". -->
+<main id="main">
+  <!-- <section> = "section" : un grand bloc de la page. id="accueil" = nom unique (cible du lien du menu). class="hero" = style "grande bannière". aria-labelledby = "décrite par" : indique aux lecteurs d'écran que le titre de cette section est l'élément d'id h-accueil. -->
+  <section id="accueil" class="hero" aria-labelledby="h-accueil">
+    <!-- <p> = "paragraphe". class="eyebrow" = style "petit texte en majuscules au-dessus du titre". id = nom unique. VIDE ICI : le texte est écrit par le JavaScript à partir du bloc PROFIL (specialite, etablissement). Pour le changer : modifier PROFIL plus bas, pas cette ligne. -->
+    <p class="eyebrow" id="hero-eyebrow"></p>
+    <!-- <h1> = "heading 1" = titre principal de la page (le plus grand ; il n'y en a qu'un). Vide : rempli par le JavaScript avec prenomNom de PROFIL. -->
+    <h1 id="h-accueil"></h1>
+    <!-- class="lead" = style "texte d'introduction, un peu plus grand". Vide : rempli avec intro de PROFIL. -->
+    <p class="lead" id="hero-intro"></p>
+    <!-- <div> = "division" = boîte invisible qui regroupe des éléments. class="cta" = "call to action" = zone de boutons (alignés, avec espace). -->
+    <div class="cta">
+      <!-- 3 liens stylés en boutons : class="btn" = bouton plein ; class="btn ghost" = bouton à contour (deux classes séparées par un espace = deux styles cumulés). Chaque href mène à une section. Le texte entre <a> et </a> est le texte du bouton : modifiable. -->
+      <a class="btn" href="#realisations">Voir mes réalisations</a><a class="btn ghost" href="#competences">Mes compétences</a><a class="btn ghost" href="#contact">Me contacter</a>
+    <!-- </div> ferme la zone de boutons. -->
     </div>
-    <!-- boutons de la démo : « Enregistrer » (id="save") et « Effacer la démo » (id="reset") ; type="button" = pas d'envoi de formulaire -->
-    <div class="btn-row" style="margin-top:var(--sp-4)"><button class="btn" id="save" type="button">Enregistrer</button><button class="btn btn--secondary" id="reset" type="button">Effacer la démo</button></div>
-    <!-- message d'état (vide au départ) ; role="status" aria-live="polite" = annoncé poliment par les lecteurs d'écran -->
-    <div class="status" id="msg" role="status" aria-live="polite"></div>
-    <!-- frise de la journée de démonstration, remplie par le programme (id="rail") -->
-    <ul class="rail demo-rail" id="rail" aria-label="Aperçu de la journée"></ul>
-   <!-- fin du panneau -->
-   </div>
-  <!-- fin de la colonne de droite -->
-  </div>
- <!-- fin de la boîte centrée -->
- </div>
-<!-- fin du bandeau -->
-</div>
+  <!-- </section> ferme la section accueil. -->
+  </section>
 
-<!-- SECTION « Fonctionnement » : section = bloc thématique ; class="section" = espacement vertical ; id="fonctionnement" = cible des liens #fonctionnement -->
-<section class="section" id="fonctionnement"><div class="container steps-layout">
- <!-- colonne de gauche (collée pendant le défilement) -->
- <div class="sticky">
-  <!-- titre de section -->
-  <h2 class="section-title">Trois gestes, zéro friction</h2>
-  <!-- phrase d'intro -->
-  <p class="section-intro">Pas de série à tenir, pas de message quand une journée reste vide. Mymora te demande, tu réponds, c’est tout.</p>
- <!-- fin de la colonne de gauche -->
- </div>
- <!-- ol = liste NUMÉROTÉE ; class="rail rail--steps" = frise avec pastilles numérotées -->
- <ol class="rail rail--steps">
-  <!-- étape 1 : sous-titre h3 + paragraphe (textes modifiables) -->
-  <li><h3>Une notification</h3><p>À l’intervalle que tu choisis (1h, 2h, 3h ou heures fixes), dans ta plage active. Quatre par jour au maximum par défaut. Un tap ouvre directement l’écran de saisie, avec la période déjà indiquée.</p></li>
-  <!-- étape 2 -->
-  <li><h3>Ta réponse</h3><p>Tu écris, ou tu parles. Le guide « Quoi dire » reste visible au-dessus du champ pour t’aider à ne rien oublier.</p></li>
-  <!-- étape 3 -->
-  <li><h3>Ton récap du soir</h3><p>Un résumé de la journée, un titre par heure, la répartition du temps par catégorie et une remarque utile. Les créneaux vides restent « non renseigné ».</p></li>
- <!-- fin de la liste numérotée -->
- </ol>
-<!-- fin de la boîte et de la section -->
-</div></section>
+  <!-- Section Compétences. Même structure que ci-dessus (section, id, aria-labelledby). <div class="wrap"> = boîte qui limite la largeur du contenu et le centre (wrap = "envelopper"). -->
+  <section id="competences" aria-labelledby="h-comp"><div class="wrap">
+    <!-- Petit texte au-dessus du titre : modifiable directement (ici "02 — Compétences"). -->
+    <p class="eyebrow">02 — Compétences</p>
+    <!-- <h2> = titre de niveau 2 (titre de section). id="h-comp" = relié à aria-labelledby ci-dessus. Texte modifiable. -->
+    <h2 id="h-comp">Ce que je sais faire, preuves à l'appui</h2>
+    <!-- Boîte VIDE remplie par le JavaScript avec la liste COMPETENCES. class="cards" = style "grille de cartes". Ne rien écrire ici : modifier COMPETENCES plus bas. -->
+    <div id="skills" class="cards"></div>
+    <!-- <h3> = titre de niveau 3 (sous-titre). Texte modifiable. -->
+    <h3>Matrice de compétences</h3>
+    <!-- class="note" = style "texte gris, discret". ● est un simple caractère. Texte modifiable. -->
+    <p class="note">Lignes : compétences du référentiel · Colonnes : réalisations · ● = compétence mobilisée. Cliquez sur une réalisation pour ouvrir sa fiche.</p>
+    <!-- class="matrix-wrap" = boîte avec défilement horizontal sur petit écran. tabindex="0" = "ordre de tabulation" : permet de l'atteindre au clavier. role="region" et aria-label = descriptions pour lecteurs d'écran. <table> = "tableau" : VIDE, rempli par le JavaScript (REFERENTIEL x REALISATIONS). -->
+    <div class="matrix-wrap" tabindex="0" role="region" aria-label="Matrice de compétences, défilement horizontal possible"><table id="matrix"></table></div>
+  <!-- </div></section> : ferme d'abord la boîte "wrap", puis la section (toujours fermer dans l'ordre inverse de l'ouverture). -->
+  </div></section>
 
-<!-- SECTION « Mode vocal » : class="section band" = section sur fond coloré (bande) ; id="voix" -->
-<section class="section band" id="voix"><div class="container split">
- <!-- colonne de gauche : texte -->
- <div>
-  <h2 class="section-title">Parle comme au téléphone</h2>
-  <!-- phrase d'intro ; style = espace de 1,5 rem en dessous -->
-  <p class="section-intro" style="margin-bottom:var(--sp-5)">En mode vocal, l’assistant pose une question courte à la fois et ne repose pas ce que tu as déjà dit. Tu peux l’interrompre : il se tait et t’écoute.</p>
-  <!-- ul = liste à puces ; class="rows" = lignes séparées par des filets -->
-  <ul class="rows">
-   <li>Réactions de 2 à 5 mots, relances de 2 à 4 mots.</li>
-   <li>Jamais de « pourquoi », jamais de morale.</li>
-   <li>Mode Direct disponible : il note et passe à la suite.</li>
-   <li>L’assistant dit toujours qu’il est un assistant vocal si tu lui demandes.</li>
-  <!-- fin de la liste -->
-  </ul>
- <!-- fin de la colonne de gauche -->
- </div>
- <!-- colonne de droite : exemple de dialogue -->
- <div>
-  <!-- ol class="talk" = conversation ; aria-label = description pour lecteurs d'écran -->
-  <ol class="talk" aria-label="Exemple de dialogue entre l’assistant vocal et toi">
-   <!-- bulle de l'assistant (bub--ia, à gauche) : <small> = petit nom au-dessus du message -->
-   <li class="bub bub--ia"><small>Assistant</small>Qu’as-tu fait cet après-midi ?</li>
-   <!-- bulle de la personne (bub--me, à droite) -->
-   <li class="bub bub--me"><small>Toi</small>Je suis allé à l’épicerie.</li>
-   <li class="bub bub--ia"><small>Assistant</small>Ah ok. À quelle heure ?</li>
-   <li class="bub bub--me"><small>Toi</small>Vers 15h.</li>
-   <li class="bub bub--ia"><small>Assistant</small>Noté, et ensuite ?</li>
-  <!-- fin de la conversation -->
-  </ol>
-  <!-- légende sous l'exemple -->
-  <p class="caption">Exemple de dialogue prévu pour le mode vocal, pas encore disponible.</p>
- <!-- fin de la colonne de droite -->
- </div>
-<!-- fin de la boîte et de la section -->
-</div></section>
+  <!-- Section Réalisations. class="alt" = style "fond beige" (alt = alternatif). -->
+  <section id="realisations" class="alt" aria-labelledby="h-real"><div class="wrap">
+    <p class="eyebrow">03 — Réalisations</p><h2 id="h-real">Études de cas</h2>
+    <!-- Zone VIDE des boutons de filtre (remplie par le JavaScript). role="group" = "groupe" de boutons ; aria-label = description pour lecteurs d'écran. -->
+    <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
+    <!-- Zone VIDE des cartes de projets (remplie depuis REALISATIONS). -->
+    <div id="projects" class="cards"></div>
+  </div></section>
 
-<!-- SECTION « Calendrier » : id="calendrier" -->
-<section class="section" id="calendrier"><div class="container split">
- <!-- colonne de gauche : texte -->
- <div>
-  <h2 class="section-title">Un mois, d’un coup d’œil</h2>
-  <p class="section-intro" style="margin-bottom:var(--sp-5)">Les jours avec un rapport sont colorés, les autres sont grisés. Un jour grisé n’est pas un échec : tu peux simplement y ajouter un rapport après coup.</p>
-  <ul class="rows">
-   <li>Tap sur un jour coloré : ouvre son récap.</li>
-   <li>Tap sur un jour grisé : ajoute un rapport rétroactif.</li>
-   <li>L’historique permet de tout rechercher dans le texte et les transcriptions.</li>
-  </ul>
- <!-- fin de la colonne de gauche -->
- </div>
- <!-- colonne de droite : calendrier -->
- <div>
-  <!-- grille du calendrier, VIDE : le programme y dessine les 30 jours (id="cal") ; role="img" = lue comme une image ; aria-label = sa description textuelle -->
-  <div class="cal" id="cal" role="img" aria-label="Exemple de calendrier mensuel : 15 jours sur 30 ont un rapport, les autres sont grisés."></div>
-  <!-- légende : <i> = petit carré coloré ; style="background:..." = sa couleur -->
-  <div class="legend"><span><i style="background:var(--copper-light)"></i>Jour avec rapport</span><span><i style="background:var(--surface)"></i>Jour sans rapport</span></div>
-  <p class="caption">Exemple illustratif, ce ne sont pas des données réelles.</p>
- <!-- fin de la colonne de droite -->
- </div>
-<!-- fin de la boîte et de la section -->
-</div></section>
+  <!-- Section Veille technologique (fond blanc par défaut). Les cartes sont créées depuis la liste VEILLE plus bas. -->
+  <section id="veille" aria-labelledby="h-veille"><div class="wrap">
+    <p class="eyebrow">04 — Veille technologique</p><h2 id="h-veille">Sujets suivis</h2>
+    <div id="veille-list" class="cards"></div>
+  </div></section>
 
-<!-- SECTION « Vie privée » : fond coloré ; id="vie-privee" -->
-<section class="section band" id="vie-privee"><div class="container split">
- <!-- colonne de gauche : titre et intro -->
- <div>
-  <h2 class="section-title">Tes journées restent chez toi</h2>
-  <p class="section-intro">Les entrées sont stockées sur ton téléphone. Rien ne part sans ton action ou ton accord.</p>
- <!-- fin de la colonne de gauche -->
- </div>
- <!-- colonne de droite : liste des engagements -->
- <ul class="rows">
-  <li>Aucun serveur Mymora : les notifications sont locales.</li>
-  <li>La clé API de l’IA est saisie dans les réglages, jamais intégrée à l’appli.</li>
-  <li>Les enregistrements audio sont supprimés par défaut : seule la transcription est gardée.</li>
-  <li>Export JSON et suppression totale à tout moment.</li>
-  <li>Avant la première utilisation vocale, un écran explique que la voix et la transcription passent par des services externes.</li>
- <!-- fin de la liste -->
- </ul>
-<!-- fin de la boîte et de la section -->
-</div></section>
-
-<!-- SECTION « Avancement » : id="avancement" -->
-<section class="section" id="avancement"><div class="container split">
- <!-- colonne de gauche -->
- <div>
-  <h2 class="section-title">Où en est l’appli</h2>
-  <!-- intro avec un lien <a> vers la version web d'essai -->
-  <p class="section-intro">Mymora est en cours de construction, en trois étapes. L’appli mobile n’est pas encore disponible au téléchargement, mais une <a href="/app.html">version web d’essai</a> permet déjà de saisir ta journée. La démo en haut de page tourne dans ta page, sans IA ni stockage.</p>
- <!-- fin de la colonne de gauche -->
- </div>
- <!-- colonne de droite : accordéon (blocs dépliables) -->
- <div class="accordion">
-  <!-- details = bloc dépliable ; l'attribut « open » = déplié dès l'ouverture de la page ; summary = la ligne cliquable ; <span class="badge badge--now acc-state"> = pastille « En cours » alignée à droite ; <p class="acc-body"> = le contenu qui se déplie -->
-  <details open><summary>Étape 1 – Saisie et historique <span class="badge badge--now acc-state">En cours</span></summary><p class="acc-body">Base de données locale, notifications avec lien direct, saisie écrite avec le guide « Quoi dire », historique et recherche.</p></details>
-  <!-- étape 2 : replié par défaut (pas de « open ») ; badge--next = pastille « À venir » -->
-  <details><summary>Étape 2 – Récaps <span class="badge badge--next acc-state">À venir</span></summary><p class="acc-body">Calendrier, récap par jour avec un titre par heure, rapport du soir généré par l’IA.</p></details>
-  <!-- étape 3 -->
-  <details><summary>Étape 3 – Mode vocal <span class="badge badge--next acc-state">À venir</span></summary><p class="acc-body">Transcription en direct, voix naturelle, interruption, variété des réactions et réglages avancés.</p></details>
- <!-- fin de l'accordéon -->
- </div>
-<!-- fin de la boîte et de la section -->
-</div></section>
-
-<!-- SECTION « Accès anticipé » (abonnement) : id="abonnement" ; style="padding-top:0" = pas d'espace au-dessus -->
-<section class="section" id="abonnement" style="padding-top:0"><div class="container">
- <!-- grand encadré cuivre à 2 colonnes -->
- <div class="callout">
-  <!-- colonne de gauche -->
-  <div>
-   <!-- titre en ivoire (style = couleur du texte) -->
-   <h2 class="section-title" style="color:var(--ivory)">Accès anticipé</h2>
-   <p>Mymora est en construction. En t’abonnant, tu soutiens le projet et tu accèdes à la version web d’essai.</p>
-  <!-- fin de la colonne de gauche -->
-  </div>
-  <!-- colonne de droite : prix + bouton -->
-  <div>
-   <!-- prix affiché (modifiable : c'est juste du texte) -->
-   <p class="price">2,99€ par mois</p>
-   <!-- bouton-lien vers la page de paiement Stripe (href = adresse du paiement ; NE PAS MODIFIER sans savoir : c'est le lien de paiement de test) -->
-   <a class="btn" href="https://buy.stripe.com/test_cNi00jgwQaSHaeW73C53O00">S’abonner pour 2,99€ par mois</a>
-   <!-- petite note sous le bouton -->
-   <p class="note">Paiement sécurisé par Stripe, abonnement résiliable à tout moment. Phase de test : aucun prélèvement réel pour le moment.</p>
-  <!-- fin de la colonne de droite -->
-  </div>
- <!-- fin de l'encadré -->
- </div>
-<!-- fin de la boîte et de la section -->
-</div></section>
-
-<!-- SECTION « Liste d'attente » : fond coloré ; id="liste-attente" -->
-<section class="section band" id="liste-attente"><div class="container split">
- <!-- colonne de gauche -->
- <div>
-  <h2 class="section-title">Préviens-moi du lancement</h2>
-  <p class="section-intro">Laisse ton e-mail : tu seras prévenu quand l’appli mobile sera disponible.</p>
- <!-- fin de la colonne de gauche -->
- </div>
- <!-- form = formulaire ; id="wl" ; action = adresse du service qui reçoit l'e-mail (Formspree ; NE PAS MODIFIER) ; method="POST" = envoi de données de façon cachée (pas dans l'adresse) ; novalidate = le programme gère lui-même la vérification -->
- <form class="waitlist-form" id="wl" action="https://formspree.io/f/xrpqnadd" method="POST" novalidate>
-  <!-- champ e-mail -->
-  <div class="field">
-   <!-- étiquette reliée au champ d'id « email » -->
-   <label class="label" for="email">Ton e-mail</label>
-   <!-- input type="email" = champ adapté aux e-mails ; id/name="email" = nom du champ envoyé à Formspree ; required = obligatoire ; autocomplete="email" = le navigateur propose l'adresse enregistrée ; inputmode="email" = clavier mobile adapté ; aria-describedby = erreur et aide associées -->
-   <input class="input" type="email" id="email" name="email" required autocomplete="email" inputmode="email" aria-describedby="emailErr emailHint">
-   <!-- emplacement (vide) du message d'erreur -->
-   <p class="field-error" id="emailErr"></p>
-  <!-- fin du champ -->
-  </div>
-  <!-- bouton d'envoi ; type="submit" = déclenche l'envoi ; btn--block = pleine largeur ; id="wlBtn" = nom pour le programme -->
-  <button class="btn btn--block" id="wlBtn" type="submit">Préviens-moi du lancement</button>
-  <!-- message d'état (vide) : « C'est noté » ou erreur -->
-  <div class="status" id="wlMsg" role="status" aria-live="polite"></div>
-  <!-- texte d'aide ; <a href="mailto:..."> = lien qui ouvre la messagerie -->
-  <p class="hint" id="emailHint">Ton e-mail sert uniquement à te prévenir du lancement de Mymora. Pour le faire supprimer : <a href="mailto:contact@mymora.xyz">contact@mymora.xyz</a></p>
- <!-- fin du formulaire -->
- </form>
-<!-- fin de la boîte et de la section -->
-</div></section>
-<!-- fin du contenu principal -->
+  <!-- Section Contact. class="dark" = style "fond sombre". -->
+  <section id="contact" class="dark" aria-labelledby="h-contact"><div class="wrap">
+    <p class="eyebrow">05 — Contact</p><h2 id="h-contact">Échangeons</h2>
+    <!-- <ul> VIDE : rempli par le JavaScript depuis la liste CONTACT (e-mail, GitHub, LinkedIn). -->
+    <ul id="contact-list" class="contact"></ul>
+  </div></section>
+<!-- </main> : fin du contenu principal. -->
 </main>
+<!-- <footer> = "pied de page". class="foot" = style du pied de page. -->
+<footer class="foot"><div class="wrap">
+  <!-- Paragraphe VIDE rempli par le JavaScript (nom + spécialité). -->
+  <p id="foot-id"></p>
+  <!-- Menu du pied de page : mêmes liens que le menu du haut. Modifier les textes entre <a> et </a> pour changer les mots affichés. -->
+  <nav aria-label="Pied de page"><a href="#accueil">Accueil</a> <a href="#competences">Compétences</a> <a href="#realisations">Réalisations</a> <a href="#veille">Veille</a> <a href="#contact">Contact</a></nav>
+  <!-- Paragraphe VIDE rempli par le JavaScript (© année + nom). -->
+  <p id="foot-copy"></p>
+</div></footer>
 
-<!-- PIED DE PAGE sombre -->
-<footer class="site-footer theme-dark">
- <!-- grille de 3 colonnes + ligne de mentions -->
- <div class="container footer-grid">
-  <!-- colonne 1 : logo + slogan ; style="color:var(--ivory)" = logo ivoire ; margin-top = espace de 0,75 rem -->
-  <div><a class="logo" href="#top" style="color:var(--ivory)"><img src="/favicon.svg" alt="" width="36" height="36">Mymora</a><p style="margin-top:var(--sp-3)">Un journal de bord qui demande, écoute et résume.</p></div>
-  <!-- colonne 2 : « Découvrir » (h3 = titre, liste de liens) -->
-  <div><h3>Découvrir</h3><ul><li><a href="#fonctionnement">Fonctionnement</a></li><li><a href="#voix">Mode vocal</a></li><li><a href="#calendrier">Calendrier</a></li><li><a href="/app.html">Version web d’essai</a></li></ul></div>
-  <!-- colonne 3 : « À propos » -->
-  <div><h3>À propos</h3><ul><li><a href="#vie-privee">Vie privée</a></li><li><a href="#avancement">Avancement</a></li><li><a href="#abonnement">Accès anticipé</a></li><li><a href="#demo">Démo</a></li></ul></div>
-  <!-- ligne de mentions légales (class="fine" = sur toute la largeur, petit texte) -->
-  <div class="fine"><p>Projet en développement. Ce site ne collecte que ton e-mail si tu rejoins la liste d’attente (via Formspree). Le paiement est géré par Stripe : Mymora ne voit ni ne stocke aucun numéro de carte.</p></div>
- <!-- fin de la grille -->
- </div>
-<!-- fin du pied de page -->
-</footer>
-
-<!-- script = PROGRAMME JavaScript de la page d'accueil (menu mobile, démo, calendrier, formulaire) -->
+<!-- <dialog> = "boîte de dialogue" : fenêtre qui s'ouvre par-dessus la page (fiche détaillée d'une réalisation). Invisible tant que le JavaScript ne l'ouvre pas. aria-labelledby = décrite par l'élément d'id fiche-title. -->
+<!-- <button> = "bouton" ; class="close" = style rond de fermeture ; id = nom unique utilisé par le JavaScript ; aria-label = description pour lecteurs d'écran ; ✕ = croix affichée. <div id="fiche-body"> = zone VIDE remplie au clic. -->
+<dialog id="fiche" aria-labelledby="fiche-title"><button class="close" id="fiche-close" aria-label="Fermer la fiche">✕</button><div id="fiche-body"></div></dialog>
+<!-- Seconde fenêtre : agrandissement d'une image de preuve (lightbox). Même structure que la précédente. -->
+<dialog id="lightbox" aria-label="Aperçu de la preuve"><button class="close" id="lb-close" aria-label="Fermer l'aperçu">✕</button><div id="lb-body"></div></dialog>
 <script>
-/* ============================================================================
-   LEXIQUE JAVASCRIPT (voir aussi app.html, même vocabulaire)
-   - Une INSTRUCTION se termine par « ; ». var nom = valeur : crée une « boîte » (variable) qui contient valeur.
-   - 'texte' = chaîne de caractères ; 12 = nombre ; true / false = vrai / faux ; null = « rien ».
-   - function nom(a){ ... } = « recette » nommée, lancée en écrivant nom(1). return x = rend un résultat.
-   - if(condition){ ... } else { ... } = « si ... sinon ... » ; ! = pas ; && = et ; || = ou ; === = strictement égal ; !== = différent.
-   - a ? b : c = « si a alors b sinon c ». [ ] = liste ; { clé:valeur } = fiche ; objet.champ = lire un champ.
-   - .addEventListener('click', recette) = « au clic, lance la recette ».
-   - document.getElementById('x') = retrouve l'élément d'id « x ». .textContent = texte d'un élément.
-   - .classList.add / remove / toggle('nom') = ajoute / retire / bascule une classe de style.
-   - .setAttribute('nom','valeur') = pose un attribut ; .removeAttribute('nom') = le retire.
-   COMMENT MODIFIER UN TEXTE AFFICHÉ : cherchez-le entre apostrophes ' ' et changez-le en gardant les apostrophes
-   (apostrophe dans le texte : écrire ’ courbe).
-   ============================================================================ */
+/* ============ TOUT LE CONTENU EST ICI — modifiez uniquement ce fichier ============
+   Les mentions [À COMPLÉTER], [PREUVE À AJOUTER], [COMPÉTENCE À VALIDER] s'affichent
+   en terracotta : remplacez-les par vos vraies informations. */
+const PROFIL = {
+  prenomNom: "Timothé DENIS--MATHIEU",
+  specialite: "SLAM",
+  etablissement: "Nexa Digital School",
+  projetPro: "Après mon BTS, je souhaite intégrer une entreprise, gagner en autonomie financière et progresser dans le métier de développeur, tout en continuant à développer mes projets personnels.",
+  annee: "2026",
+  session: "2028",
+  intro: "Bonjour, je suis Timothé DENIS--MATHIEU, étudiant en première année de BTS SIO option SLAM (Solutions logicielles et applications métiers) à Nexa Digital School. J'apprends le développement à travers des projets concrets, dont ce portfolio et Mymora, une application web de journal de bord que j'ai mise en ligne avec son propre nom de domaine. Je m'appuie sur des outils d'IA et je m'efforce de comprendre chaque choix technique pour pouvoir l'expliquer. Mon objectif : intégrer une entreprise après mes études, tout en continuant mes projets personnels."
+};
+const CONTACT = [
+  {label:"E-mail", valeur:"timdenismathieu@gmail.com", url:"mailto:timdenismathieu@gmail.com"},
+  {label:"GitHub", valeur:"github.com/Denmaa", url:"https://github.com/Denmaa"},
+  {label:"LinkedIn", valeur:"Timothé Denis-Mathieu", url:"https://www.linkedin.com/in/timoth%C3%A9-denis%E2%80%94mathieu-40851740a/"}
+];
 
-/* Fonction qui s'exécute toute seule et enferme le programme dans une bulle privée */
-(function(){
- /* $ = raccourci : $('rail') retrouve l'élément d'id « rail » */
- var $=function(i){return document.getElementById(i)};
+/* Compétences : niveau = ce que VOUS avez réellement démontré. "statut" : "valide" ou "a-valider"
+   Tout est « à valider » tant qu'un enseignant ne l'a pas confirmé. */
+const COMPETENCES = [
+  {domaine:"Développement d'applications web", items:[
+    {nom:"Concevoir et développer une solution applicative", statut:"a-valider", realisation:"mymora"},
+    {nom:"Gérer les données", statut:"a-valider", realisation:"mymora"}
+  ]},
+  {domaine:"Cybersécurité", items:[
+    {nom:"Assurer la cybersécurité d'une solution applicative et de son développement", statut:"a-valider", realisation:"mymora"}
+  ]}
+];
 
- /* ---------- Menu mobile ---------- */
- var btn=$('menuBtn'),      /* btn = bouton « Menu » */
-     nav=$('nav');          /* nav = le menu */
- /* closeMenu(focus) : ferme le menu ; si focus est vrai, remet le curseur clavier sur le bouton */
- function closeMenu(focus){
-  nav.classList.remove('is-open');                 /* retire la classe qui montre le menu */
-  btn.setAttribute('aria-expanded','false');       /* indique « fermé » aux lecteurs d'écran */
-  if(focus)btn.focus()
- }
- /* clic sur « Menu » : toggle = ouvre si fermé, ferme si ouvert ; o = vrai si ouvert maintenant ; String(o) = « true » ou « false » en texte */
- btn.addEventListener('click',function(){var o=nav.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(o))});
- /* clic sur un lien du menu : on ferme le menu (e.target.closest('a') = « le clic est sur un lien ») */
- nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu(false)});
- /* touche Échap (Escape) pendant que le menu est ouvert : on le ferme */
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('is-open'))closeMenu(true)});
+/* Référentiel : intitulés au niveau des activités du BTS SIO option SLAM.
+   À vérifier avec ton enseignant : les compétences détaillées (2.1.1, 2.1.2…) sont dans l'annexe I b
+   du référentiel officiel, à recopier si ton jury les demande. */
+const REFERENTIEL = [
+  {id:"B2-1", bloc:"Bloc 2 — Conception et développement d'applications", intitule:"Concevoir et développer une solution applicative"},
+  {id:"B2-2", bloc:"Bloc 2 — Conception et développement d'applications", intitule:"Assurer la maintenance corrective ou évolutive d'une solution applicative"},
+  {id:"B2-3", bloc:"Bloc 2 — Conception et développement d'applications", intitule:"Gérer les données"},
+  {id:"B3-1", bloc:"Bloc 3 — Cybersécurité des services informatiques", intitule:"Assurer la cybersécurité d'une solution applicative et de son développement"},
+  {id:"B3-2", bloc:"Bloc 3 — Cybersécurité des services informatiques", intitule:"Protéger les données à caractère personnel"}
+];
 
- /* ---------- Repère de lecture : la section visible est marquée dans le menu ---------- */
- var links={};     /* links = fiche : nom de section → son lien dans le menu */
- /* parcourt tous les liens du menu qui commencent par « # » ; slice(1) = enlève le « # » du nom */
- [].forEach.call(nav.querySelectorAll('a[href^="#"]'),function(a){links[a.getAttribute('href').slice(1)]=a});
- /* si le navigateur sait « observer » l'apparition des éléments à l'écran */
- if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){
-   if(!en.isIntersecting)return;                                               /* ignore les sections qui sortent de l'écran */
-   Object.keys(links).forEach(function(k){links[k].removeAttribute('aria-current')});   /* retire le marquage de tous les liens */
-   if(links[en.target.id])links[en.target.id].setAttribute('aria-current','true')       /* marque le lien de la section visible */
-  })},{rootMargin:'-35% 0px -60% 0px'});  /* rootMargin = zone d'observation : une bande entre 35 % et 40 % de la hauteur de l'écran */
-  /* observe chaque section citée dans le menu */
-  Object.keys(links).forEach(function(k){var s=$(k);if(s)io.observe(s)})
- }
+/* Réalisations : une fiche = un objet. Dupliquez le premier pour en ajouter. */
+const REALISATIONS = [
+{
+  id:"portfolio", titre:"Création de mon portfolio BTS SIO", categorie:"Développement web",
+  resume:"Conception d'un portfolio statique (HTML, CSS, JavaScript) avec l'assistance de Claude, puis relu, testé et adapté, et publié sur GitHub Pages.",
+  technos:["HTML","CSS","JavaScript","Git","GitHub Pages","Visual Studio Code"],
+  competences:["B2-1"], competencesAValider:true,
+  contexte:["Besoin : disposer d'un portfolio présentable au jury de l'épreuve E5 (session 2028).","Réalisé pour moi-même, en première année de BTS SIO.","Début du travail : 11 septembre 2026. Le site continue d'évoluer au fil de la formation."],
+  objectif:["Un site présentant mes 5 sections obligatoires, facile à enrichir sans le reconstruire.","Contraintes : authenticité totale, accessible, lisible sur mobile.","Critères de réussite : le jury trouve chaque section en moins de 10 secondes."],
+  demarche:["J'ai rédigé un cahier des charges détaillé, puis utilisé Claude (IA) comme outil d'assistance pour générer le code initial.","Étapes : génération, relecture du code, tests dans le navigateur, adaptation. J'ai moi-même renseigné mes informations personnelles et ajusté le style du texte. [À COMPLÉTER : précise exactement quel style de texte tu as changé]","Outils : Visual Studio Code, navigateur, Git et GitHub, GitHub Pages pour l'hébergement.","Le site est écrit en HTML, CSS et JavaScript simples, sans framework (un framework est un ensemble d'outils prêts à l'emploi, comme React). Ce choix m'a été proposé par l'assistant IA : l'hébergement est gratuit, il n'y a pas de serveur à maintenir et le code reste assez court pour être compris en entier. [À VÉRIFIER : garde cette phrase seulement quand tu peux l'expliquer à l'oral]"],
+  resultat:["Un site à 5 sections dont le contenu est séparé du code (js/data.js).","Vérification : [À COMPLÉTER APRÈS TES TESTS : navigateurs, mobile, clavier, validateur HTML, contrastes]."],
+  bilan:["Difficultés : comprendre ce que GitHub Pages permet avec un dépôt privé sur un compte gratuit ; protéger les informations d'un site publié ; comprendre pourquoi l'icône du site n'apparaissait pas dans Google alors que la page était indexée.","Ce que j'ai appris : faire indexer un site (sitemap, Search Console), relier un nom de domaine à GitHub Pages, ajouter un lien de paiement en mode test, développer un site et une application avec l'aide d'une IA tout en posant des questions pour comprendre ses choix.","À améliorer : approfondir les compétences que j'ai commencées, en particulier le développement d'applications et la cybersécurité.","Transparence : le code a été généré avec une IA ; je ne dois présenter que ce que j'ai réellement compris et être capable de l'expliquer."],
+  preuves:[{titre:"Dépôt GitHub du portfolio",legende:"Historique des commits et fichiers du projet.",demontre:"Gestion de version et organisation du code.",img:"",lien:""}]
+},
+{
+  id:"mymora", titre:"Mymora : application web de journal de bord", categorie:"Développement web",
+  resume:"Mymora est un journal de bord : on note ce qu'on a fait, on voit sa journée heure par heure et on obtient un récap simple. La version web d'essai fonctionne dans le navigateur, sans serveur, et les données restent sur l'appareil de l'utilisateur.",
+  technos:["HTML","CSS","JavaScript","localStorage","Git","GitHub Pages","Stripe (lien de paiement en mode test)","Formspree"],
+  competences:["B2-1","B2-3","B3-1"], competencesAValider:true,
+  contexte:["Projet personnel, réalisé en première année de BTS SIO, avec l'assistance d'une IA.","Site en ligne sur mymora.xyz, hébergé sur GitHub Pages.","Refonte graphique « Cuivre & sable » réalisée en décembre 2026. [À COMPLÉTER : date de début du projet]"],
+  objectif:["Permettre de saisir ce qu'on a fait (jour, heure, texte) et de voir sa journée heure par heure, avec un récap calculé sur l'appareil.","Contraintes : pas de serveur, pas de dépendance, données stockées uniquement dans le navigateur, texte en français.","Critères de réussite : « 15h courses » apparaît à 15h ; la page est lisible à 375 px sans défilement horizontal ; les entrées sont toujours là après fermeture de l'onglet ; l'export est téléchargé ; chaque bouton mène au bon endroit."],
+  demarche:["J'ai défini l'idée et le plan de la version 1 dans des fichiers texte (idee.md, plans.md) : ce qu'on construit maintenant, ce qui viendra plus tard, les étapes et un contrôle pour chacune.","J'ai utilisé une IA pour générer et faire évoluer le code, y compris une refonte graphique complète avec une charte de couleurs (cuivre et sable) et un fichier de styles commun à toutes les pages.","Mise en ligne : GitHub Pages, nom de domaine mymora.xyz, sitemap pour l'indexation, formulaire de liste d'attente (Formspree) et lien de paiement Stripe en mode test.","Choix technique : les données sont enregistrées dans le navigateur (localStorage) plutôt que sur un serveur, pour ne rien collecter sur les utilisateurs. [À VÉRIFIER : confirme que tu peux expliquer ce choix à l'oral]"],
+  resultat:["Un site d'accueil, une application web d'essai (saisie, journée heure par heure, récap, suppression avec annulation, export JSON) et une page de remerciement après paiement.","Point délicat traité : le stockage du navigateur peut être bloqué (navigation privée) ; l'application affiche alors un message d'avertissement.","Sécurité dans l'application : à l'import d'un export JSON, chaque entrée est contrôlée (date, heure, texte) et seuls quatre champs sont conservés ; le fichier est limité à 5 Mo ; les textes saisis sont affichés avec textContent et non innerHTML ; aucune clé secrète dans le dépôt (le lien Stripe est un lien de test public).","Vérification : une grille de recette (recette.md) définit les contrôles : mobile à 375 px en six points, console F12 sans erreur, relecture, recette croisée avec un testeur. [À COMPLÉTER : résultats et date des tests que tu as faits toi-même]."],
+  bilan:["Difficultés : faire indexer le site (sitemap, Search Console) et comprendre pourquoi l'icône n'apparaissait pas dans Google alors que la page était indexée ; relier le nom de domaine mymora.xyz à GitHub Pages ; utiliser le lien de paiement Stripe en mode test (aucun prélèvement réel).","Ce que j'ai appris : mettre en ligne un produit complet (site, application, domaine, indexation, paiement en test) et décrire un besoin assez précisément pour qu'une IA produise un résultat utilisable.","À améliorer : le mode vocal, le récap généré par IA et l'application mobile restent à faire ; il faudra aussi vérifier chaque point de sécurité et de protection des données.","Transparence : le code a été généré avec une IA"],
+  preuves:[
+    {titre:"Dépôt GitHub de Mymora",legende:"Code source, historique des commits, README.",demontre:"Gestion de version et organisation d'un projet.",img:"",lien:"https://github.com/Denmaa/Mymora"},
+    {titre:"Site en ligne",legende:"Page d'accueil et version web d'essai.",demontre:"Mise en ligne, nom de domaine et indexation.",img:"",lien:"https://mymora.xyz"}
+  ]
+}
+,{
+  id:"cours", titre:"Carnet de cours BTS SIO : site de cours", categorie:"Développement web",
+  resume:"Site statique (HTML, CSS, JavaScript, sans framework) qui regroupe mes cours, fiches et ressources du BTS SIO par matière : CEJM, Math, Informatique, Culture G et Anglais. La page Math contient deux outils interactifs : un convertisseur décimal / binaire / hexadécimal et une calculatrice binaire.",
+  technos:["HTML","CSS","JavaScript (sans framework)"],
+  competences:["B2-1"], competencesAValider:true,
+  contexte:["Projet personnel, réalisé pendant ma formation de BTS SIO pour retrouver mes cours au même endroit.","Site de sept pages : accueil, une page par matière et une page de dépôt qui renvoie vers un formulaire.","[À COMPLÉTER : date de début et durée]"],
+  objectif:["Regrouper cours, fiches et ressources par matière et pouvoir en ajouter facilement.","Contraintes : site statique, aucune dépendance, un style commun à toutes les pages.","Critères de réussite : ajouter un cours ou une page en suivant la procédure du README, sans modifier le reste du code."],
+  demarche:["Organisation du code : une page HTML par matière, une feuille de style commune (css/style.css) avec une couleur par matière choisie par la classe du body, et une feuille dédiée aux outils (css/outils.css).","Le fichier js/script.js ajoute automatiquement l'en-tête et le menu sur chaque page à partir d'un tableau PAGES : pour créer une page, on ajoute une ligne dans ce tableau.","Les deux outils de la page Math sont des scripts séparés (convertisseur.js, calcul-binaire.js) ; la calculatrice binaire affiche le calcul posé.","Le code est commenté ligne à ligne pour pouvoir être relu et modifié par un débutant. [À COMPLÉTER : précise ce que tu as écrit toi-même et ce que l'IA a généré]"],
+  resultat:["Un site de sept pages avec menu commun, une couleur par matière et deux outils interactifs.","Procédure d'ajout d'un cours ou d'une page documentée dans le README.","Vérification : [À COMPLÉTER APRÈS TES TESTS : navigateurs, mobile, avec la date]."],
+  bilan:["Difficultés : [À COMPLÉTER avec tes mots].","Ce que ce projet m'a fait pratiquer : structurer un site de plusieurs pages autour d'une feuille de style commune et d'un menu généré par JavaScript, et écrire des outils de calcul en JavaScript.","À améliorer : [À COMPLÉTER : par exemple remplir les cours encore vides, ajouter des tests].","Transparence : [À COMPLÉTER : indique si une IA a aidé et ce que tu peux expliquer à l'oral]."],
+  preuves:[
+    {titre:"Dépôt GitHub du site de cours",legende:"Code source, organisation des dossiers, README.",demontre:"Organisation d'un projet web de plusieurs pages.",img:"",lien:""},
+    {titre:"Page Math : outils interactifs",legende:"Capture du convertisseur et de la calculatrice binaire.",demontre:"Développement d'outils en JavaScript.",img:"",lien:""}
+  ]
+}
+];
 
- /* ---------- Démo ---------- */
- var slots=[9,11,14],          /* slots = les 3 heures proposées dans la démo : 9h, 11h, 14h */
-     entries={},               /* entries = les entrées de la démo, rangées par heure (vide au départ) */
-     rail=$('rail'),           /* rail = la frise de la démo */
-     msg=$('msg'),             /* msg = le message d'état */
-     ta=$('entry'),            /* ta = la zone de texte */
-     taErr=$('entryErr');      /* taErr = son message d'erreur */
- /* esc(s) : neutralise les caractères spéciaux & < > " pour qu'un texte tapé ne soit jamais pris pour du code (sécurité) */
- function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- /* render(last) : redessine la frise ; last = heure de l'entrée qui vient d'être ajoutée (pour l'animer) */
- function render(last){
-  /* pour chaque heure de slots, construit une ligne <li> ; .join('') colle toutes les lignes ensemble */
-  rail.innerHTML=slots.map(function(h){
-   var e=entries[h];                                  /* e = l'entrée de cette heure (ou rien) */
-   return e?'<li class="'+(h===last?'is-new':'')+'"><time>'+h+'h</time>'+esc(e.t)+(e.guess?'<span class="tag">heure non précisée</span>':'')+'</li>'
-   :'<li class="is-empty"><time>'+h+'h</time>non renseigné</li>'}).join('');
- }
- /* parseHour(t) : cherche une heure dans le texte (« 15h », « 9:30 »…). Rend le nombre, ou null si rien trouvé */
- function parseHour(t){
-  var m=t.match(/(\d{1,2})\s*(?:h|:)/i);       /* motif : 1 ou 2 chiffres, espaces facultatifs, puis « h » ou « : » */
-  if(!m)return null;
-  var h=+m[1];                                  /* h = ces chiffres convertis en nombre */
-  return h>=0&&h<24?h:null                      /* valide seulement de 0 à 23 */
- }
- /* fieldError(input,el,text) : affiche (ou efface si text est vide) un message d'erreur sous un champ */
- function fieldError(input,el,text){
-  if(text){
-   el.textContent=text;
-   el.classList.add('is-visible');
-   input.setAttribute('aria-invalid','true')
-  }
-  else{
-   el.textContent='';
-   el.classList.remove('is-visible');
-   input.removeAttribute('aria-invalid')
-  }
- }
- ta.addEventListener('input',function(){fieldError(ta,taErr,'')});     /* dès qu'on tape, l'erreur disparaît */
- /* clic sur « Enregistrer » (démo) */
- $('save').addEventListener('click',function(){
-  var t=ta.value.trim();                                               /* t = texte saisi sans espaces autour */
-  msg.className='status';msg.textContent='';                           /* remet le message à zéro */
-  if(!t){fieldError(ta,taErr,'Écris d’abord ce que tu as fait.');ta.focus();return}   /* rien écrit : erreur et arrêt */
-  var h=parseHour(t),         /* h = heure trouvée dans le texte */
-      slot=14,                /* slot = heure de rangement, 14 par défaut */
-      guess=true;             /* guess = vrai si l'heure est « devinée » */
-  /* si une heure a été trouvée : on choisit la plus proche parmi 9, 11, 14 (reduce compare deux à deux ; Math.abs = écart sans signe) */
-  if(h!==null){slot=slots.reduce(function(a,b){return Math.abs(b-h)<Math.abs(a-h)?b:a});guess=false}
-  entries[slot]={t:t,guess:guess};render(slot);ta.value='';            /* range l'entrée, redessine, vide la zone */
-  msg.className='status status--ok';msg.textContent='Enregistré'+(guess?' (heure non précisée, placé à 14h).':'.');   /* message de réussite (modifiable) */
- });
- /* clic sur « Effacer la démo » : vide tout */
- $('reset').addEventListener('click',function(){entries={};render();fieldError(ta,taErr,'');msg.className='status';msg.textContent='Démo effacée.'});
- render();            /* premier dessin de la démo au chargement */
+/* Veille : ajoutez un objet par sujet. Ne mettez que de vraies sources consultées. */
+const VEILLE = [
+  {sujet:"Épreuve E5 : portfolio et tableau de synthèse", retient:"Le portfolio doit rester accessible en ligne jusqu'à la fin de l'oral (pénalité de 10 points sinon) et le tableau de synthèse est obligatoire (2 points de pénalité s'il manque). Chaque compétence cochée doit pouvoir être justifiée par une preuve.", source:"Réussir mon BTS SIO (cours sur l'épreuve E5)", date:"[DATE DE CONSULTATION]", url:"https://www.reussirmonbtssio.com"},
+  {sujet:"Mentions légales d'un site Web", retient:"Un site doit indiquer son éditeur et son hébergeur, et décrire le traitement des données dès qu'il propose un formulaire de contact. Cela vaut aussi pour un portfolio.", source:"Réussir mon BTS SIO (chapitre Construire son portfolio)", date:"[DATE DE CONSULTATION]", url:"https://www.reussirmonbtssio.com"}
+];
 
- /* ---------- Calendrier d'exemple ---------- */
- /* on = jours « avec rapport » (numéro du jour : 1) ; h = texte HTML qu'on va construire */
- var on={2:1,3:1,4:1,7:1,9:1,10:1,14:1,15:1,16:1,17:1,21:1,23:1,24:1,28:1,30:1},
-     h='';
- /* boucle for : i va de 1 à 30 ; chaque jour devient une case <span> de classe « on » (coloré) ou « g » (grisé) */
- for(var i=1;i<=30;i++)h+='<span class="'+(on[i]?'on':'g')+'">'+i+'</span>';
- $('cal').innerHTML=h;       /* insère les 30 cases dans le calendrier */
-
- /* ---------- Liste d'attente : envoi sans quitter la page, repli sur l'envoi classique ---------- */
- var form=$('wl'),             /* form = le formulaire */
-     email=$('email'),         /* email = le champ e-mail */
-     emailErr=$('emailErr'),   /* emailErr = son message d'erreur */
-     wlBtn=$('wlBtn'),         /* wlBtn = le bouton d'envoi */
-     wlMsg=$('wlMsg');         /* wlMsg = le message d'état */
- email.addEventListener('input',function(){fieldError(email,emailErr,'')});    /* efface l'erreur dès qu'on tape */
- /* wlState(kind,text) : affiche un message d'état ; kind = 'ok', 'err' ou vide */
- function wlState(kind,text){wlMsg.className='status'+(kind?' status--'+kind:'');wlMsg.textContent=text}
- /* busy(b) : met le bouton en mode « chargement » (b vrai) ou le remet normal (b faux) */
- function busy(b){
-  wlBtn.classList.toggle('is-loading',b);          /* roue qui tourne */
-  wlBtn.disabled=b;                                 /* bouton bloqué pendant l'envoi */
-  wlBtn.setAttribute('aria-busy',String(b))         /* indique « occupé » aux lecteurs d'écran */
- }
- /* retour sur la page via « précédent » : on débloque le bouton */
- window.addEventListener('pageshow',function(e){if(e.persisted)busy(false)});
- /* à l'envoi du formulaire */
- form.addEventListener('submit',function(ev){
-  var v=email.value.trim();      /* v = adresse saisie sans espaces autour */
-  wlState('','');                /* efface le message précédent */
-  /* test de format : « quelque chose @ quelque chose . quelque chose » ; si ça ne ressemble pas à une adresse : erreur */
-  if(!/^\S+@\S+\.\S+$/.test(v)){ev.preventDefault();fieldError(email,emailErr,'Indique une adresse e-mail valide, par exemple prenom@exemple.fr.');email.focus();return}
-  /* si le navigateur ne sait pas envoyer en arrière-plan : on laisse l'envoi classique se faire */
-  if(!window.fetch||!window.FormData)return;
-  ev.preventDefault();busy(true);        /* sinon on bloque l'envoi classique et on affiche le chargement */
-  /* fetch = envoi en arrière-plan vers l'adresse du formulaire (form.action), méthode POST, avec les données du formulaire */
-  fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
-   .then(function(r){                    /* .then = « quand la réponse arrive » */
-    busy(false);
-    if(r.ok){form.reset();wlState('ok','C’est noté. Tu recevras un e-mail au lancement.')}      /* succès (modifiable) */
-    else{wlState('err','L’envoi a échoué. Réessaie, ou écris à contact@mymora.xyz.')}           /* échec (modifiable) */
-   })
-   .catch(function(){busy(false);form.submit()});     /* .catch = « en cas de panne réseau » : repli sur l'envoi classique */
- });
-})();
-/* fin du programme */
 </script>
-<!-- fin du corps de la page -->
-</body>
-<!-- fin de la page -->
-</html>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* Les mentions entre crochets ressortent en terracotta pour ne pas être oubliées */
+const fx=t=>esc(t).replace(/\[[^\]]+\]/g,m=>`<span class="tbc-text">${m}</span>`);
+const link=(url,txt,cls="")=>url?`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${fx(txt)}</a>`:fx(txt);
+
+/* Accueil + pied de page */
+document.title=`Portfolio BTS SIO — ${PROFIL.prenomNom}`;
+$("#brand").textContent=PROFIL.prenomNom.startsWith("[")?"Portfolio BTS SIO":PROFIL.prenomNom;
+$("#hero-eyebrow").innerHTML=`01 — Étudiant en BTS SIO · ${fx(PROFIL.specialite)} · ${fx(PROFIL.etablissement)}`;
+$("#h-accueil").innerHTML=`<em>${fx(PROFIL.prenomNom)}</em>`;
+$("#hero-intro").innerHTML=fx(PROFIL.intro);
+$("#foot-id").innerHTML=`<strong>${fx(PROFIL.prenomNom)}</strong> — BTS SIO ${fx(PROFIL.specialite)}`;
+$("#foot-copy").innerHTML=`© ${PROFIL.annee} ${fx(PROFIL.prenomNom)}. Tous droits réservés.`;
+
+/* Compétences */
+$("#skills").innerHTML=COMPETENCES.map(d=>`<article class="card"><h4>${fx(d.domaine)}</h4><ul class="badges">${d.items.map(i=>`<li class="badge ${i.statut==="valide"?"":"tbc"}">${fx(i.nom)}</li>`).join("")}</ul></article>`).join("");
+
+/* Matrice */
+function renderMatrix(){
+  let h=`<thead><tr><th scope="col">Compétence du référentiel</th>${REALISATIONS.map(r=>`<th scope="col"><button data-open="${r.id}">${esc(r.titre)}</button></th>`).join("")}</tr></thead><tbody>`;
+  let last="";
+  REFERENTIEL.forEach(c=>{
+    if(c.bloc!==last){h+=`<tr class="bloc"><th colspan="${REALISATIONS.length+1}" scope="colgroup">${esc(c.bloc)}</th></tr>`;last=c.bloc}
+    h+=`<tr><th scope="row">${fx(c.intitule)}</th>${REALISATIONS.map(r=>`<td>${r.competences.includes(c.id)?`<span class="dot" aria-label="Mobilisée${r.competencesAValider?" (à valider)":""}">●</span>`:`<span aria-label="Non mobilisée">–</span>`}</td>`).join("")}</tr>`;
+  });
+  $("#matrix").innerHTML=h+"</tbody>";
+}
+renderMatrix();
+
+/* Réalisations + filtres */
+const cats=["Tous",...new Set(REALISATIONS.map(r=>r.categorie))];
+let cat="Tous";
+function renderProjects(){
+  $("#filters").innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#projects").innerHTML=REALISATIONS.filter(r=>cat==="Tous"||r.categorie===cat).map(r=>`
+  <article class="card"><p class="meta">${esc(r.categorie)}</p><h3>${esc(r.titre)}</h3><p>${fx(r.resume)}</p>
+  <ul class="badges">${r.technos.map(t=>`<li class="badge ${t.includes("[")?"tbc":""}">${fx(t)}</li>`).join("")}</ul>
+  <p class="meta">Compétences : ${r.competences.map(id=>esc(id)).join(", ")}${r.competencesAValider?" <span class='tbc-text'>[À VALIDER]</span>":""}</p>
+  <p class="meta">Preuves : ${r.preuves.length}</p>
+  <button class="btn" data-open="${r.id}">Ouvrir la fiche complète</button></article>`).join("");
+}
+renderProjects();
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){cat=b.dataset.cat;renderProjects();$(`[data-cat="${cat}"]`).focus()}});
+
+/* Fiche détaillée : 6 rubriques dans l'ordre imposé */
+const ul=a=>`<ul>${a.map(x=>`<li>${fx(x)}</li>`).join("")}</ul>`;
+function openFiche(id){
+  const r=REALISATIONS.find(x=>x.id===id);if(!r)return;
+  const comp=r.competences.map(cid=>{const c=REFERENTIEL.find(x=>x.id===cid);return `${esc(cid)} — ${fx(c?c.intitule:"[COMPÉTENCE INCONNUE]")}`});
+  $("#fiche-body").innerHTML=`<p class="eyebrow">${esc(r.categorie)}</p><h3 id="fiche-title" style="margin-top:0">${esc(r.titre)}</h3>
+  <ul class="badges">${r.technos.map(t=>`<li class="badge">${fx(t)}</li>`).join("")}</ul>
+  <h4>1. Contexte</h4><div class="rub">${ul(r.contexte)}</div>
+  <h4>2. Objectif</h4><div class="rub">${ul(r.objectif)}</div>
+  <h4>3. Démarche</h4><div class="rub">${ul(r.demarche)}</div>
+  <h4>4. Résultat</h4><div class="rub">${ul(r.resultat)}
+  <div class="proofs">${r.preuves.length?r.preuves.map((p,i)=>proof(p,i)).join(""):""}</div></div>
+  <h4>5. Compétences${r.competencesAValider?' <span class="tbc-text">[À VALIDER]</span>':""}</h4><div class="rub">${ul(comp)}</div>
+  <h4>6. Bilan</h4><div class="rub">${ul(r.bilan)}</div>`;
+  $("#fiche").dataset.id=id;$("#fiche").showModal();
+}
+function proof(p,i){
+  const body=`<strong>${fx(p.titre)}</strong><br><span class="meta">${fx(p.legende)}</span><br><span class="meta"><em>Démontre :</em> ${fx(p.demontre)}</span>`;
+  if(p.img)return `<button class="proof" data-proof="${i}"><img src="${esc(p.img)}" alt="${esc(p.titre)} — ${esc(p.legende)}" loading="lazy">${body}<br><span class="meta">Cliquer pour agrandir</span></button>`;
+  return `<div class="proof todo">${body}<br>${p.lien?link(p.lien,"Consulter"):'<span class="tbc-text">[PREUVE À AJOUTER]</span>'}</div>`;
+}
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o)openFiche(o.dataset.open);
+  const p=e.target.closest("[data-proof]");
+  if(p){const r=REALISATIONS.find(x=>x.id===$("#fiche").dataset.id),pr=r.preuves[p.dataset.proof];
+    $("#lb-body").innerHTML=`<img src="${esc(pr.img)}" alt="${esc(pr.titre)}" style="max-width:100%"><p><strong>${esc(pr.titre)}</strong> — ${esc(pr.legende)}</p>`;$("#lightbox").showModal()}
+});
+$("#fiche-close").onclick=()=>$("#fiche").close();$("#lb-close").onclick=()=>$("#lightbox").close();
+["fiche","lightbox"].forEach(i=>$("#"+i).addEventListener("click",e=>{if(e.target.id===i)e.target.close()}));
+
+/* Veille */
+$("#veille-list").innerHTML=VEILLE.map(v=>`<article class="card"><p class="meta">Sujet</p><h3>${fx(v.sujet)}</h3>
+<h4>Ce que j'en retiens</h4><p>${fx(v.retient)}</p><h4>Source</h4><p>${link(v.url,v.source)} <span class="meta">· consultée le ${fx(v.date)}</span></p>${v.url?"":'<p class="meta">Lien externe à renseigner.</p>'}</article>`).join("");
+
+/* Contact */
+$("#contact-list").innerHTML=CONTACT.map(c=>`<li><span class="meta" style="color:#c9c2b8">${esc(c.label)}</span><br>${link(c.url,c.valeur)}</li>`).join("");
+
+/* Lien actif dans la navigation */
+const links=[...document.querySelectorAll(".nav li a")];
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"})
+ .observe&&document.querySelectorAll("main section").forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.hash==="#"+s.id))}),{rootMargin:"-40% 0px -55% 0px"}).observe(s));
+
+</script>
+</body></html>
